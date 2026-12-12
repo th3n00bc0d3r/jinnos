@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>JinnOS news</title>
+    <link>https://jinnos.wiki/news/</link>
+    <atom:link href="https://jinnos.wiki/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Release announcements and news from the JinnOS project.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>JinnOS 45 &quot;Ifrit&quot; released</title>
+      <link>https://jinnos.wiki/news/jinnos-45-released/</link>
+      <guid isPermaLink="true">https://jinnos.wiki/news/jinnos-45-released/</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+      <description>The first stable release of JinnOS: a fast, good-looking Xfce desktop built on Fedora Linux 45, with the scx_lavd scheduler, window animations, an app drawer and a branded installer.</description>
+    </item>
+  </channel>
+</rss>

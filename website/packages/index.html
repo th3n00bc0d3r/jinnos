@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JinnOS package lists</title>
+  <meta name="description" content="Package lists for each JinnOS release, and the packages made for JinnOS.">
+  <link rel="canonical" href="https://jinnos.wiki/packages/">
+  <meta name="theme-color" content="#070502">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jinnos.wiki/packages/">
+  <meta property="og:title" content="JinnOS package lists">
+  <meta property="og:description" content="Package lists for each JinnOS release, and the packages made for JinnOS.">
+  <meta property="og:image" content="https://jinnos.wiki/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="JinnOS news" href="/news/feed.xml">
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=98e2bd650b">
+</head>
+<body>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-gold">Skip to content</a>
+<header class="fixed inset-x-0 top-0 z-40 border-b border-gold/15 bg-ink/80 backdrop-blur-md">
+  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5" aria-label="Main">
+    <a href="/" class="flex items-center gap-2.5">
+      <img src="/assets/img/logo.png" alt="" width="32" height="32" class="size-8">
+      <span class="font-display text-xl font-bold tracking-wider text-gold-pale">JinnOS</span>
+    </a>
+    <div class="hidden items-center gap-7 text-sm font-medium text-parchment/80 md:flex">
+      <a href="/#features" class="hover:text-gold-bright">Features</a>
+      <a href="/download/" class="hover:text-gold-bright">Download</a>
+      <a href="/guide/" class="hover:text-gold-bright">Guide</a>
+      <a href="/news/" class="hover:text-gold-bright">News</a>
+      <a href="/community/" class="hover:text-gold-bright">Community</a>
+      <a href="/about/" class="hover:text-gold-bright">About</a>
+      <a href="https://github.com/th3n00bc0d3r/jinnos" class="hover:text-gold-bright">GitHub</a>
+    </div>
+    <a href="/download/" class="btn-gold !px-4 !py-2 text-sm">Download</a>
+  </nav>
+  <div class="flex gap-5 overflow-x-auto border-t border-gold/10 px-5 py-2 text-sm text-parchment/80 md:hidden"><a href="/#features" class="shrink-0 hover:text-gold-bright">Features</a> <a href="/download/" class="shrink-0 hover:text-gold-bright">Download</a> <a href="/guide/" class="shrink-0 hover:text-gold-bright">Guide</a> <a href="/news/" class="shrink-0 hover:text-gold-bright">News</a> <a href="/community/" class="shrink-0 hover:text-gold-bright">Community</a> <a href="/about/" class="shrink-0 hover:text-gold-bright">About</a></div>
+</header>
+
+<main id="main" class="mx-auto max-w-5xl px-5 pt-32 pb-24">
+  <p class="eyebrow">Packages</p>
+  <h1 class="mt-3 font-display text-4xl font-bold text-gold-pale sm:text-5xl">Package lists</h1>
+  <p class="mt-5 max-w-3xl text-lg text-parchment/80">What each JinnOS release ships, package by package.</p>
+
+  <ul class="mt-10 space-y-3 text-lg"><li><a class="text-gold-bright underline decoration-gold/40 underline-offset-4 hover:decoration-gold-bright" href="/packages/45/">JinnOS 45 “Ifrit”</a> <span class="text-dust">· 1723 packages · <a class="text-gold-bright underline decoration-gold/40 underline-offset-4 hover:decoration-gold-bright" href="/packages/45.txt">text</a></span></li></ul>
+  <section class="prose-jinn mt-12 max-w-3xl">
+    <h2>Packages made for JinnOS</h2>
+    <p>These come from the <a href="https://copr.fedorainfracloud.org/coprs/th3n00bc0d3r/jinnos/">JinnOS COPR repository</a>; everything else is Fedora's own.</p>
+    <ul>
+      <li><code>jinnos-release</code>: the JinnOS name, version and update repositories</li>
+      <li><code>jinnos-logos</code>, <code>jinnos-backgrounds</code>: artwork, boot splash and wallpapers</li>
+      <li><code>jinnos-desktop</code>: the theme, top bar, dock, window animations and performance settings</li>
+      <li><code>jinnos-apps</code>: App Drawer, Keep Awake, Jinn Flame, Burn &amp; Shut Down and the power popup</li>
+      <li><code>jinnos-about</code>: About JinnOS</li>
+      <li><code>jinnos-calamares</code>: the installer's branding and settings</li>
+      <li><code>jinn-blackboard</code>, <code>jinn-system-monitor</code>: from their own repositories</li>
+    </ul>
+    <p>On an installed system, list everything with <code>rpm -qa | sort</code>.</p>
+  </section>
+</main>
+
+<footer class="border-t border-gold/15 bg-night">
+  <div class="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <a href="/" class="flex items-center gap-2.5"><img src="/assets/img/logo.png" alt="" width="28" height="28" class="size-7"><span class="font-display text-lg font-bold text-gold-pale">JinnOS</span></a>
+      <p class="mt-3 text-sm text-dust">By <a href="https://www.muhammadbilal.guru" class="text-gold-bright hover:underline">Muhammad Bilal</a> · a <a href="https://jinn.systems" class="text-gold-bright hover:underline">Jinn Systems</a> product</p>
+    </div>
+    <nav aria-label="Project" class="grid content-start gap-2 text-sm text-parchment/75">
+      <p class="eyebrow">Project</p>
+      <a href="/download/" class="hover:text-gold-bright">Download</a>
+      <a href="/releases/" class="hover:text-gold-bright">Releases and support</a>
+      <a href="/packages/" class="hover:text-gold-bright">Package lists</a>
+      <a href="/news/" class="hover:text-gold-bright">News</a>
+      <a href="/about/" class="hover:text-gold-bright">About</a>
+    </nav>
+    <nav aria-label="Help" class="grid content-start gap-2 text-sm text-parchment/75">
+      <p class="eyebrow">Help</p>
+      <a href="/guide/" class="hover:text-gold-bright">Install and user guide</a>
+      <a href="/community/" class="hover:text-gold-bright">Community</a>
+      <a href="https://github.com/th3n00bc0d3r/jinnos/discussions" class="hover:text-gold-bright">Forum (GitHub Discussions)</a>
+      <a href="https://github.com/th3n00bc0d3r/jinnos/issues" class="hover:text-gold-bright">Report a bug</a>
+      <a href="https://github.com/th3n00bc0d3r/jinnos" class="hover:text-gold-bright">Source code</a>
+      <a href="/news/feed.xml" class="hover:text-gold-bright">News feed (RSS)</a>
+    </nav>
+    <p class="text-xs leading-relaxed text-dust/80">JinnOS is a Fedora Remix. It is not produced, sponsored or endorsed by the Fedora Project. Fedora is a trademark of Red Hat, Inc. Linux is a registered trademark of Linus Torvalds.</p>
+  </div>
+</footer>
+</body>
+</html>

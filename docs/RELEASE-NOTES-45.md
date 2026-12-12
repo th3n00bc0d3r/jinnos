@@ -9,11 +9,15 @@ By [Muhammad Bilal](https://www.muhammadbilal.guru) · a [Jinn Systems](https://
 |---|---|
 | `JinnOS-45-x86_64.iso` | live image with installer, x86_64 |
 | `JinnOS-45-x86_64.iso.sha256` | checksum |
+| `JinnOS-45-x86_64.iso.asc` | GPG signature |
+| `jinnos-release-key.asc` | JinnOS release signing key (fingerprint `A2D3 A18E 67D0 17DD E1B8  86D7 6070 0360 111E 330C`) |
 
 Check the download:
 
 ```bash
 sha256sum -c JinnOS-45-x86_64.iso.sha256
+gpg --import jinnos-release-key.asc
+gpg --verify JinnOS-45-x86_64.iso.asc JinnOS-45-x86_64.iso
 ```
 
 ## Install

@@ -2,6 +2,7 @@
 
 @source "../index.html";
 @source "../guide/index.html";
+@source "./pages.py";
 
 @font-face {
   font-family: "Cinzel";

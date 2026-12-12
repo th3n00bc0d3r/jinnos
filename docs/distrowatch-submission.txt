@@ -8,7 +8,7 @@ I would like to submit a new distribution for the DistroWatch waiting list.
 Name:         JinnOS
 Website:      https://jinnos.wiki
 Download:     https://github.com/th3n00bc0d3r/jinnos/releases/download/v45/JinnOS-45-x86_64.iso
-              (SHA-256: https://github.com/th3n00bc0d3r/jinnos/releases/download/v45/JinnOS-45-x86_64.iso.sha256)
+              (SHA-256 checksum and GPG signature: https://jinnos.wiki/download/)
 Release:      JinnOS 45 "Ifrit" (first stable release, 12 December 2026)
 
 Description:
@@ -32,7 +32,10 @@ Category:      Desktop, Live Medium
 Status:        Active
 
 Documentation: https://jinnos.wiki/guide/
-Support:       https://github.com/th3n00bc0d3r/jinnos/discussions
+Announcement:  https://jinnos.wiki/news/jinnos-45-released/ (RSS: https://jinnos.wiki/news/feed.xml)
+Package list:  https://jinnos.wiki/packages/45/
+Releases:      https://jinnos.wiki/releases/
+Support:       https://jinnos.wiki/community/ (forum: https://github.com/th3n00bc0d3r/jinnos/discussions)
 Bug tracker:   https://github.com/th3n00bc0d3r/jinnos/issues
 Source:        https://github.com/th3n00bc0d3r/jinnos
 

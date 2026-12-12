@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About JinnOS</title>
+  <meta name="description" content="What JinnOS is, its goals, how it is built, who makes it and the roadmap.">
+  <link rel="canonical" href="https://jinnos.wiki/about/">
+  <meta name="theme-color" content="#070502">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jinnos.wiki/about/">
+  <meta property="og:title" content="About JinnOS">
+  <meta property="og:description" content="What JinnOS is, its goals, how it is built, who makes it and the roadmap.">
+  <meta property="og:image" content="https://jinnos.wiki/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="JinnOS news" href="/news/feed.xml">
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=98e2bd650b">
+</head>
+<body>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-gold">Skip to content</a>
+<header class="fixed inset-x-0 top-0 z-40 border-b border-gold/15 bg-ink/80 backdrop-blur-md">
+  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5" aria-label="Main">
+    <a href="/" class="flex items-center gap-2.5">
+      <img src="/assets/img/logo.png" alt="" width="32" height="32" class="size-8">
+      <span class="font-display text-xl font-bold tracking-wider text-gold-pale">JinnOS</span>
+    </a>
+    <div class="hidden items-center gap-7 text-sm font-medium text-parchment/80 md:flex">
+      <a href="/#features" class="hover:text-gold-bright">Features</a>
+      <a href="/download/" class="hover:text-gold-bright">Download</a>
+      <a href="/guide/" class="hover:text-gold-bright">Guide</a>
+      <a href="/news/" class="hover:text-gold-bright">News</a>
+      <a href="/community/" class="hover:text-gold-bright">Community</a>
+      <a href="/about/" class="text-gold-bright" aria-current="page">About</a>
+      <a href="https://github.com/th3n00bc0d3r/jinnos" class="hover:text-gold-bright">GitHub</a>
+    </div>
+    <a href="/download/" class="btn-gold !px-4 !py-2 text-sm">Download</a>
+  </nav>
+  <div class="flex gap-5 overflow-x-auto border-t border-gold/10 px-5 py-2 text-sm text-parchment/80 md:hidden"><a href="/#features" class="shrink-0 hover:text-gold-bright">Features</a> <a href="/download/" class="shrink-0 hover:text-gold-bright">Download</a> <a href="/guide/" class="shrink-0 hover:text-gold-bright">Guide</a> <a href="/news/" class="shrink-0 hover:text-gold-bright">News</a> <a href="/community/" class="shrink-0 hover:text-gold-bright">Community</a> <a href="/about/" class="shrink-0 text-gold-bright">About</a></div>
+</header>
+
+<main id="main" class="mx-auto max-w-5xl px-5 pt-32 pb-24">
+  <p class="eyebrow">About</p>
+  <h1 class="mt-3 font-display text-4xl font-bold text-gold-pale sm:text-5xl">About JinnOS</h1>
+  <p class="mt-5 max-w-3xl text-lg text-parchment/80">A fast, beautiful Xfce desktop on Fedora Linux, made in the open.</p>
+
+  <section class="prose-jinn mt-12 max-w-3xl">
+    <h2>What JinnOS is</h2>
+    <p>JinnOS is a desktop Linux distribution for 64-bit PCs. It is a Fedora Remix: it takes Fedora Linux, one of the most solid and up-to-date distributions, and adds the lightweight Xfce desktop, performance tuning and a complete visual identity, so that a fresh install is fast, good-looking and ready to use.</p>
+
+    <h2>Goals</h2>
+    <ul>
+      <li><strong>Fast on any PC.</strong> A light desktop plus the scx_lavd scheduler, ananicy-cpp and tuned memory and disk settings keep the desktop responsive while the computer is busy, on new and older hardware alike.</li>
+      <li><strong>Beautiful by default.</strong> One gold-on-black look from the boot splash and installer to the login, the desktop and the shutdown, with smooth window animations.</li>
+      <li><strong>Easy for newcomers.</strong> Try it from a USB stick, install in about five minutes, and find apps with a phone-style app drawer.</li>
+      <li><strong>Close to Fedora.</strong> Fedora's packages, signed kernel, security updates and documentation all apply. JinnOS adds to Fedora and doesn't replace it.</li>
+      <li><strong>Open.</strong> Every package, setting and build script is public, and anyone can rebuild the ISO.</li>
+    </ul>
+
+    <h2>How it's built</h2>
+    <p>JinnOS is a set of RPM packages (artwork, desktop settings, the Jinn apps and the installer branding), built in public on <a href="https://copr.fedorainfracloud.org/coprs/th3n00bc0d3r/jinnos/">Fedora COPR</a>, and a kickstart file that turns Fedora's repositories plus those packages into a live ISO with <code>livemedia-creator</code>. The installer is Calamares. See the <a href="https://github.com/th3n00bc0d3r/jinnos">source on GitHub</a>.</p>
+
+    <h2>Who makes it</h2>
+    <p>JinnOS is made by <a href="https://www.muhammadbilal.guru">Muhammad Bilal</a> and published by <a href="https://jinn.systems">Jinn Systems</a>, which also makes the Jinn Panel hosting control panel, Jinn Blackboard and Jinn System Monitor. The project started in 2026, and its first stable release, JinnOS 45 “Ifrit”, came out on 12 December 2026.</p>
+
+    <h2>Roadmap</h2>
+    <ul>
+      <li>A new JinnOS version after each Fedora release, starting with JinnOS 46. See <a href="/releases/">releases and support</a>.</li>
+      <li>Themed notifications and a themed boot menu.</li>
+      <li>Tested legacy BIOS boot.</li>
+      <li>More Jinn apps, chosen with the <a href="https://github.com/th3n00bc0d3r/jinnos/discussions">community</a>.</li>
+    </ul>
+
+    <h2>Name and trademarks</h2>
+    <p>A jinn is a spirit of Arabian folklore, best known as the genie of the lamp, hence the lamp in Keep Awake. The first release is named Ifrit, after one of the mightiest kinds of jinn.</p>
+    <p>JinnOS is a Fedora Remix. It is not produced, sponsored or endorsed by the Fedora Project, and it uses its own name and artwork, not Fedora's logos. Fedora is a trademark of Red Hat, Inc. Linux is a registered trademark of Linus Torvalds.</p>
+
+    <h2>License</h2>
+    <p>JinnOS's own tools and packaging are under the MIT license; the <code>jinnos-logos</code> packaging comes from Fedora's generic-logos and stays GPL-2.0-only. Every program in JinnOS keeps its own license. See the <a href="https://github.com/th3n00bc0d3r/jinnos">repository</a>.</p>
+  </section>
+</main>
+
+<footer class="border-t border-gold/15 bg-night">
+  <div class="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <a href="/" class="flex items-center gap-2.5"><img src="/assets/img/logo.png" alt="" width="28" height="28" class="size-7"><span class="font-display text-lg font-bold text-gold-pale">JinnOS</span></a>
+      <p class="mt-3 text-sm text-dust">By <a href="https://www.muhammadbilal.guru" class="text-gold-bright hover:underline">Muhammad Bilal</a> · a <a href="https://jinn.systems" class="text-gold-bright hover:underline">Jinn Systems</a> product</p>
+    </div>
+    <nav aria-label="Project" class="grid content-start gap-2 text-sm text-parchment/75">
+      <p class="eyebrow">Project</p>
+      <a href="/download/" class="hover:text-gold-bright">Download</a>
+      <a href="/releases/" class="hover:text-gold-bright">Releases and support</a>
+      <a href="/packages/" class="hover:text-gold-bright">Package lists</a>
+      <a href="/news/" class="hover:text-gold-bright">News</a>
+      <a href="/about/" class="hover:text-gold-bright">About</a>
+    </nav>
+    <nav aria-label="Help" class="grid content-start gap-2 text-sm text-parchment/75">
+      <p class="eyebrow">Help</p>
+      <a href="/guide/" class="hover:text-gold-bright">Install and user guide</a>
+      <a href="/community/" class="hover:text-gold-bright">Community</a>
+      <a href="https://github.com/th3n00bc0d3r/jinnos/discussions" class="hover:text-gold-bright">Forum (GitHub Discussions)</a>
+      <a href="https://github.com/th3n00bc0d3r/jinnos/issues" class="hover:text-gold-bright">Report a bug</a>
+      <a href="https://github.com/th3n00bc0d3r/jinnos" class="hover:text-gold-bright">Source code</a>
+      <a href="/news/feed.xml" class="hover:text-gold-bright">News feed (RSS)</a>
+    </nav>
+    <p class="text-xs leading-relaxed text-dust/80">JinnOS is a Fedora Remix. It is not produced, sponsored or endorsed by the Fedora Project. Fedora is a trademark of Red Hat, Inc. Linux is a registered trademark of Linus Torvalds.</p>
+  </div>
+</footer>
+</body>
+</html>
