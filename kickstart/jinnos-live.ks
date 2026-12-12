@@ -12,11 +12,12 @@ clearpart --all
 part / --size 14336 --fstype ext4
 services --enabled=NetworkManager,ModemManager --disabled=sshd
 network --bootproto=dhcp --device=link --activate
-rootpw --lock --iscrypted locked
+rootpw --lock
 shutdown
 
-url --mirrorlist=https://mirrors.fedoraproject.org/mirrorlist?repo=fedora-45&arch=x86_64
-repo --name=updates --mirrorlist=https://mirrors.fedoraproject.org/mirrorlist?repo=updates-released-f45&arch=x86_64
+# Fedora master mirror: the mirrorlist can hand out mirrors that stall
+url --url=https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/os/
+repo --name=updates --baseurl=https://dl.fedoraproject.org/pub/fedora/linux/updates/45/Everything/x86_64/
 repo --name=cachyos-addons --baseurl=https://download.copr.fedorainfracloud.org/results/bieszczaders/kernel-cachyos-addons/fedora-45-x86_64/
 repo --name=jinn-blackboard --baseurl=https://download.copr.fedorainfracloud.org/results/th3n00bc0d3r/jinn-blackboard/fedora-45-x86_64/
 repo --name=jinn-system-monitor --baseurl=https://download.copr.fedorainfracloud.org/results/th3n00bc0d3r/jinn-system-monitor/fedora-45-x86_64/

@@ -1,6 +1,6 @@
 Name:           jinnos-calamares
 Version:        1.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        JinnOS installer: Calamares branding, settings and live-session welcome
 License:        MIT
 URL:            https://github.com/th3n00bc0d3r/jinnos
@@ -14,6 +14,9 @@ Requires:       gtk3
 Requires:       grub2-tools
 Requires:       efibootmgr
 Requires:       dracut
+# unpackfs copies the live image with unsquashfs + rsync
+Requires:       squashfs-tools
+Requires:       rsync
 Requires:       livesys-scripts
 
 %description
@@ -45,5 +48,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/jinnos-install.deskto
 %{_datadir}/calamares/branding/jinnos/
 
 %changelog
+* Sat Dec 12 2026 Muhammad Bilal <th3n00bc0d3r@users.noreply.github.com> - 1.0.0-2
+- Require squashfs-tools and rsync (needed to copy the system to disk)
+- Readable checkboxes, radio buttons and partition labels
+
 * Sat Dec 12 2026 Muhammad Bilal <th3n00bc0d3r@users.noreply.github.com> - 1.0.0-1
 - First release

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Window animations (picom)
+Comment=JinnOS compositor: smooth window animations
+Exec=/usr/libexec/jinnos/jinnos-picom
+TryExec=picom
+NoDisplay=true
+OnlyShowIn=XFCE;

@@ -1,0 +1,19 @@
+#!/bin/sh
+# JinnOS: start picom (window animations). The OpenGL backend needs a real 3D driver;
+# virtual machines and PCs without a GPU driver use the xrender backend, which
+# would otherwise freeze the screen. Override with JINNOS_PICOM_BACKEND=glx|xrender.
+backend=${JINNOS_PICOM_BACKEND:-}
+if [ -z "$backend" ]; then
+    backend=glx
+    if systemd-detect-virt --vm --quiet 2>/dev/null; then
+        backend=xrender
+    else
+        for d in /sys/class/drm/card*/device/driver; do
+            case "$(basename "$(readlink -f "$d")")" in
+                simpledrm|simple-framebuffer|efifb|vesafb|bochs*|cirrus*|qxl|vboxvideo) backend=xrender ;;
+                *) backend=glx; break ;;
+            esac
+        done
+    fi
+fi
+exec picom --backend "$backend" "$@"

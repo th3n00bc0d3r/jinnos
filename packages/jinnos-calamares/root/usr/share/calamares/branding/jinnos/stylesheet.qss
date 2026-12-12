@@ -14,3 +14,9 @@ QProgressBar { background-color: #1a120a; border: 1px solid #6b5a30; border-radi
 QProgressBar::chunk { background-color: #dcac52; border-radius: 5px; }
 #sidebarMenuApp { background-color: #0a0704; }
 #debugButton { background: transparent; }
+QCheckBox::indicator, QRadioButton::indicator { width: 14px; height: 14px;
+              border: 1px solid #dcac52; background-color: #1a120a; }
+QRadioButton::indicator { border-radius: 8px; }
+QCheckBox::indicator:checked, QRadioButton::indicator:checked { background-color: #dcac52; }
+QCheckBox::indicator:hover, QRadioButton::indicator:hover { border-color: #f2c96e; }
+QLabel:disabled { color: #b8a57a; }

@@ -12,21 +12,38 @@ OUT=$PWD/build/iso
 mkdir -p "$OUT"
 sudo rm -rf "$OUT/result" "$OUT/$ISO"
 
-sudo podman run --rm --privileged --security-opt label=disable --network host \
+PODMAN="sudo podman --cgroup-manager=cgroupfs"
+# builder image: Fedora 45 + livemedia-creator (made once, then reused)
+if ! $PODMAN image exists localhost/jinnos-builder:45; then
+    $PODMAN rm -f jinnos-builder-prep >/dev/null 2>&1 || :
+    $PODMAN run --name jinnos-builder-prep --security-opt label=disable -v "$OUT:/out" \
+        registry.fedoraproject.org/fedora:45 bash -euc "
+        exec >/out/builder-prep.log 2>&1
+        echo max_parallel_downloads=10 >> /etc/dnf/dnf.conf
+        dnf -y install lorax anaconda-tui pykickstart
+        dnf clean all" || { tail -20 "$OUT/builder-prep.log"; exit 1; }
+    $PODMAN commit -q jinnos-builder-prep localhost/jinnos-builder:45
+    $PODMAN rm jinnos-builder-prep >/dev/null
+fi
+
+$PODMAN run --rm --privileged --security-opt label=disable --network host \
     -v /dev:/dev \
     -v "$PWD/kickstart:/ks:ro,z" \
     -v "$PWD/build/repo:/jinnos-repo:ro,z" \
     -v "$OUT:/out:z" \
-    -v jinnos-dnf-cache:/var/cache/dnf \
-    registry.fedoraproject.org/fedora:45 bash -euc "
-        dnf -y -q install lorax anaconda-tui pykickstart >/dev/null
+    -v jinnos-dnf-cache:/var/cache/libdnf5 \
+    localhost/jinnos-builder:45 bash -euc "
+        exec >/out/container.log 2>&1
+        mkdir -p /out/logs
+        ( while sleep 20; do cp -f /tmp/*.log /out/logs/ 2>/dev/null; done ) &
         livemedia-creator --ks /ks/jinnos-live.ks --no-virt --make-iso --squashfs-only \
             --resultdir /out/result --logfile /out/lmc.log \
             --project JinnOS --releasever $VERSION --volid JinnOS-$VERSION-x86_64 \
             --iso-only --iso-name $ISO --nomacboot
+        cp -f /tmp/*.log /out/logs/ 2>/dev/null || :
         mv /out/result/$ISO /out/$ISO
         rm -rf /out/result
-    "
+    " || { tail -30 "$OUT/container.log"; exit 1; }
 cd "$OUT"
 sudo chown "$(id -u):$(id -g)" "$ISO"
 sha256sum "$ISO" > "$ISO.sha256"

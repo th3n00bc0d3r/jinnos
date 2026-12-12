@@ -1,6 +1,6 @@
 Name:           jinnos-desktop
 Version:        1.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        JinnOS desktop defaults, theme and performance settings
 License:        MIT
 URL:            https://github.com/th3n00bc0d3r/jinnos
@@ -84,6 +84,7 @@ dconf update >/dev/null 2>&1 || :
 %files
 %license LICENSE
 %{_sysconfdir}/skel/.config/
+%{_libexecdir}/jinnos/jinnos-picom
 %config(noreplace) %{_sysconfdir}/xdg/picom.conf
 %config(noreplace) %{_sysconfdir}/scx_loader/config.toml
 %{_sysconfdir}/systemd/user/xdg-desktop-portal.service
@@ -106,5 +107,9 @@ dconf update >/dev/null 2>&1 || :
 %{_datadir}/backgrounds/images/
 
 %changelog
+* Sat Dec 12 2026 Muhammad Bilal <th3n00bc0d3r@users.noreply.github.com> - 1.0.0-2
+- picom: xrender backend on virtual machines and without a GPU driver (fixes frozen screen)
+- Trim the default xfce4-session settings
+
 * Sat Dec 12 2026 Muhammad Bilal <th3n00bc0d3r@users.noreply.github.com> - 1.0.0-1
 - First release
