@@ -86,6 +86,7 @@ scripts/build-iso.sh       # -> build/iso/JinnOS-45-x86_64.iso (+ .sha256)
 - Website: <https://jinnos.wiki> (install guide: <https://jinnos.wiki/guide/>)
 - Product page: <https://jinn.systems/jinnos/>
 - Creator: <https://www.muhammadbilal.guru>
+- Help and community: <https://github.com/th3n00bc0d3r/jinnos/discussions>
 - Issues: <https://github.com/th3n00bc0d3r/jinnos/issues>
 
 ## License
