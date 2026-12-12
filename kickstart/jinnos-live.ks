@@ -59,6 +59,8 @@ zram-generator-defaults
 
 # live image + installer
 dracut-live
+# media check ("Test this media" boot entry) runs checkisomd5 from the initramfs
+isomd5sum
 livesys-scripts
 calamares
 glibc-all-langpacks
