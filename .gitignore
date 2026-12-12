@@ -1,0 +1,3 @@
+build/
+*.src.rpm
+packages/jinnos-logos/jinnos-logos-*.tar.bz2

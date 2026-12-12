@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""About JinnOS: system information, what JinnOS is, its creator, and credits."""
+import os, platform, re, shutil, subprocess, time
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, Gdk, GdkPixbuf, GLib, Pango
+
+VERSION = "1.0.0"
+DATA = os.environ.get("JINNOS_ABOUT_DATA", "/usr/share/jinnos-about")
+AUTHOR = "Muhammad Bilal"
+LINKS = [  # (label, url)
+    ("muhammadbilal.guru", "https://www.muhammadbilal.guru"),
+    ("jinn.systems", "https://jinn.systems"),
+    ("GitHub", "https://github.com/th3n00bc0d3r"),
+    ("LinkedIn", "https://linkedin.com/in/th3n00bc0d3r"),
+]
+
+CSS = b"""
+@define-color gold #dcac52; @define-color gold_hi #f2c96e; @define-color cream #f3e2b8;
+window.jinn { background: #0a0704; color: @cream; border: 1px solid alpha(@gold,0.6); }
+.jinn label { color: @cream; }
+.jinn .title { color: @gold_hi; font-size: 1.45em; font-weight: bold; }
+.jinn .sub { color: alpha(@cream,0.75); }
+.jinn .key { color: @gold; font-weight: bold; }
+.jinn .head { color: @gold_hi; font-weight: bold; font-size: 1.1em; }
+.jinn .dim { color: alpha(@cream,0.55); font-size: 0.9em; }
+.jinn stackswitcher button { background: transparent; color: @cream; border: 1px solid alpha(@gold,0.35);
+  box-shadow: none; text-shadow: none; padding: 4px 14px; }
+.jinn stackswitcher button:checked { background: alpha(@gold,0.22); color: @gold_hi; border-color: @gold; }
+.jinn stackswitcher button:hover { background: alpha(@gold,0.12); }
+.jinn button.link, .jinn button.act { background: transparent; color: @gold_hi; border: 1px solid alpha(@gold,0.5);
+  border-radius: 999px; padding: 4px 14px; box-shadow: none; text-shadow: none; }
+.jinn button.link:hover, .jinn button.act:hover { background: alpha(@gold,0.15); border-color: @gold_hi; }
+.jinn button.link label, .jinn button.act label { color: @gold_hi; }
+.jinn scrolledwindow, .jinn viewport { background: transparent; }
+.jinn separator { background: alpha(@gold,0.3); min-height: 1px; }
+"""
+
+
+def os_release():
+    d = {}
+    for p in ("/etc/os-release", "/usr/lib/os-release"):
+        try:
+            for line in open(p):
+                m = re.match(r'^([A-Z_]+)=("?)(.*)\2$', line.strip())
+                if m:
+                    d[m.group(1)] = m.group(3)
+            break
+        except OSError:
+            pass
+    return d
+
+
+def read(path, default=""):
+    try:
+        return open(path).read().strip()
+    except OSError:
+        return default
+
+
+def human(n):
+    for u in ("B", "KB", "MB", "GB", "TB"):
+        if n < 1024 or u == "TB":
+            return f"{n:.1f} {u}" if u not in ("B", "KB") else f"{n:.0f} {u}"
+        n /= 1024
+
+
+def gpus():
+    try:
+        out = subprocess.run(["lspci", "-mm"], capture_output=True, text=True, timeout=2).stdout
+    except (OSError, subprocess.SubprocessError):
+        return []
+    res = []
+    for line in out.splitlines():
+        f = re.findall(r'"([^"]*)"', line)
+        if len(f) >= 3 and re.search(r"VGA|3D|Display", f[0]):
+            res.append(f"{f[1].replace(' Corporation', '')} {f[2]}")
+    return res
+
+
+def system_info():
+    osr = os_release()
+    cpu = re.search(r"model name\s*:\s*(.+)", read("/proc/cpuinfo"))
+    cpu = re.sub(r"\s+", " ", cpu.group(1)) if cpu else platform.processor()
+    mem = re.search(r"MemTotal:\s*(\d+)", read("/proc/meminfo"))
+    st = os.statvfs("/")
+    up = float(read("/proc/uptime", "0").split()[0])
+    model = " ".join(x for x in (read("/sys/class/dmi/id/sys_vendor"),
+                                  read("/sys/class/dmi/id/product_name")) if x)
+    desk = os.environ.get("XDG_CURRENT_DESKTOP", "")
+    if "XFCE" in desk.upper() and shutil.which("xfce4-session"):
+        try:
+            v = subprocess.run(["xfce4-session", "--version"], capture_output=True, text=True, timeout=2).stdout
+            m = re.search(r"\(Xfce ([\d.]+)\)", v)
+            desk = f"Xfce {m.group(1)}" if m else "Xfce"
+        except (OSError, subprocess.SubprocessError):
+            pass
+    session = os.environ.get("XDG_SESSION_TYPE", "").upper()
+    rows = [
+        ("Operating system", osr.get("PRETTY_NAME", "Linux")),
+        ("Based on", "Fedora Linux " + osr.get("VERSION_ID", "")),
+        ("Kernel", platform.release()),
+        ("Desktop", f"{desk} ({session})" if session else desk),
+        ("Device", model),
+        ("Processor", f"{cpu} × {os.cpu_count()}"),
+        ("Graphics", "\n".join(gpus())),
+        ("Memory", human(int(mem.group(1)) * 1024) if mem else ""),
+        ("Disk (/)", f"{human(st.f_bavail * st.f_frsize)} free of {human(st.f_blocks * st.f_frsize)}"),
+        ("Uptime", time.strftime("%H h %M min", time.gmtime(up)) if up < 86400
+                   else f"{int(up // 86400)} d {time.strftime('%H h %M min', time.gmtime(up))}"),
+    ]
+    return osr, [(k, v) for k, v in rows if v]
+
+
+def label(text, cls=None, wrap=False, xalign=0.0, selectable=False, markup=False):
+    l = Gtk.Label(xalign=xalign, selectable=selectable)
+    (l.set_markup if markup else l.set_text)(text)
+    if wrap:
+        l.set_line_wrap(True)
+        l.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR)
+        l.set_max_width_chars(60)
+    if cls:
+        l.get_style_context().add_class(cls)
+    return l
+
+
+class About(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="About JinnOS")
+        self.get_style_context().add_class("jinn")
+        self.set_icon_name("jinnos-logo-icon")
+        self.set_position(Gtk.WindowPosition.CENTER)
+        scr = self.get_screen()
+        h = scr.get_height()
+        self.set_default_size(min(720, int(h * 0.62)), min(820, int(h * 0.78)))
+        prov = Gtk.CssProvider()
+        prov.load_from_data(CSS)
+        Gtk.StyleContext.add_provider_for_screen(scr, prov, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.connect("key-press-event", lambda w, e: e.keyval == Gdk.KEY_Escape and self.destroy())
+
+        self.osr, self.rows = system_info()
+        pad = 18
+        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, margin=pad)
+        self.add(root)
+
+        # header: wordmark + release line
+        wm = os.path.join(DATA, "jinnos-wordmark.png")
+        if os.path.exists(wm):
+            w = min(560, int(h * 0.42))
+            root.pack_start(Gtk.Image.new_from_pixbuf(
+                GdkPixbuf.Pixbuf.new_from_file_at_scale(wm, w, -1, True)), False, False, 0)
+        else:
+            root.pack_start(label("JinnOS", "title", xalign=0.5), False, False, 0)
+        name = self.osr.get("NAME", "JinnOS")
+        ver = self.osr.get("VERSION", self.osr.get("VERSION_ID", ""))
+        root.pack_start(label(f"{name} {ver}", "title", xalign=0.5), False, False, 0)
+        root.pack_start(label("A fast, beautiful Xfce desktop built on Fedora Linux", "sub", xalign=0.5),
+                        False, False, 0)
+
+        stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=150)
+        sw = Gtk.StackSwitcher(stack=stack, halign=Gtk.Align.CENTER, margin_top=6)
+        root.pack_start(sw, False, False, 0)
+        root.pack_start(stack, True, True, 0)
+        stack.add_titled(self.page_system(), "system", "System")
+        stack.add_titled(self.page_jinnos(), "jinnos", "JinnOS")
+        stack.add_titled(self.page_creator(), "creator", "Creator")
+        stack.add_titled(self.page_credits(), "credits", "Credits")
+
+        # footer actions
+        bar = Gtk.Box(spacing=8, halign=Gtk.Align.CENTER)
+        for text, cb in (("Copy system info", self.copy_info),
+                         ("Website", lambda *_: self.open(self.osr.get("HOME_URL", "https://jinn.systems"))),
+                         ("Report a bug", lambda *_: self.open(self.osr.get("BUG_REPORT_URL",
+                                                                "https://github.com/th3n00bc0d3r/jinnos/issues")))):
+            b = Gtk.Button(label=text)
+            b.get_style_context().add_class("act")
+            b.connect("clicked", cb)
+            bar.pack_start(b, False, False, 0)
+        root.pack_end(bar, False, False, 0)
+        self.connect("destroy", Gtk.main_quit)
+        self.show_all()
+
+    # ---------- pages ----------
+    def scroller(self, child):
+        s = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+        s.add(child)
+        return s
+
+    def page_system(self):
+        g = Gtk.Grid(column_spacing=18, row_spacing=8, margin_top=12, halign=Gtk.Align.CENTER)
+        logo = Gtk.Image.new_from_icon_name("jinnos-logo-icon", Gtk.IconSize.DIALOG)
+        logo.set_pixel_size(96)
+        g.attach(logo, 0, 0, 2, 1)
+        for i, (k, v) in enumerate(self.rows, 1):
+            kl = label(k, "key", xalign=1.0)
+            kl.set_valign(Gtk.Align.START)
+            g.attach(kl, 0, i, 1, 1)
+            g.attach(label(v, wrap=True, selectable=True), 1, i, 1, 1)
+        return self.scroller(g)
+
+    def section(self, box, head, body):
+        box.pack_start(label(head, "head"), False, False, 0)
+        box.pack_start(label(body, wrap=True, markup=True), False, False, 0)
+
+    def page_jinnos(self):
+        b = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=12)
+        self.section(b, "What is JinnOS?",
+            "JinnOS is a desktop Linux distribution built on Fedora Linux with the Xfce desktop. "
+            "It aims to feel fast, look crafted, and stay out of your way, with a gold-on-black "
+            "identity from the boot splash to the shutdown button.")
+        self.section(b, "Performance",
+            "• CachyOS kernel with the <b>scx_lavd</b> scheduler and ananicy-cpp rules\n"
+            "• Tuned zram, I/O scheduler and memory settings, a lean service set\n"
+            "• Hardware video decode/encode set up out of the box")
+        self.section(b, "Desktop",
+            "• Smooth macOS-style window animations (picom): windows minimize into their top-bar button\n"
+            "• Android-style app drawer with search over a blurred desktop\n"
+            "• Themed boot splash, login and lock screen, panels and dock")
+        self.section(b, "Jinn apps",
+            "• <b>Jinn Blackboard</b>: an infinite chalkboard for finger, pen or mouse\n"
+            "• <b>Jinn System Monitor</b>: live CPU, memory, temperature and network in the top bar\n"
+            "• <b>Burn &amp; Shut Down</b>, the login flame, and more")
+        return self.scroller(b)
+
+    def page_creator(self):
+        b = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, margin_top=12)
+        b.pack_start(label(AUTHOR, "title", xalign=0.5), False, False, 0)
+        b.pack_start(label("Founder · Technologist · Author", "sub", xalign=0.5), False, False, 0)
+        b.pack_start(label(
+            "JinnOS is created by Muhammad Bilal, founder of Jinn Systems and Jinn Studios, with 14+ "
+            "years in engineering and product. Jinn Systems builds intelligent hardware and developer "
+            "tools, including Jinn Panel, Jinn Notes and Jinn Code. JinnOS is one of its products.",
+            wrap=True, xalign=0.5), False, False, 4)
+        fl = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=False,
+                         halign=Gtk.Align.CENTER, min_children_per_line=2, max_children_per_line=4,
+                         column_spacing=6, row_spacing=6)
+        for text, url in LINKS:
+            btn = Gtk.Button(label=text)
+            btn.get_style_context().add_class("link")
+            btn.set_tooltip_text(url)
+            btn.connect("clicked", lambda _b, u=url: self.open(u))
+            fl.add(btn)
+        b.pack_start(fl, False, False, 6)
+        return self.scroller(b)
+
+    def page_credits(self):
+        b = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=12)
+        self.section(b, "Built on the work of",
+            "Fedora Linux · the Xfce desktop · the CachyOS kernel and sched-ext schedulers · "
+            "picom · linux-surface (touch support) · RPM Fusion · and thousands of open-source "
+            "contributors. Thank you.")
+        self.section(b, "License",
+            "JinnOS tools and artwork © Jinn Systems, released under the MIT License unless noted. "
+            "Every included package keeps its own license.")
+        self.section(b, "Trademarks",
+            "JinnOS is a Fedora Remix. It is not produced, sponsored or endorsed by the Fedora Project. "
+            "Fedora is a trademark of Red Hat, Inc.")
+        b.pack_start(label(f"jinnos-about {VERSION}", "dim"), False, False, 8)
+        return self.scroller(b)
+
+    # ---------- actions ----------
+    def open(self, url):
+        try:
+            Gtk.show_uri_on_window(self, url, Gtk.get_current_event_time())
+        except GLib.Error:
+            subprocess.Popen(["xdg-open", url])
+
+    def copy_info(self, btn):
+        text = "\n".join(f"{k}: {v}" for k, v in self.rows)
+        Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD).set_text(text, -1)
+        btn.set_label("Copied ✓")
+        GLib.timeout_add(1500, lambda: btn.set_label("Copy system info") or False)
+
+
+if __name__ == "__main__":
+    About()
+    Gtk.main()

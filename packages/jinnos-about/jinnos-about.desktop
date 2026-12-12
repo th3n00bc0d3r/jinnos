@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=About JinnOS
+Comment=System information, credits and links for JinnOS
+Exec=jinnos-about
+Icon=jinnos-logo-icon
+Terminal=false
+Categories=System;
+Keywords=about;system;info;version;jinnos;
+StartupNotify=true
