@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=JinnOS-Greeter
+Comment=JinnOS gold-on-black login theme
+
+[X-GNOME-Metatheme]
+GtkTheme=JinnOS-Greeter

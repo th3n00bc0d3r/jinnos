@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Files
+Exec=exo-open --launch FileManager %u
+Icon=org.xfce.filemanager
+Terminal=false
+StartupNotify=true

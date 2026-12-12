@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Application Finder
+Exec=xfce4-appfinder
+Icon=org.xfce.appfinder
+Terminal=false
+StartupNotify=true

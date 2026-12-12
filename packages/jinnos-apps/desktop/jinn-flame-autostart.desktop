@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=JinnOS flame at login
+Comment=Plays the JinnOS flame at login and after waking from sleep
+Exec=/usr/libexec/jinnos/jinn-flame-watch
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

@@ -1,0 +1,134 @@
+/* JinnOS greeter theme — gold on black, built on Adwaita-dark */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+@define-color jinn_gold        #dcac52;
+@define-color jinn_gold_bright #f2c96e;
+@define-color jinn_bronze      #82390e;
+@define-color jinn_text        #f3e2b8;
+@define-color jinn_dim         #9c8558;
+
+@define-color theme_selected_bg_color @jinn_gold;
+@define-color theme_selected_fg_color #120b02;
+@define-color accent_color @jinn_gold;
+
+/* ---------- Login card ---------- */
+#login_window, #power_window {
+  background-color: rgba(8, 5, 2, 0.82);
+  border: 1px solid alpha(@jinn_gold, 0.55);
+  border-radius: 14px;
+  box-shadow: 0 0 28px alpha(@jinn_gold, 0.22), 0 0 3px alpha(@jinn_bronze, 0.9);
+  color: @jinn_text;
+}
+#login_window #content_frame, #login_window #buttonbox_frame,
+#power_window #content_frame, #power_window #buttonbox_frame {
+  background: transparent; border: none; box-shadow: none;
+}
+#login_window label, #power_window label { color: @jinn_text; }
+
+/* ---------- Avatar ---------- */
+#user_image_border {
+  border: 2px solid alpha(@jinn_gold, 0.7);
+  border-radius: 50%;
+  padding: 2px;
+  background: transparent;
+}
+#user_image { -gtk-icon-style: symbolic; color: @jinn_gold; }
+
+/* ---------- User selector & entries ---------- */
+#user_combobox button, #user_combobox box.linked button {
+  background: rgba(0,0,0,0.55);
+  background-image: none;
+  border: 1px solid alpha(@jinn_gold, 0.45);
+  border-radius: 8px;
+  color: @jinn_text;
+  box-shadow: none;
+  text-shadow: none;
+}
+#user_combobox button:hover { border-color: @jinn_gold; }
+#user_combobox arrow { color: @jinn_gold; }
+
+#prompt_entry, entry#prompt_entry {
+  background: rgba(0,0,0,0.6);
+  background-image: none;
+  border: 1px solid alpha(@jinn_gold, 0.45);
+  border-radius: 8px;
+  color: @jinn_text;
+  caret-color: @jinn_gold_bright;
+  box-shadow: none;
+  padding: 4px 10px;
+}
+#prompt_entry:focus {
+  border-color: @jinn_gold_bright;
+  box-shadow: 0 0 0 1px alpha(@jinn_gold, 0.6), 0 0 10px alpha(@jinn_gold, 0.35);
+}
+#prompt_entry image { color: @jinn_gold; }
+#prompt_entry placeholder, #prompt_entry text placeholder { color: @jinn_dim; }
+#prompt_entry selection { background-color: @jinn_gold; color: #120b02; }
+
+/* ---------- Buttons ---------- */
+#login_button, #power_ok_button {
+  background-image: linear-gradient(to bottom, #f2c96e, #c8913a);
+  border: 1px solid #8a5a1c;
+  border-radius: 8px;
+  color: #1a1003;
+  font-weight: bold;
+  text-shadow: none;
+  box-shadow: 0 0 8px alpha(@jinn_gold, 0.35);
+  padding: 4px 18px;
+}
+#login_button label, #power_ok_button label { color: #1a1003; }
+#login_button:hover, #power_ok_button:hover {
+  background-image: linear-gradient(to bottom, #ffd98a, #d9a24a);
+  box-shadow: 0 0 14px alpha(@jinn_gold, 0.55);
+}
+#login_button:active, #power_ok_button:active {
+  background-image: linear-gradient(to bottom, #c8913a, #a8742a);
+}
+#cancel_button {
+  background: transparent;
+  background-image: none;
+  border: 1px solid alpha(@jinn_gold, 0.45);
+  border-radius: 8px;
+  color: @jinn_text;
+  box-shadow: none;
+  text-shadow: none;
+  padding: 4px 14px;
+}
+#cancel_button label { color: @jinn_text; }
+#cancel_button:hover { border-color: @jinn_gold; background: alpha(@jinn_gold, 0.08); }
+
+/* ---------- Error / info bar ---------- */
+#greeter_infobar, #greeter_infobar > revealer > box {
+  background: alpha(@jinn_bronze, 0.55);
+  background-image: none;
+  border: none;
+  color: @jinn_text;
+}
+#greeter_infobar label { color: #ffe7b0; }
+
+/* ---------- Top panel ---------- */
+#panel_window {
+  background: rgba(0, 0, 0, 0.55);
+  background-image: none;
+  border-bottom: 1px solid alpha(@jinn_gold, 0.25);
+  color: @jinn_gold;
+}
+#panel_window menubar, #panel_window menubar > menuitem {
+  background: transparent; color: @jinn_gold; box-shadow: none; border: none;
+}
+#panel_window menubar > menuitem label, #panel_window menubar > menuitem image { color: @jinn_gold; }
+#panel_window menubar > menuitem:hover {
+  background: alpha(@jinn_gold, 0.15); color: @jinn_gold_bright;
+}
+
+/* ---------- Drop-down menus ---------- */
+menu, .menu, .context-menu {
+  background: #0d0904;
+  border: 1px solid alpha(@jinn_gold, 0.35);
+  color: @jinn_text;
+}
+menu menuitem:hover, .menu menuitem:hover {
+  background: @jinn_gold; color: #120b02;
+}
+menu menuitem:hover label { color: #120b02; }
+menu menuitem check:checked, menu menuitem radio:checked { color: @jinn_gold; }

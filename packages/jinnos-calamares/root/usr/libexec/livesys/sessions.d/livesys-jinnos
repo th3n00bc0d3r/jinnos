@@ -1,0 +1,29 @@
+#!/usr/bin/sh
+# JinnOS live session setup for livesys (runs at boot of the live image only).
+# The live user gets the normal JinnOS desktop from /etc/skel; this adds the live bits.
+# SPDX-License-Identifier: MIT
+
+# the installer runs as root without asking the (password-less) live user
+echo 'liveuser ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/liveuser
+chmod 0440 /etc/sudoers.d/liveuser
+
+# log straight into the Xfce desktop
+sed -i 's/^#autologin-user=.*/autologin-user=liveuser/' /etc/lightdm/lightdm.conf
+sed -i 's/^#autologin-user-timeout=.*/autologin-user-timeout=0/' /etc/lightdm/lightdm.conf
+sed -i 's/^#user-session=.*/user-session=xfce/' /etc/lightdm/lightdm.conf
+
+# no screen locking or sleep in the live session
+mkdir -p /home/liveuser/.config/autostart
+printf '%s\n' '[Desktop Entry]' 'Hidden=true' > /home/liveuser/.config/autostart/light-locker.desktop
+printf '%s\n' '[Desktop Entry]' 'Hidden=true' > /home/liveuser/.config/autostart/jinn-flame.desktop
+
+# "Install JinnOS" on the desktop, marked trusted
+mkdir -p /home/liveuser/Desktop
+cp /usr/share/applications/jinnos-install.desktop /home/liveuser/Desktop/
+chmod +x /home/liveuser/Desktop/jinnos-install.desktop
+chown -R liveuser:liveuser /home/liveuser
+sum="$(sha256sum /home/liveuser/Desktop/jinnos-install.desktop | awk '{print $1}')"
+sudo -u liveuser dbus-launch gio set -t string /home/liveuser/Desktop/jinnos-install.desktop \
+    metadata::xfce-exe-checksum "$sum" 2>/dev/null || :
+
+rm -f /etc/xdg/autostart/org.mageia.dnfdragora-updater.desktop || :

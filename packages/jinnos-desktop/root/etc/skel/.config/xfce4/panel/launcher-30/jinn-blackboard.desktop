@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Jinn Blackboard
+Exec=jinn-blackboard
+Icon=jinn-blackboard
+Terminal=false
+StartupNotify=true

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Burn & Shut Down
+Comment=Burn the desktop to ash, then power off (Esc cancels)
+Exec=jinn-burn
+Icon=jinn-burn
+Terminal=false
+StartupNotify=false
+Categories=System;
+Keywords=shutdown;power;off;

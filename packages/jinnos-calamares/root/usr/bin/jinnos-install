@@ -1,0 +1,8 @@
+#!/bin/bash
+# Start the JinnOS installer (Calamares) as root, keeping the X display.
+if [ "$(id -u)" -ne 0 ]; then
+    exec sudo -n -E env DISPLAY="$DISPLAY" XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}" \
+        QT_QPA_PLATFORMTHEME=gtk3 /usr/bin/calamares "$@" 2>/dev/null \
+      || exec pkexec env DISPLAY="$DISPLAY" XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}" /usr/bin/calamares "$@"
+fi
+exec /usr/bin/calamares "$@"

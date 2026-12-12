@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""JinnOS app drawer: Android-style full-screen app grid with search, over a blurred desktop.
+
+Run again (or press Esc / click empty space) to close. Single instance via GtkApplication.
+Type to search; Enter opens the first match; arrows move through the grid.
+"""
+import gi
+gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
+from gi.repository import Gtk, Gdk, GdkPixbuf, Gio, GLib
+import cairo
+
+FADE = 0.14          # seconds, open/close fade
+BLUR_DIV = 20        # blur strength: screenshot is shrunk by this factor, then smoothed back up
+TINT = 0.55          # darkness over the blurred desktop
+
+CSS = b"""
+@define-color gold #dcac52;
+@define-color gold_hi #f2c96e;
+@define-color cream #f3e2b8;
+#drawer { background: transparent; }
+#search {
+  background: rgba(10,7,3,0.55); color: @cream; caret-color: @gold_hi;
+  border: 1px solid alpha(@gold,0.55); border-radius: 999px;
+  padding: 10px 22px; box-shadow: none; font-size: 1.15em;
+}
+#search:focus { border-color: @gold_hi; box-shadow: 0 0 14px alpha(@gold,0.35); }
+#search image { color: @gold; }
+#grid { background: transparent; }
+#grid flowboxchild { border-radius: 18px; padding: 10px 4px; border: 1px solid transparent;
+  transition: all 120ms ease-out; outline: none; }
+#grid flowboxchild:hover, #grid flowboxchild:focus {
+  background: alpha(@gold,0.13); border-color: alpha(@gold,0.40); box-shadow: 0 0 12px alpha(@gold,0.25); }
+#grid label { color: @cream; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
+#empty { color: alpha(@cream,0.6); font-size: 1.1em; }
+scrollbar slider { background: alpha(@gold,0.45); min-width: 4px; }
+"""
+
+
+def blurred_desktop(geo):
+    """Screenshot the monitor and return a small, smoothed pixbuf (cheap 2-pass blur)."""
+    root = Gdk.get_default_root_window()
+    shot = Gdk.pixbuf_get_from_window(root, geo.x, geo.y, geo.width, geo.height)
+    if shot is None:
+        return None
+    w, h = max(1, geo.width // BLUR_DIV), max(1, geo.height // BLUR_DIV)
+    tiny = shot.scale_simple(w, h, GdkPixbuf.InterpType.BILINEAR)   # area-averaged shrink
+    # upscale to 1/4 so the final 4x cairo stretch is smooth (no blocky pixels)
+    return tiny.scale_simple(geo.width // 4, geo.height // 4, GdkPixbuf.InterpType.BILINEAR)
+
+
+class Drawer(Gtk.ApplicationWindow):
+    def __init__(self, app):
+        super().__init__(application=app, name="drawer", title="Apps")
+        self.closing = False
+        self.bg = None
+        self.ready_focus = False
+
+        disp = Gdk.Display.get_default()
+        seat_ptr = disp.get_default_seat().get_pointer()
+        _, px, py = seat_ptr.get_position()
+        mon = disp.get_monitor_at_point(px, py)
+        self.geo = geo = mon.get_geometry()
+        self.small = blurred_desktop(geo)           # take before our window maps
+
+        # responsive sizing from the monitor height
+        self.icon_px = max(40, min(96, geo.height // 22))
+        cell_w = int(self.icon_px * 1.9)
+
+        self.set_decorated(False)
+        self.set_skip_taskbar_hint(True)
+        self.set_skip_pager_hint(True)
+        self.set_keep_above(True)
+        self.set_app_paintable(True)
+        screen = self.get_screen()
+        if screen.get_rgba_visual() and screen.is_composited():
+            self.set_visual(screen.get_rgba_visual())
+        self.move(geo.x, geo.y)
+        self.set_default_size(geo.width, geo.height)
+
+        prov = Gtk.CssProvider()
+        prov.load_from_data(CSS)
+        Gtk.StyleContext.add_provider_for_screen(screen, prov, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+        # layout: search on top, grid below, content column capped at a readable width
+        pad = max(16, geo.height // 30)
+        col_w = min(geo.width - 2 * pad, cell_w * 9)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=pad, halign=Gtk.Align.CENTER)
+        box.set_size_request(col_w, -1)
+        box.set_margin_top(pad * 2)
+        box.set_margin_bottom(pad)
+        self.box = box
+
+        self.search = Gtk.SearchEntry(name="search", placeholder_text="Search apps",
+                                      halign=Gtk.Align.CENTER)
+        self.search.set_size_request(min(col_w, max(320, geo.width // 3)), -1)
+        self.search.connect("search-changed", self.on_search)
+        self.search.connect("activate", self.launch_first)
+        self.search.connect("key-press-event", self.on_search_key)
+        box.pack_start(self.search, False, False, 0)
+
+        self.grid = Gtk.FlowBox(name="grid", homogeneous=True, valign=Gtk.Align.START,
+                                selection_mode=Gtk.SelectionMode.NONE,
+                                activate_on_single_click=True,
+                                min_children_per_line=3, max_children_per_line=12,
+                                row_spacing=pad // 2, column_spacing=pad // 3)
+        self.grid.connect("child-activated", lambda _f, c: self.launch(c.app))
+        self.grid.set_filter_func(self.filter_fn)
+        self.grid.set_sort_func(self.sort_fn)
+
+        self.empty = Gtk.Label(name="empty", label="No apps found", no_show_all=True)
+        inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        inner.pack_start(self.grid, False, False, 0)
+        inner.pack_start(self.empty, False, False, pad)
+
+        sw = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, overlay_scrolling=True)
+        sw.set_kinetic_scrolling(True)
+        sw.add(inner)
+        box.pack_start(sw, True, True, 0)
+        self.add(box)
+
+        self.cell_w = cell_w
+        self.query = ""
+        self.connect("draw", self.on_draw)
+        self.connect("realize", self.on_realize)
+        self.connect("key-press-event", self.on_key)
+        self.connect("button-press-event", self.on_click)
+        self.connect("focus-in-event", lambda *a: setattr(self, "ready_focus", True))
+        self.connect("focus-out-event", self.on_focus_out)
+        self.add_events(Gdk.EventMask.BUTTON_PRESS_MASK)
+
+        self.set_opacity(0)
+        self.show_all()
+        self.fullscreen_on_monitor(screen, self.monitor_index(disp, mon))
+        self.present()
+        self.search.grab_focus()
+        GLib.idle_add(self.populate)
+        self.animate(0, 1)
+
+    @staticmethod
+    def monitor_index(disp, mon):
+        for i in range(disp.get_n_monitors()):
+            if disp.get_monitor(i) == mon:
+                return i
+        return 0
+
+    # ---------- background ----------
+    def on_realize(self, _w):
+        """Render the blurred, tinted backdrop once into an X-side surface; draw = one blit."""
+        g = self.geo
+        self.bg = self.get_window().create_similar_surface(cairo.CONTENT_COLOR, g.width, g.height)
+        cr = cairo.Context(self.bg)
+        if self.small is not None:
+            cr.save()
+            cr.scale(g.width / self.small.get_width(), g.height / self.small.get_height())
+            Gdk.cairo_set_source_pixbuf(cr, self.small, 0, 0)
+            cr.get_source().set_filter(cairo.FILTER_GOOD)
+            cr.paint()
+            cr.restore()
+        grad = cairo.LinearGradient(0, 0, 0, g.height)
+        grad.add_color_stop_rgba(0, 0.02, 0.015, 0.005, TINT + 0.1)
+        grad.add_color_stop_rgba(1, 0.02, 0.015, 0.005, TINT - 0.05)
+        cr.set_source(grad)
+        cr.paint()
+        self.small = None                               # free the client-side copy
+
+    def on_draw(self, _w, cr):
+        if self.bg is not None:
+            cr.save()
+            cr.set_source_surface(self.bg, 0, 0)
+            cr.set_operator(cairo.OPERATOR_SOURCE)
+            cr.paint()
+            cr.restore()                                # children must draw with OVER
+        return False
+
+    # ---------- apps ----------
+    def populate(self):
+        seen = set()
+        apps = []
+        for a in Gio.AppInfo.get_all():
+            if not a.should_show() or a.get_id() in seen or a.get_id() == "jinn-drawer.desktop":
+                continue
+            seen.add(a.get_id())
+            apps.append(a)
+        apps.sort(key=lambda a: a.get_display_name().casefold())
+        for i, a in enumerate(apps):
+            self.grid.add(self.make_tile(a, i))
+        self.grid.show_all()
+        return False
+
+    def make_tile(self, app, order):
+        v = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        icon = app.get_icon() or Gio.ThemedIcon.new("application-x-executable")
+        img = Gtk.Image.new_from_gicon(icon, Gtk.IconSize.DIALOG)
+        img.set_pixel_size(self.icon_px)
+        name = app.get_display_name()
+        lbl = Gtk.Label(label=name, justify=Gtk.Justification.CENTER, lines=2,
+                        ellipsize=3, wrap=True, max_width_chars=12)  # 3 = Pango END
+        lbl.set_line_wrap_mode(2)                                     # WORD_CHAR
+        v.pack_start(img, False, False, 0)
+        v.pack_start(lbl, False, False, 0)
+        child = Gtk.FlowBoxChild()
+        child.set_size_request(self.cell_w, -1)
+        child.add(v)
+        child.set_tooltip_text(app.get_description() or name)
+        child.app = app
+        child.order = order
+        child.name_l = name.casefold()
+        extra = [app.get_executable() or ""]
+        if isinstance(app, Gio.DesktopAppInfo):
+            extra += [app.get_generic_name() or ""] + list(app.get_keywords() or [])
+        child.hay = " ".join([child.name_l] + extra).casefold()
+        return child
+
+    def score(self, c):
+        q = self.query
+        if c.name_l.startswith(q):
+            return 0
+        if (" " + q) in c.name_l or ("-" + q) in c.name_l:
+            return 1
+        return 2 if q in c.name_l else 3
+
+    def filter_fn(self, c):
+        return not self.query or self.query in c.hay
+
+    def sort_fn(self, a, b):
+        if self.query:
+            d = self.score(a) - self.score(b)
+            if d:
+                return d
+        return a.order - b.order
+
+    def on_search(self, entry):
+        self.query = entry.get_text().strip().casefold()
+        self.grid.invalidate_filter()
+        self.grid.invalidate_sort()
+        any_ = any(self.filter_fn(c) for c in self.grid.get_children())
+        self.empty.set_visible(not any_)
+
+    def first_visible(self):
+        best = None
+        for c in self.grid.get_children():
+            if self.filter_fn(c) and (best is None or self.sort_fn(c, best) < 0):
+                best = c
+        return best
+
+    def launch_first(self, _e):
+        c = self.first_visible()
+        if c:
+            self.launch(c.app)
+
+    def launch(self, app):
+        ctx = Gdk.Display.get_default().get_app_launch_context()
+        ctx.set_timestamp(Gtk.get_current_event_time())
+        try:
+            app.launch([], ctx)
+        except GLib.Error as e:
+            print("launch failed:", e.message)
+        self.close_drawer(fast=True)
+
+    # ---------- input ----------
+    def on_search_key(self, _w, ev):
+        if ev.keyval == Gdk.KEY_Down:
+            c = self.first_visible()
+            if c:
+                c.grab_focus()
+            return True
+        return False
+
+    def on_key(self, _w, ev):
+        if ev.keyval == Gdk.KEY_Escape:
+            if self.search.get_text():
+                self.search.set_text("")
+                self.search.grab_focus()
+            else:
+                self.close_drawer()
+            return True
+        # typing while the grid has focus goes to the search box
+        if not self.search.has_focus() and ev.string and ev.string.isprintable() \
+                and ev.keyval not in (Gdk.KEY_space, Gdk.KEY_Return):
+            self.search.grab_focus_without_selecting()
+            return self.search.event(ev)
+        return False
+
+    def on_click(self, _w, ev):
+        # click on empty backdrop (not on a tile / search) closes, like tapping outside
+        if ev.button in (1, 3) and ev.window == self.get_window():
+            self.close_drawer()
+        return False
+
+    def on_focus_out(self, *_):
+        if self.ready_focus:
+            self.close_drawer(fast=True)
+        return False
+
+    # ---------- fade ----------
+    def animate(self, a, b, done=None):
+        start = [None]
+
+        def tick(_w, clock):
+            t = clock.get_frame_time() / 1e6
+            if start[0] is None:
+                start[0] = t
+            k = min(1.0, (t - start[0]) / FADE)
+            k = 1 - (1 - k) ** 3
+            self.set_opacity(a + (b - a) * k)
+            if k >= 1:
+                if done:
+                    done()
+                return GLib.SOURCE_REMOVE
+            return GLib.SOURCE_CONTINUE
+        self.add_tick_callback(tick)
+
+    def close_drawer(self, fast=False):
+        if self.closing:
+            return
+        self.closing = True
+        if fast:
+            self.destroy()
+        else:
+            self.animate(self.get_opacity(), 0, self.destroy)
+
+
+class App(Gtk.Application):
+    def __init__(self):
+        super().__init__(application_id="org.jinnos.Drawer")
+        self.win = None
+
+    def do_activate(self):
+        if self.win and not self.win.closing:
+            self.win.close_drawer()          # launched again -> toggle closed
+            return
+        self.win = Drawer(self)
+
+
+if __name__ == "__main__":
+    App().run(None)

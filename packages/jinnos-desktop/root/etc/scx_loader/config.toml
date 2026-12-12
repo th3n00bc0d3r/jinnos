@@ -1,0 +1,3 @@
+# JinnOS: low-latency interactive scheduler (sched-ext)
+default_sched = "scx_lavd"
+default_mode = "Auto"

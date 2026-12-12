@@ -45,7 +45,7 @@ Do not use Google Drive, MEGA or similar.
 - **Category:** Desktop, Live Medium
 - **Status:** Active
 - **Description:** JinnOS is a desktop distribution based on Fedora Linux with the Xfce
-  desktop, built by Jinn Systems. It ships the CachyOS kernel with the scx_lavd scheduler and
+  desktop, built by Jinn Systems. It ships Fedora's Secure Boot-signed kernel with the scx_lavd sched-ext scheduler and
   tuned memory and I/O settings for a responsive desktop, macOS-style window animations through
   picom, an Android-style app drawer, a gold-on-black theme from boot splash to shutdown, and
   small Jinn applications such as Jinn Blackboard (an infinite chalkboard for touch, pen or

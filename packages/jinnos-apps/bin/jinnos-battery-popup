@@ -1,0 +1,247 @@
+#!/usr/bin/python3 -I
+"""JinnOS: battery / power-mode popup for the Xfce panel.
+Click the battery widget to open, click again / Esc / click elsewhere to close."""
+import os, signal, subprocess, sys
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, Gdk, GLib, Gio
+
+import time
+RUNDIR = os.environ.get("XDG_RUNTIME_DIR", "/tmp")
+PIDFILE = os.path.join(RUNDIR, "battery-popup.pid")
+CLOSED = os.path.join(RUNDIR, "battery-popup.closed")
+
+# --- the click on the panel icon that closed us (focus-out) also launches us again: ignore it
+try:
+    if time.time() - os.path.getmtime(CLOSED) < 0.5:
+        sys.exit(0)
+except FileNotFoundError:
+    pass
+
+# --- toggle: if already open, close it and exit
+try:
+    old = int(open(PIDFILE).read())
+    os.kill(old, signal.SIGTERM)
+    os.remove(PIDFILE)
+    sys.exit(0)
+except (FileNotFoundError, ValueError, ProcessLookupError):
+    pass
+open(PIDFILE, "w").write(str(os.getpid()))
+
+PROFILES = [("power-saver", "Power saver", "power-profile-power-saver-symbolic"),
+            ("balanced", "Balanced", "power-profile-balanced-symbolic"),
+            ("performance", "Performance", "power-profile-performance-symbolic")]
+BL = "/sys/class/backlight"
+
+
+def run(*cmd):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=5).stdout
+    except Exception:
+        return ""
+
+
+def battery():
+    dev = next((l for l in run("upower", "-e").split() if "battery_" in l), None)
+    d = {}
+    for line in run("upower", "-i", dev).splitlines() if dev else []:
+        if ":" in line:
+            k, v = line.split(":", 1)
+            d[k.strip()] = v.strip().strip("'")
+    return d
+
+
+def fmt_time(s):
+    try:
+        v, u = s.split()[:2]
+        m = float(v) * (60 if u.startswith("hour") else 1440 if u.startswith("day") else 1)
+        m = int(m + 0.5)
+        return f"{m // 60}h {m % 60:02d}m" if m >= 60 else f"{m}m"
+    except Exception:
+        return None
+
+
+class Popup(Gtk.Window):
+    def __init__(self):
+        super().__init__(type=Gtk.WindowType.TOPLEVEL)
+        self.set_decorated(False)
+        self.set_resizable(False)
+        self.set_skip_taskbar_hint(True)
+        self.set_skip_pager_hint(True)
+        self.set_keep_above(True)
+        self.set_type_hint(Gdk.WindowTypeHint.DIALOG)
+        self.stick()
+        self.connect("key-press-event", lambda w, e: e.keyval == Gdk.KEY_Escape and self.quit())
+        self.connect("focus-out-event", lambda *a: self.quit())
+
+        css = Gtk.CssProvider()
+        css.load_from_data(b"""
+            .popup { padding: 14px 16px; border: 1px solid alpha(currentColor, 0.15); }
+            .big { font-size: 140%; font-weight: bold; }
+            .dim { opacity: 0.7; }
+            .section { font-weight: bold; margin-top: 6px; }
+        """)
+        Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), css,
+                                                 Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        box.get_style_context().add_class("popup")
+        box.set_size_request(340, -1)
+        self.add(box)
+
+        # Battery header
+        hdr = Gtk.Box(spacing=10)
+        self.bicon = Gtk.Image()
+        self.bicon.set_pixel_size(40)
+        hdr.pack_start(self.bicon, False, False, 0)
+        v = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        self.lpct = Gtk.Label(xalign=0); self.lpct.get_style_context().add_class("big")
+        self.lstate = Gtk.Label(xalign=0)
+        v.pack_start(self.lpct, False, False, 0); v.pack_start(self.lstate, False, False, 0)
+        hdr.pack_start(v, True, True, 0)
+        box.pack_start(hdr, False, False, 0)
+        self.ldetail = Gtk.Label(xalign=0); self.ldetail.get_style_context().add_class("dim")
+        box.pack_start(self.ldetail, False, False, 0)
+
+        box.pack_start(Gtk.Separator(), False, False, 2)
+
+        # Power mode
+        lm = Gtk.Label(label="Power mode", xalign=0); lm.get_style_context().add_class("section")
+        box.pack_start(lm, False, False, 0)
+        modes = Gtk.Box(spacing=0)
+        modes.get_style_context().add_class("linked")
+        self.mbuttons = {}
+        group = None
+        for key, name, icon in PROFILES:
+            b = Gtk.RadioButton.new_from_widget(group)
+            group = group or b
+            b.set_mode(False)  # look like toggle buttons
+            inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
+            inner.set_margin_top(4); inner.set_margin_bottom(4)
+            img = Gtk.Image.new_from_icon_name(icon, Gtk.IconSize.LARGE_TOOLBAR)
+            inner.pack_start(img, False, False, 0)
+            inner.pack_start(Gtk.Label(label=name), False, False, 0)
+            b.add(inner)
+            b.connect("toggled", self.on_mode, key)
+            modes.pack_start(b, True, True, 0)
+            self.mbuttons[key] = b
+        box.pack_start(modes, False, False, 0)
+        self.lmodeinfo = Gtk.Label(xalign=0); self.lmodeinfo.get_style_context().add_class("dim")
+        self.lmodeinfo.set_line_wrap(True); self.lmodeinfo.set_max_width_chars(40)
+        box.pack_start(self.lmodeinfo, False, False, 0)
+
+        # Brightness
+        self.bl = next(iter(sorted(os.listdir(BL))), None) if os.path.isdir(BL) else None
+        if self.bl:
+            lb = Gtk.Label(label="Brightness", xalign=0); lb.get_style_context().add_class("section")
+            box.pack_start(lb, False, False, 0)
+            self.blmax = int(open(f"{BL}/{self.bl}/max_brightness").read())
+            hb = Gtk.Box(spacing=6)
+            hb.pack_start(Gtk.Image.new_from_icon_name("display-brightness-symbolic", Gtk.IconSize.MENU), False, False, 0)
+            self.scale = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 5, 100, 1)
+            self.scale.set_draw_value(True); self.scale.set_value_pos(Gtk.PositionType.RIGHT)
+            self.scale.set_digits(0)
+            self.scale.set_value(round(100 * self.read_bl() / self.blmax))
+            self.scale.connect("value-changed", self.on_bright)
+            hb.pack_start(self.scale, True, True, 0)
+            box.pack_start(hb, False, False, 0)
+            self.bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
+
+        box.pack_start(Gtk.Separator(), False, False, 2)
+
+        bset = Gtk.Button.new_with_label("Power Manager Settings…")
+        bset.set_image(Gtk.Image.new_from_icon_name("preferences-system-symbolic", Gtk.IconSize.BUTTON))
+        bset.set_always_show_image(True)
+        bset.connect("clicked", lambda *a: (subprocess.Popen(["xfce4-power-manager-settings"]), self.quit()))
+        box.pack_start(bset, False, False, 0)
+
+        self.refresh()
+        GLib.timeout_add_seconds(3, self.refresh)
+
+    # ---------------------------------------------------------------
+    def read_bl(self):
+        return int(open(f"{BL}/{self.bl}/brightness").read())
+
+    def on_bright(self, scale):
+        val = int(scale.get_value() * self.blmax / 100)
+        try:
+            self.bus.call_sync("org.freedesktop.login1", "/org/freedesktop/login1/session/auto",
+                               "org.freedesktop.login1.Session", "SetBrightness",
+                               GLib.Variant("(ssu)", ("backlight", self.bl, val)),
+                               None, Gio.DBusCallFlags.NONE, -1, None)
+        except Exception as e:
+            print("brightness:", e, file=sys.stderr)
+
+    def on_mode(self, button, key):
+        if button.get_active() and not self._updating:
+            run("powerprofilesctl", "set", key)
+            self.refresh()
+
+    _updating = False
+
+    def refresh(self):
+        b = battery()
+        pct = b.get("percentage", "?").split(".")[0].rstrip("%")
+        state = b.get("state", "unknown")
+        self.bicon.set_from_icon_name(b.get("icon-name", "battery-missing-symbolic"), Gtk.IconSize.DIALOG)
+        self.lpct.set_text(f"{pct}%")
+        if state == "discharging":
+            t = fmt_time(b.get("time to empty", ""))
+            s = f"On battery — {t} left" if t else "On battery — estimating…"
+        elif state == "charging":
+            t = fmt_time(b.get("time to full", ""))
+            s = f"Charging — {t} until full" if t else "Charging"
+        elif state == "fully-charged":
+            s = "Plugged in — fully charged"
+        else:
+            s = "Plugged in — not charging"
+        self.lstate.set_text(s)
+        rate = b.get("energy-rate", "?")
+        try:
+            health = f"{float(b.get('capacity', '0').rstrip('%')):.0f}%"
+        except ValueError:
+            health = "?"
+        self.ldetail.set_text(f"Power draw {rate}  ·  Battery health {health}")
+
+        cur = run("powerprofilesctl", "get").strip()
+        self._updating = True
+        if cur in self.mbuttons:
+            self.mbuttons[cur].set_active(True)
+        self._updating = False
+        info = {"power-saver": "Longest battery life; lower CPU speed and brightness limits.",
+                "balanced": "Good mix of performance and battery life (recommended).",
+                "performance": "Maximum CPU speed; more heat, fan noise and battery drain."}
+        self.lmodeinfo.set_text(info.get(cur, ""))
+        return True
+
+    def place(self):
+        self.show_all()
+        disp = Gdk.Display.get_default()
+        seat = disp.get_default_seat()
+        _, px, py = seat.get_pointer().get_position()
+        mon = disp.get_monitor_at_point(px, py).get_workarea()
+        w, h = self.get_size()
+        x = min(max(px - w // 2, mon.x + 4), mon.x + mon.width - w - 4)
+        y = mon.y + 4 if py < mon.y + mon.height // 2 else mon.y + mon.height - h - 4
+        self.move(x, y)
+        self.present()
+        GLib.timeout_add(150, lambda: self.get_window() and self.get_window().focus(Gdk.CURRENT_TIME) and False)
+
+    def quit(self, *a):
+        try:
+            open(CLOSED, "w").close()
+        except Exception:
+            pass
+        try:
+            if int(open(PIDFILE).read()) == os.getpid():
+                os.remove(PIDFILE)
+        except Exception:
+            pass
+        Gtk.main_quit()
+
+
+signal.signal(signal.SIGTERM, lambda *a: GLib.idle_add(Gtk.main_quit))
+win = Popup()
+win.connect("destroy", win.quit)
+win.place()
+Gtk.main()

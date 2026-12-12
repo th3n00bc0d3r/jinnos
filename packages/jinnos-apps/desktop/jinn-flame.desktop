@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Jinn Flame
+Comment=Light the JinnOS flame
+Exec=jinn-flame
+Icon=jinn-flame
+Terminal=false
+StartupNotify=false
+Categories=Amusement;

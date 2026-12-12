@@ -1,0 +1,37 @@
+#!/bin/bash
+# JinnOS: battery widget for xfce4-genmon-plugin (icon + % + time left; click = popup)
+DEV=$(upower -e 2>/dev/null | grep -m1 battery_)
+[ -z "$DEV" ] && { echo "<txt></txt>"; exit 0; }   # no battery (desktop PC): show nothing
+info=$(upower -i "$DEV")
+get() { awk -F': *' -v k="$1" '$1 ~ "^ *"k"$" {print $2; exit}' <<<"$info"; }
+
+pct=$(get percentage | tr -d '%' | cut -d. -f1)
+state=$(get state)
+icon=$(get icon-name | tr -d "'")
+rate=$(get energy-rate)
+
+# upower gives "3.2 hours" / "45.0 minutes" -> "3h 12m" / "45m"
+fmt() {
+  awk '{ v=$1; u=$2; if (u ~ /hour/) m=v*60; else if (u ~ /day/) m=v*1440; else m=v;
+         m=int(m+0.5); h=int(m/60); r=m%60;
+         if (h>0) printf "%dh %02dm", h, r; else printf "%dm", r }' <<<"$1"
+}
+
+case "$state" in
+  discharging) t=$(get "time to empty"); [ -n "$t" ] && left="$(fmt "$t")" || left="…"; label="${pct}%  ${left}" ;;
+  charging)    t=$(get "time to full");  [ -n "$t" ] && left="$(fmt "$t")" || left="…"; label="${pct}%  ⚡${left}" ;;
+  fully-charged) label="${pct}%  ⚡full" ;;
+  *)           label="${pct}%  ⚡" ;;   # pending-charge / plugged in, not charging
+esac
+
+col=""; [ "$state" = discharging ] && { [ "$pct" -le 10 ] && col="#ff5555" || { [ "$pct" -le 20 ] && col="#ffb86c"; }; }
+[ -n "$col" ] && label="<span foreground='$col'>$label</span>"
+
+prof=$(powerprofilesctl get 2>/dev/null)
+POP=/usr/libexec/jinnos/jinnos-battery-popup
+
+echo "<icon>${icon:-battery-missing-symbolic}</icon>"
+echo "<iconclick>$POP</iconclick>"
+echo "<txt> $label </txt>"
+echo "<txtclick>$POP</txtclick>"
+printf '<tool>Battery: %s%% (%s)\nPower draw: %s\nPower mode: %s\nClick for power settings</tool>\n' "$pct" "$state" "${rate:-?}" "${prof:-?}"

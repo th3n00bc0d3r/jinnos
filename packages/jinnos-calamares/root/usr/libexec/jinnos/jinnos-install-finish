@@ -1,0 +1,43 @@
+#!/bin/bash
+# JinnOS installer, last step (runs inside the newly installed system):
+# fresh boot entries + initramfs for this machine, EFI stub config, SELinux relabel.
+set -u
+log() { echo "jinnos-install-finish: $*"; }
+
+ROOT_UUID=$(findmnt -no UUID /)
+BOOT_DIR_UUID=$(findmnt -no UUID -T /boot)
+log "root UUID $ROOT_UUID, /boot on $BOOT_DIR_UUID"
+
+# 1. kernel command line for new boot entries (grub2-mkconfig below adds LUKS/resume options)
+echo "root=UUID=$ROOT_UUID ro rhgb quiet" > /etc/kernel/cmdline
+
+# 2. boot entries + initramfs: the ones from the image belong to the build machine
+rm -f /boot/loader/entries/*.conf
+for mod in /usr/lib/modules/*/; do
+    kver=$(basename "$mod")
+    [ -f "$mod/vmlinuz" ] || continue
+    log "kernel-install add $kver"
+    kernel-install add "$kver" "$mod/vmlinuz" || log "kernel-install failed for $kver"
+done
+
+# 3. GRUB config, and put the final options (root, LUKS, rhgb quiet) into every entry
+grub2-mkconfig -o /boot/grub2/grub.cfg --update-bls-cmdline || grub2-mkconfig -o /boot/grub2/grub.cfg
+
+# 4. UEFI: Fedora's signed grub reads EFI/fedora/grub.cfg, which must point at /boot/grub2
+if [ -d /sys/firmware/efi ] && [ -d /boot/efi/EFI/fedora ]; then
+    if [ "$(findmnt -no TARGET -T /boot)" = "/boot" ]; then prefix=/grub2; else prefix=/boot/grub2; fi
+    cat > /boot/efi/EFI/fedora/grub.cfg <<EOF
+search --no-floppy --fs-uuid --set=dev $BOOT_DIR_UUID
+set prefix=(\$dev)$prefix
+export \$prefix
+configfile \$prefix/grub.cfg
+EOF
+    log "wrote EFI/fedora/grub.cfg"
+fi
+
+# 5. JinnOS boot splash in the new initramfs is already set; relabel SELinux on first boot
+touch /.autorelabel
+# live-session leftovers (the packages step removes livesys-scripts and the installer next)
+systemctl disable livesys.service livesys-late.service >/dev/null 2>&1 || :
+rm -f /etc/sudoers.d/liveuser /etc/xdg/autostart/jinnos-live-welcome.desktop
+exit 0

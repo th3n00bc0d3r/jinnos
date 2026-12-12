@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=JinnOS live welcome
+Exec=/usr/libexec/jinnos/jinnos-live-welcome
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

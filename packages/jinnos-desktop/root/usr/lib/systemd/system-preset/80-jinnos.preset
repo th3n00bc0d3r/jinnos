@@ -1,0 +1,6 @@
+# JinnOS services
+enable scx_loader.service
+enable ananicy-cpp.service
+enable thermald.service
+enable power-profiles-daemon.service
+disable NetworkManager-wait-online.service

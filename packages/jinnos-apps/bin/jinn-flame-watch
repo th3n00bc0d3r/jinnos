@@ -1,0 +1,68 @@
+#!/usr/bin/python3 -I
+"""JinnOS: play jinn-flame.py at login and after waking from sleep.
+After sleep, light-locker has the screen locked, so we wait until the session is active and
+unlocked again (you see the desktop), then play. Started from ~/.config/autostart."""
+import os, subprocess, time
+from gi.repository import Gio, GLib
+
+FLAME = "/usr/bin/jinn-flame"
+LOGIN_DELAY = 2.5      # let the panel and wallpaper appear first
+UNLOCK_DELAY = 0.8     # let the VT switch back from the greeter settle
+last_play = 0.0
+pending_wake = False
+
+bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
+mgr = Gio.DBusProxy.new_sync(bus, 0, None, "org.freedesktop.login1",
+                             "/org/freedesktop/login1", "org.freedesktop.login1.Manager", None)
+spath = mgr.call_sync("GetSessionByPID", GLib.Variant("(u)", (os.getpid(),)), 0, -1, None).unpack()[0]
+sess = Gio.DBusProxy.new_sync(bus, 0, None, "org.freedesktop.login1", spath,
+                              "org.freedesktop.login1.Session", None)
+
+
+def session_visible():
+    sess_props = Gio.DBusProxy.new_sync(bus, 0, None, "org.freedesktop.login1", spath,
+                                        "org.freedesktop.DBus.Properties", None)
+    get = lambda p: sess_props.call_sync("Get", GLib.Variant("(ss)", ("org.freedesktop.login1.Session", p)),
+                                         0, -1, None).unpack()[0]
+    return bool(get("Active")) and not bool(get("LockedHint"))
+
+
+def play():
+    global last_play
+    if time.monotonic() - last_play < 8:
+        return False
+    last_play = time.monotonic()
+    subprocess.Popen([FLAME], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return False
+
+
+def maybe_play_wake():
+    global pending_wake
+    if pending_wake and session_visible():
+        pending_wake = False
+        GLib.timeout_add(int(UNLOCK_DELAY * 1000), play)
+    return False
+
+
+def on_manager_signal(proxy, sender, signal, params):
+    global pending_wake
+    if signal != "PrepareForSleep":
+        return
+    going_to_sleep = params.unpack()[0]
+    if going_to_sleep:
+        pending_wake = True
+    else:
+        # resumed: if the screen didn't lock, the desktop is visible right away
+        GLib.timeout_add(1500, maybe_play_wake)
+
+
+def on_session_props(proxy, changed, invalidated):
+    c = changed.unpack()
+    if "Active" in c or "LockedHint" in c:
+        maybe_play_wake()
+
+
+mgr.connect("g-signal", on_manager_signal)
+sess.connect("g-properties-changed", on_session_props)
+GLib.timeout_add(int(LOGIN_DELAY * 1000), play)
+GLib.MainLoop().run()

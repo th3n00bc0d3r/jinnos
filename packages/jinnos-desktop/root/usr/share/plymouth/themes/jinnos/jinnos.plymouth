@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=JinnOS
+Description=JinnOS boot splash: gold logo on black with a progress bar
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/jinnos
+ScriptFile=/usr/share/plymouth/themes/jinnos/jinnos.script

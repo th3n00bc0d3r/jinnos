@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""JinnOS live session: "Try JinnOS" or "Install JinnOS". Shown once at the start of the live session."""
+import os, subprocess, sys
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, Gdk, GdkPixbuf
+
+if not os.path.isdir("/run/initramfs/live"):      # only on the live medium
+    sys.exit(0)
+
+CSS = b"""
+window { background: #0a0704; border: 1px solid alpha(#dcac52, 0.6); }
+label { color: #f3e2b8; }
+.title { color: #f2c96e; font-size: 1.5em; font-weight: bold; }
+.choice { background: #1a120a; border: 1px solid alpha(#dcac52, 0.55); border-radius: 18px;
+          padding: 18px; box-shadow: none; text-shadow: none; }
+.choice:hover { background: alpha(#dcac52, 0.16); border-color: #f2c96e; }
+.choice label.big { color: #f2c96e; font-size: 1.2em; font-weight: bold; }
+.choice.primary { background: alpha(#dcac52, 0.22); border-color: #f2c96e; }
+"""
+
+
+def choice(icon, title, text, primary=False):
+    b = Gtk.Button()
+    b.get_style_context().add_class("choice")
+    if primary:
+        b.get_style_context().add_class("primary")
+    v = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    img = Gtk.Image.new_from_icon_name(icon, Gtk.IconSize.DIALOG)
+    img.set_pixel_size(64)
+    t = Gtk.Label(label=title)
+    t.get_style_context().add_class("big")
+    d = Gtk.Label(label=text, wrap=True, max_width_chars=26, justify=Gtk.Justification.CENTER)
+    for w in (img, t, d):
+        v.pack_start(w, False, False, 0)
+    b.add(v)
+    b.set_size_request(260, 220)
+    return b
+
+
+def main():
+    w = Gtk.Window(title="Welcome to JinnOS")
+    w.set_position(Gtk.WindowPosition.CENTER)
+    w.set_resizable(False)
+    w.set_icon_name("jinnos-logo-icon")
+    prov = Gtk.CssProvider()
+    prov.load_from_data(CSS)
+    Gtk.StyleContext.add_provider_for_screen(w.get_screen(), prov, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, margin=28)
+    wm = "/usr/share/pixmaps/jinnos-wordmark-alpha.png"
+    if os.path.exists(wm):
+        box.pack_start(Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(wm, 420, -1, True)),
+                       False, False, 0)
+    t = Gtk.Label(label="Welcome! What would you like to do?")
+    t.get_style_context().add_class("title")
+    box.pack_start(t, False, False, 0)
+
+    row = Gtk.Box(spacing=18, halign=Gtk.Align.CENTER)
+    try_b = choice("jinn-drawer", "Try JinnOS", "Look around without changing anything on this computer.")
+    inst_b = choice("jinnos-logo-icon", "Install JinnOS", "Set up JinnOS on this computer in a few easy steps.",
+                    primary=True)
+    try_b.connect("clicked", lambda *_: Gtk.main_quit())
+
+    def install(*_):
+        w.hide()
+        subprocess.Popen(["/usr/bin/jinnos-install"])
+        Gtk.main_quit()
+    inst_b.connect("clicked", install)
+    row.pack_start(try_b, False, False, 0)
+    row.pack_start(inst_b, False, False, 0)
+    box.pack_start(row, False, False, 0)
+    box.pack_start(Gtk.Label(label="You can start the installer later from the “Install JinnOS” icon on the desktop."),
+                   False, False, 0)
+    w.add(box)
+    w.connect("destroy", Gtk.main_quit)
+    w.connect("key-press-event", lambda _w, e: e.keyval == Gdk.KEY_Escape and Gtk.main_quit())
+    w.show_all()
+    inst_b.grab_focus()
+    Gtk.main()
+
+
+if __name__ == "__main__":
+    main()

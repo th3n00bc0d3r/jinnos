@@ -1,0 +1,72 @@
+/* Bottom dock (panel-2) launchers: smooth magnify on hover */
+#launcher-13 image, #launcher-14 image, #launcher-16 image,
+#launcher-19 image, #launcher-20 image, #launcher-24 image, #launcher-28 image, #launcher-30 image, #launcher-34 image, #launcher-37 image {
+  -gtk-icon-transform: scale(1);
+  transition: -gtk-icon-transform 180ms ease-out;
+}
+#launcher-13 button:hover image, #launcher-14 button:hover image, #launcher-16 button:hover image,
+#launcher-19 button:hover image, #launcher-20 button:hover image, #launcher-24 button:hover image, #launcher-28 button:hover image, #launcher-30 button:hover image, #launcher-34 button:hover image, #launcher-37 button:hover image {
+  -gtk-icon-transform: scale(1.28);
+}
+
+/* ================= JinnOS panels  — gold on black, matches the greeter ================= */
+@define-color jinn_gold        #dcac52;
+@define-color jinn_gold_bright #f2c96e;
+@define-color jinn_bronze      #82390e;
+@define-color jinn_text        #f3e2b8;
+
+/* Both bars. The panel itself only draws borders on sides that don't touch a screen edge:
+   top bar -> bottom hairline, dock -> top/left/right. We just make them gold. */
+.xfce4-panel.background {
+  background: rgba(8, 5, 2, 0.88);
+  border-color: alpha(@jinn_gold, 0.55);
+  border-radius: 14px 14px 0 0;   /* rounds the dock top corners; top-bar corners sit on the black wallpaper */
+  color: @jinn_text;
+}
+.xfce4-panel.background label { color: @jinn_text; text-shadow: none; }
+.xfce4-panel.background image { color: @jinn_gold; }          /* symbolic icons -> gold */
+
+.xfce4-panel.background button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  box-shadow: none;
+  text-shadow: none;
+  transition: all 150ms ease-out;
+}
+.xfce4-panel.background button:hover {
+  background: alpha(@jinn_gold, 0.14);
+  border-color: alpha(@jinn_gold, 0.40);
+}
+.xfce4-panel.background button:hover label { color: @jinn_gold_bright; }
+.xfce4-panel.background button:checked,
+.xfce4-panel.background button:active {
+  background: alpha(@jinn_gold, 0.20);
+  border-color: alpha(@jinn_gold, 0.50);
+}
+.xfce4-panel.background button:checked label { color: @jinn_gold_bright; }
+
+/* Applications menu */
+#applicationsmenu-1 label { color: @jinn_gold; font-weight: bold; }
+/* Window list: active window = gold tint + gold underline */
+#tasklist-2 button:checked {
+  background: alpha(@jinn_gold, 0.16);
+  border-color: transparent;
+  border-radius: 4px 4px 0 0;
+  box-shadow: inset 0 -2px 0 @jinn_gold;
+}
+/* Workspace switcher */
+#pager-4 button { border: 1px solid alpha(@jinn_gold, 0.25); border-radius: 4px; }
+#pager-4 button:checked { background: alpha(@jinn_gold, 0.35); border-color: @jinn_gold_bright; }
+/* Clock */
+#clock-8 label { color: @jinn_gold_bright; font-weight: bold; }
+
+/* Dock launchers: gold glow on hover (pairs with the magnify effect above) */
+#launcher-13 button:hover, #launcher-14 button:hover, #launcher-16 button:hover,
+#launcher-19 button:hover, #launcher-20 button:hover, #launcher-24 button:hover, #launcher-28 button:hover, #launcher-30 button:hover, #launcher-34 button:hover, #launcher-37 button:hover {
+  background: alpha(@jinn_gold, 0.12);
+  border-color: alpha(@jinn_gold, 0.45);
+  box-shadow: 0 0 10px alpha(@jinn_gold, 0.35);
+}
+/* Dock separators in faint gold */
+#separator-12, #separator-17, #separator-25, #separator-29, #separator-35 { color: alpha(@jinn_gold, 0.4); }

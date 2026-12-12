@@ -1,0 +1,16 @@
+/* JinnOS installer: gold on black */
+QWidget { background-color: #120c06; color: #f3e2b8; }
+QPushButton { background-color: #1e140a; color: #f2c96e; border: 1px solid #dcac52;
+              border-radius: 14px; padding: 6px 18px; }
+QPushButton:hover { background-color: #3a2810; }
+QPushButton:disabled { color: #6b5a40; border-color: #4a3a20; }
+QLineEdit, QComboBox, QListView, QTreeView, QSpinBox, QTextBrowser {
+              background-color: #1a120a; color: #f3e2b8; border: 1px solid #6b5a30;
+              border-radius: 6px; selection-background-color: #dcac52; selection-color: #0a0704; }
+QLineEdit:focus, QComboBox:focus { border-color: #f2c96e; }
+QRadioButton, QCheckBox, QLabel { background: transparent; }
+QProgressBar { background-color: #1a120a; border: 1px solid #6b5a30; border-radius: 6px;
+              color: #f3e2b8; text-align: center; }
+QProgressBar::chunk { background-color: #dcac52; border-radius: 5px; }
+#sidebarMenuApp { background-color: #0a0704; }
+#debugButton { background: transparent; }

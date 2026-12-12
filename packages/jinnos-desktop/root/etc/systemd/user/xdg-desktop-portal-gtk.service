@@ -1,0 +1,10 @@
+# JinnOS: same as the packaged unit minus Requisite/PartOf=graphical-session.target,
+# which Xfce never starts (without this, apps never learn about dark mode).
+[Unit]
+Description=Portal service (GTK/GNOME implementation)
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.impl.portal.desktop.gtk
+ExecStart=/usr/libexec/xdg-desktop-portal-gtk

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Burn & Shut Down
+Exec=jinn-burn
+Icon=jinn-burn
+Terminal=false
+StartupNotify=true

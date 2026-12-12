@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Apps
+Comment=Show all applications (type to search)
+Exec=jinn-drawer
+Icon=jinn-drawer
+Terminal=false
+StartupNotify=false
+NoDisplay=true

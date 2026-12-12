@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install JinnOS
+Comment=Install JinnOS on this computer
+Exec=jinnos-install
+Icon=jinnos-logo-icon
+Terminal=false
+Categories=System;
+Keywords=install;installer;setup;calamares;

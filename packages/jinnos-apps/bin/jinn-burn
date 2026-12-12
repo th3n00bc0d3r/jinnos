@@ -1,0 +1,1323 @@
+#!/usr/bin/python3 -I
+"""JinnOS: burn the desktop to ash, then shut down.
+
+Click the dock button: the current screen catches fire at its corners (bottom corners first,
+fire climbs faster than it creeps down), scorches, flames up, chars with glowing cracks, turns
+to grey ash, and the ash crumbles and falls to the ground (bottom edge) into a smouldering heap
+on black. Smoke, sparks and a synthesized fire soundtrack. Then the PC powers off.
+
+Esc cancels at any moment (nothing is shut down).
+
+Usage: jinn-burn [--test] [--silent]
+  --test     play everything, but don't shut down at the end
+  --silent   no sound
+Dev:   jinn-burn --frames DIR 1,3,5    render sample frames offscreen (no window)
+       jinn-burn --bench               time every frame offscreen
+"""
+import bisect, fcntl, multiprocessing, math, os, random, shutil, signal, subprocess, sys, time
+import gi, cairo
+gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
+from gi.repository import Gtk, Gdk, GLib
+from multiprocessing import shared_memory
+from PIL import Image, ImageChops, ImageFilter
+
+SOUND = "/usr/share/sounds/jinnos/jinn-burn.wav"   # make-burn-sound.py
+
+# ---- timeline (seconds). make-burn-sound.py follows the same numbers.
+IGNITE = 0.5        # corners start glowing before the front moves
+BURN = 6.0          # front needs this long to cross the whole screen
+SCORCH = 0.7        # browning ahead of the front
+FRONT = 0.25        # open flame at the front
+CHAR = 1.5          # black char with glowing cracks
+ASH = 1.4           # grey ash
+CRUMBLE = 1.2       # ash crumbles away (flakes fall to the ground), leaving black
+END_AGE = FRONT + CHAR + ASH + CRUMBLE
+LAST = IGNITE + 255 * BURN / 250.0           # last pixel catches fire
+COVER_T = LAST + 0.02                        # screenshot fully covered
+BLACK_T = LAST + END_AGE                     # everything burnt away (~10.97 s)
+SETTLE = 2.0        # heap smoulders, smoke clears
+FADE = 0.9          # final fade to black
+TOTAL = BLACK_T + SETTLE + FADE              # ~13.9 s, then power off
+
+S = 3               # burn maps are computed at 1/S resolution and smoothly upscaled
+STATS = bool(os.environ.get("JINN_BURN_STATS"))
+PILE_AVG = 0.060    # average ash heap height (fraction of screen height)
+
+
+def smooth(x):
+    x = min(max(x, 0.0), 1.0)
+    return x * x * (3 - 2 * x)
+
+
+def mix(a, b, k):
+    return tuple(p + (q - p) * k for p, q in zip(a, b))
+
+
+def clamp8(v):
+    return 0 if v < 0 else 255 if v > 255 else int(v)
+
+
+def blob(size, rgb, falloff=2.0):
+    """Pre-rendered soft round sprite."""
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, size, size)
+    cr = cairo.Context(s)
+    g = cairo.RadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+    for i in range(9):
+        t = i / 8
+        g.add_color_stop_rgba(t, *rgb, (1 - t) ** falloff)
+    cr.set_source(g)
+    cr.paint()
+    return s
+
+
+def shade(a):
+    """Look of one spot of the desktop `a` seconds after the fire front reached it.
+    -> (alpha, r, g, b) premultiplied 0..255, ember 0..1, ash 0..1"""
+    if a < -SCORCH:
+        return 0, 0, 0, 0, 0.0, 0.0
+    if a < 0:                                   # scorching: brown, then orange-hot
+        k = smooth((a + SCORCH) / SCORCH)
+        al = 0.92 * k ** 1.6
+        col = mix((110, 62, 22), (45, 20, 6), k)
+        hot = smooth((a + 0.14) / 0.14)
+        col = mix(col, (255, 150, 50), hot * 0.9)
+        al = max(al, hot)
+        return al, col[0] * al, col[1] * al, col[2] * al, 0.0, 0.0
+    if a < FRONT:                               # open flame
+        col = mix((255, 236, 170), (240, 96, 20), smooth(a / FRONT))
+        return 1.0, col[0], col[1], col[2], 0.0, 0.0
+    a -= FRONT
+    if a < CHAR:                                # char + glowing cracks
+        k = a / CHAR
+        col = mix((95, 30, 6), (14, 10, 8), smooth(min(k * 2.5, 1.0)))
+        return 1.0, col[0], col[1], col[2], (1 - k) ** 1.4, 0.0
+    a -= CHAR
+    if a < ASH:                                 # turning to grey ash
+        k = a / ASH
+        col = mix((14, 10, 8), (10, 9, 8), k)
+        return 1.0, col[0], col[1], col[2], 0.12 * (1 - k), smooth(k * 1.3)
+    a -= ASH
+    if a < CRUMBLE:                             # ash crumbles off, black behind it
+        k = a / CRUMBLE
+        col = mix((10, 9, 8), (0, 0, 0), k)
+        return 1.0, col[0], col[1], col[2], 0.0, 1 - smooth(k)
+    return 1.0, 0, 0, 0, 0.0, 0.0
+
+
+def glow_of(a):
+    """Light the fire throws on its surroundings."""
+    if a < -1.2 or a > FRONT + CHAR + 0.5:
+        return 0.0
+    g = math.exp(-((a - 0.05) / 0.45) ** 2)
+    if a > FRONT:
+        g = max(g, 0.30 * max(0.0, 1 - (a - FRONT) / CHAR))
+    return g
+
+
+def noise_field(w, h, cells, sigma=64):
+    """Smooth random field (L image, mean 128) with `cells` features across the width."""
+    cw = max(2, int(cells))
+    ch = max(2, int(round(cells * h / w)))
+    return Image.effect_noise((cw, ch), sigma).resize((w, h), Image.BICUBIC)
+
+
+class Burn:
+    """The whole effect, independent of any window: step(dt) then draw(cr)."""
+
+    def __init__(self, shot, W, H):
+        self.shot, self.W, self.H = shot, W, H
+        self.OW = (W // S + 3) // 4 * 4
+        self.OH = H // S + 1
+        self.t = 0.0
+        self.build_maps()
+        sp = 64
+        self.spr_core = blob(sp, (1.0, 0.92, 0.62), 1.6)
+        self.spr_flame = blob(sp, (1.0, 0.48, 0.10), 1.8)
+        self.spr_red = blob(sp, (0.78, 0.16, 0.03), 2.0)
+        self.spr_smoke = blob(sp, (0.42, 0.40, 0.38), 1.4)
+        # pre-scaled banks (index = radius in target pixels)
+        fl_max = int(H * 0.044 * 1.3 * (W // S) / W) + 2
+        self.bank_flame = [[self.oval(spr, r, r * 1.7) for r in range(fl_max + 1)]
+                           for spr in (self.spr_core, self.spr_flame, self.spr_red)]
+        sm_max = int(H * 0.06 * 2.6 * ((W // S) // 2) / W) + 2
+        self.bank_smoke = [self.oval(self.spr_smoke, r, r) for r in range(sm_max + 1)]
+        self.spr_ember = blob(32, (1.0, 0.55, 0.15), 2.2)
+        self.ember_oval = self.oval(self.spr_ember, 7, 5)
+        self.flames, self.smoke, self.sparks, self.flakes, self.pembers = [], [], [], [], []
+        self.ncol = W // 6 + 1
+        self.pile = [0.0] * self.ncol
+        self.mass_pending = 0.0
+        self.mass_k = PILE_AVG * H * self.ncol / len(self.ct)     # px per crumbled cell
+        self.acc = {"flame": 0.0, "smoke": 0.0, "spark": 0.0, "flake": 0.0, "wisp": 0.0}
+        self.k42 = [int(v * 0.42) for v in range(256)]
+        self.k08 = [int(v * 0.08) for v in range(256)]
+        self.k90 = [int(v * 0.90) for v in range(256)]
+        self.k96 = [int(v * 0.96) for v in range(256)]
+        self.g_r = [int(v * 0.95 * 0.55) for v in range(256)]
+        self.g_g = [int(v * 0.42 * 0.55) for v in range(256)]
+        self.g_b = [int(v * 0.10 * 0.55) for v in range(256)]
+        self.overlay = None
+        self.base = None
+        self.ov_black = None
+        self.work = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.OW, self.OH)
+        self.worker = None
+        self.SW = (self.OW // 2 + 3) // 4 * 4
+        self.SH = self.OH // 2
+        self.smoke_surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.SW, self.SH)
+
+    @staticmethod
+    def oval(spr, rx, ry):
+        w, h = max(1, int(2 * rx)), max(1, int(2 * ry))
+        o = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+        c = cairo.Context(o)
+        c.scale(w / spr.get_width(), h / spr.get_height())
+        c.set_source_surface(spr, 0, 0)
+        c.paint()
+        return o
+
+    # ------------------------------------------------------------ burn maps
+    def build_maps(self):
+        W, H, OW, OH = self.W, self.H, self.OW, self.OH
+        CW, CH = OW // 4, OH // 4
+        A = W / H
+
+        def field(cells, amp):
+            return [(v - 128) / 64.0 * amp for v in noise_field(CW, CH, cells).tobytes()]
+
+        wx = [p + q for p, q in zip(field(4, 0.10), field(11, 0.035))]
+        wy = [p + q for p, q in zip(field(4, 0.10), field(11, 0.035))]
+        det = [p + q for p, q in zip(field(8, 0.05), field(22, 0.025))]
+        r = random.random
+        corners = [(0.0, 1.0, 0.04 * r()), (A, 1.0, 0.04 * r()),          # bottom: ground fire
+                   (0.0, 0.0, 0.33 + 0.08 * r()), (A, 0.0, 0.33 + 0.08 * r())]  # top: catch later
+        arr = []
+        for j in range(CH):
+            v = (j + 0.5) / CH
+            for i in range(CW):
+                n = j * CW + i
+                x = (i + 0.5) / CW * A + wx[n]
+                y = v + wy[n]
+                best = 1e9
+                for cx, cy, d0 in corners:
+                    dy = y - cy
+                    d = d0 + math.hypot(x - cx, dy * (0.55 if dy < 0 else 1.25))  # climbs fast
+                    if d < best:
+                        best = d
+                arr.append(best + det[n])
+        lo, hi = min(arr), max(arr)
+        lev = [clamp8((a - lo) / (hi - lo) * 250) for a in arr]
+        # coarse cells sorted by arrival time -> particle spawning
+        sx, sy = W / CW, H / CH
+        cells = sorted((IGNITE + L * BURN / 250.0, (n % CW + 0.5) * sx, (n // CW + 0.5) * sy)
+                       for n, L in enumerate(lev))
+        self.ct = [c[0] for c in cells]
+        self.cx = [c[1] for c in cells]
+        self.cy = [c[2] for c in cells]
+        self.csx, self.csy = sx, sy
+        coarse = Image.frombytes("L", (CW, CH), bytes(lev))
+        T = coarse.resize((OW, OH), Image.BICUBIC)
+        fine = noise_field(OW, OH, OW // 3).point(lambda v: clamp8(128 + (v - 128) * 0.10))
+        self.T = ImageChops.add(T, fine, 1.0, -128)
+        self.GW = (OW // 4) // 4 * 4
+        self.GH = OH // 4
+        self.TG = self.T.resize((self.GW, self.GH), Image.BILINEAR)
+        # glowing crack network for the char
+        c1 = noise_field(OW, OH, 30).point(lambda v: clamp8(255 - abs(v - 128) * 9))
+        c2 = noise_field(OW, OH, 75).point(lambda v: clamp8(255 - abs(v - 128) * 12))
+        self.N1 = ImageChops.lighter(c1, c2).point(lambda v: clamp8(40 + v * 0.85))
+        # ash texture: soft mottled grey with a little grain
+        a1 = noise_field(OW, OH, 40).point(lambda v: clamp8(150 + (v - 128) * 1.0))
+        a2 = noise_field(OW, OH, OW // 3).point(lambda v: clamp8(205 + (v - 128) * 0.45))
+        self.N2 = ImageChops.multiply(a1, a2)
+
+    def base_bytes(self, now):
+        lA, lR, lG, lB, lE, lS, lGl = [], [], [], [], [], [], []
+        flick = 0.86 + 0.08 * math.sin(now * 17.0) + 0.06 * math.sin(now * 31.7 + 1.3)
+        any_e = any_s = False
+        for L in range(256):
+            a = now - (IGNITE + L * BURN / 250.0)
+            al, r, g, b, e, s = shade(a)
+            lA.append(clamp8(al * 255)); lR.append(clamp8(r)); lG.append(clamp8(g)); lB.append(clamp8(b))
+            lE.append(clamp8(e * flick * 255)); lS.append(clamp8(s * 175))
+            lGl.append(clamp8(glow_of(a) * 255))
+            any_e = any_e or e > 0
+            any_s = any_s or s > 0
+        T = self.T
+        A, R, G, B = T.point(lA), T.point(lR), T.point(lG), T.point(lB)
+        if any_e:
+            E = ImageChops.multiply(T.point(lE), self.N1)
+            R = ImageChops.add(R, E)
+            G = ImageChops.add(G, E.point(self.k42))
+            B = ImageChops.add(B, E.point(self.k08))
+        if any_s:
+            Sa = ImageChops.multiply(T.point(lS), self.N2)
+            R = ImageChops.add(R, Sa)
+            G = ImageChops.add(G, Sa.point(self.k96))
+            B = ImageChops.add(B, Sa.point(self.k90))
+        gl = self.TG.point(lGl).filter(ImageFilter.GaussianBlur(5)).resize((self.OW, self.OH), Image.BILINEAR)
+        # premultiplied colour with little alpha = light added on top of the desktop
+        R = ImageChops.add(R, gl.point(self.g_r))
+        G = ImageChops.add(G, gl.point(self.g_g))
+        B = ImageChops.add(B, gl.point(self.g_b))
+        return Image.merge("RGBA", (B, G, R, A)).tobytes()      # cairo ARGB32 = BGRA bytes
+
+    def build_base(self, now):
+        data = bytearray(self.base_bytes(now))
+        return cairo.ImageSurface.create_for_data(data, cairo.FORMAT_ARGB32, self.OW, self.OH, self.OW * 4)
+
+    def black_base(self):
+        if self.ov_black is None:
+            self.ov_black = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.OW, self.OH)
+            cairo.Context(self.ov_black).paint()        # default source is opaque black
+        return self.ov_black
+
+    def compose_overlay(self):
+        """Working overlay = current burn map + this frame's smoke and flames."""
+        cr = cairo.Context(self.work)
+        cr.set_operator(cairo.OPERATOR_SOURCE)
+        cr.set_source_surface(self.base, 0, 0)
+        cr.paint()
+        self.overlay = self.work
+        self.paint_particles()
+
+    def paint_particles(self):
+        """Smoke (at 1/2 of the overlay size) and flames, drawn into the low-res overlay
+        from pre-scaled sprite banks (whole-pixel blits, no per-sprite scaling)."""
+        FAST = cairo.FILTER_FAST
+        sm = self.smoke_surf
+        c = cairo.Context(sm)
+        c.set_operator(cairo.OPERATOR_CLEAR)
+        c.paint()
+        c.set_operator(cairo.OPERATOR_OVER)
+        kx, ky = self.SW / self.W, self.SH / self.H
+        bank, top = self.bank_smoke, len(self.bank_smoke) - 1
+        for p in self.smoke:
+            f = p[4] / p[5]
+            a = p[8] * min(1.0, f * 5) * (1 - f) ** 1.3
+            ri = min(max(int(p[6] * (1 + 1.6 * f) * kx + 0.5), 1), top)
+            c.set_source_surface(bank[ri], int(p[0] * kx) - ri, int(p[1] * ky) - ri)
+            c.get_source().set_filter(FAST)
+            c.paint_with_alpha(a)
+        cr = cairo.Context(self.overlay)
+        cr.save()
+        cr.scale(self.OW / self.SW, self.OH / self.SH)
+        pat = cairo.SurfacePattern(sm)
+        pat.set_filter(cairo.FILTER_BILINEAR)
+        cr.set_source(pat)
+        cr.paint()
+        cr.restore()
+        cr.set_operator(cairo.OPERATOR_ADD)
+        kx, ky = self.OW / self.W, self.OH / self.H
+        banks, top = self.bank_flame, len(self.bank_flame[0]) - 1
+        for p in self.flames:
+            f = p[4] / p[5]
+            r = p[6] * (0.7 + 0.6 * math.sin(math.pi * min(f * 1.4, 1.0)))
+            ri = min(max(int(r * kx + 0.5), 1), top)
+            spr = banks[0 if f < 0.28 else 1 if f < 0.62 else 2][ri]
+            cr.set_source_surface(spr, int(p[0] * kx) - ri, int((p[1] - r * 0.4) * ky) - spr.get_height())
+            cr.get_source().set_filter(FAST)
+            cr.paint_with_alpha(0.85 * (1 - f) ** 0.8)
+
+    # ------------------------------------------------------------ simulation
+    def band(self, t0, t1):
+        return bisect.bisect_left(self.ct, t0), bisect.bisect_left(self.ct, t1)
+
+    def spawn(self, key, rate, dt, cap, n_active):
+        self.acc[key] += rate * dt
+        k = int(self.acc[key])
+        self.acc[key] -= k
+        return max(0, min(k, cap - n_active))
+
+    def pick(self, i0, i1):
+        i = random.randrange(i0, i1)
+        return (self.cx[i] + (random.random() - 0.5) * self.csx,
+                self.cy[i] + (random.random() - 0.5) * self.csy)
+
+    def ground(self, x):
+        c = min(max(int(x / 6), 0), self.ncol - 1)
+        return self.H - self.pile[c]
+
+    def step(self, dt):
+        prev, now = self.t, self.t + dt
+        self.t = now
+        H, rnd, uni = self.H, random.random, random.uniform
+
+        # flames, sparks and smoke along the front
+        i0, i1 = self.band(now - 0.32, now + 0.04)
+        nf = i1 - i0
+        if nf > 0:
+            for _ in range(self.spawn("flame", min(nf * 6.0, 900), dt, 320, len(self.flames))):
+                x, y = self.pick(i0, i1)
+                life = uni(0.35, 0.8)
+                self.flames.append([x, y, uni(-25, 25), -uni(90, 230), 0.0, life, H * uni(0.018, 0.044)])
+            for _ in range(self.spawn("spark", min(nf * 0.9, 260), dt, 240, len(self.sparks))):
+                x, y = self.pick(i0, i1)
+                self.sparks.append([x, y, uni(-90, 90), -uni(150, 480), 0.0, uni(0.5, 1.5), uni(1.5, 3.2), rnd() * 6.3])
+        j0, j1 = self.band(now - FRONT - 1.2, now + 0.02)
+        ns = j1 - j0
+        if ns > 0:
+            for _ in range(self.spawn("smoke", min(ns * 0.06, 42), dt, 120, len(self.smoke))):
+                x, y = self.pick(j0, j1)
+                self.smoke.append([x, y, uni(-15, 15), -uni(40, 110), 0.0, uni(2.4, 4.0), H * uni(0.03, 0.06), rnd() * 6.3, uni(0.10, 0.20)])
+
+        # ash crumbling -> falling flakes carrying the heap's mass
+        e_lo, e_hi = now - END_AGE, now - END_AGE + CRUMBLE
+        c0, c1 = self.band(e_lo, e_hi)
+        d0, d1 = self.band(prev - END_AGE, now - END_AGE)
+        self.mass_pending += d1 - d0
+        if c1 > c0:
+            n = self.spawn("flake", min((c1 - c0) * 1.6, 300), dt, 520, len(self.flakes))
+            if n:
+                m = self.mass_pending / n
+                self.mass_pending = 0.0
+                for _ in range(n):
+                    x, y = self.pick(c0, c1)
+                    hot = rnd() < 0.07
+                    self.flakes.append([x, y, uni(-20, 20), uni(0, 30), uni(2.5, 7.0), rnd() * 6.3, uni(-6, 6),
+                                        uni(0.28, 0.55), hot, m, rnd() * 6.3])
+        elif self.mass_pending and now > BLACK_T:
+            self.drop_mass(rnd() * self.W, self.mass_pending)
+            self.mass_pending = 0.0
+
+        # smoke wisps from the heap while it smoulders
+        if now > LAST and now < TOTAL - FADE:
+            heat = max(0.0, 1 - (now - BLACK_T) / (SETTLE + 0.5)) if now > BLACK_T else 1.0
+            for _ in range(self.spawn("wisp", 10 * heat, dt, 120, len(self.smoke))):
+                x = uni(0, self.W)
+                self.smoke.append([x, self.ground(x), uni(-8, 8), -uni(30, 70), 0.0, uni(2.5, 3.8), H * uni(0.02, 0.04), rnd() * 6.3, uni(0.06, 0.12)])
+
+        # ---- integrate
+        fl = []
+        for p in self.flames:
+            p[4] += dt
+            if p[4] < p[5]:
+                p[0] += p[2] * dt; p[1] += p[3] * dt; p[3] -= 60 * dt
+                fl.append(p)
+        self.flames = fl
+        sp = []
+        for p in self.sparks:
+            p[4] += dt
+            if p[4] < p[5]:
+                p[7] += dt * 5
+                p[2] += math.sin(p[7]) * 120 * dt
+                p[0] += p[2] * dt; p[1] += p[3] * dt; p[3] += 140 * dt
+                sp.append(p)
+        self.sparks = sp
+        sm = []
+        for p in self.smoke:
+            p[4] += dt
+            if p[4] < p[5]:
+                p[7] += dt * 0.9
+                p[0] += (p[2] + math.sin(p[7]) * 18 + 22) * dt     # slight drift to the right
+                p[1] += p[3] * dt
+                p[3] *= (1 - 0.15 * dt)
+                sm.append(p)
+        self.smoke = sm
+        fk = []
+        for p in self.flakes:
+            p[10] += dt * 4
+            p[3] = min(p[3] + 900 * dt, 520)
+            p[2] += (math.sin(p[10]) * 260 - p[2] * 1.5) * dt
+            p[0] += p[2] * dt; p[1] += p[3] * dt; p[5] += p[6] * dt
+            if p[1] >= self.ground(p[0]):
+                self.drop_mass(p[0], p[9])
+                if p[8] or rnd() < 0.05:
+                    self.pembers.append([p[0], uni(1.0, 3.5), 0.0, uni(1.5, 4.0)])
+            else:
+                fk.append(p)
+        self.flakes = fk
+        pe = []
+        for e in self.pembers:
+            e[2] += dt
+            if e[2] < e[3]:
+                pe.append(e)
+        self.pembers = pe[-260:]
+
+        # heap slides to its angle of repose
+        h, R = self.pile, 2.2
+        for _ in range(2):
+            for i in range(self.ncol - 1):
+                d = h[i] - h[i + 1]
+                if d > R:
+                    m = (d - R) * 0.3; h[i] -= m; h[i + 1] += m
+                elif d < -R:
+                    m = (-d - R) * 0.3; h[i] += m; h[i + 1] -= m
+
+        if now < BLACK_T:
+            w = self.worker
+            if w:
+                r = w.take()
+                if r is not None:
+                    self.base = r
+                w.request(now + 1 / 60)
+            if self.base is None or not w:
+                self.base = self.build_base(now)
+        else:
+            self.base = self.black_base()
+        self.compose_overlay()
+
+    def drop_mass(self, x, m):
+        c = min(max(int(x / 6), 0), self.ncol - 1)
+        dh = m * self.mass_k
+        for k, w in ((-2, 0.1), (-1, 0.2), (0, 0.4), (1, 0.2), (2, 0.1)):
+            if 0 <= c + k < self.ncol:
+                self.pile[c + k] += dh * w
+
+    # ------------------------------------------------------------ drawing
+    def sprite(self, cr, spr, x, y, rx, ry, a):
+        sz = spr.get_width()
+        cr.save()
+        cr.translate(x - rx, y - ry)
+        cr.scale(2 * rx / sz, 2 * ry / sz)
+        cr.set_source_surface(spr, 0, 0)
+        cr.paint_with_alpha(min(a, 1.0))
+        cr.restore()
+
+    def draw(self, cr):
+        W, H, now = self.W, self.H, self.t
+        cr.set_operator(cairo.OPERATOR_SOURCE)
+        if now < COVER_T:
+            cr.set_source_surface(self.shot, 0, 0)
+        else:
+            cr.set_source_rgb(0, 0, 0)
+        cr.paint()
+        cr.set_operator(cairo.OPERATOR_OVER)
+
+        if self.overlay is not None:
+            cr.save()
+            cr.scale(W / self.OW, H / self.OH)
+            pat = cairo.SurfacePattern(self.overlay)
+            pat.set_filter(cairo.FILTER_BILINEAR)
+            pat.set_extend(cairo.EXTEND_PAD)
+            cr.set_source(pat)
+            cr.paint()
+            cr.restore()
+
+        # heap of ash on the ground
+        self.draw_pile(cr)
+
+        cr.set_operator(cairo.OPERATOR_ADD)
+        buckets = {}
+        for p in self.sparks:
+            f = p[4] / p[5]
+            a = (1 - f) * (0.6 + 0.4 * math.sin(p[4] * 40 + p[7]))
+            buckets.setdefault((int(a * 6 + 0.5), int(f * 3)), []).append(p)
+        for (ai, fi), ps in buckets.items():
+            if ai <= 0:
+                continue
+            f = (fi + 0.5) / 3
+            cr.set_source_rgba(1.0, 0.75 - 0.35 * f, 0.30 - 0.25 * f, ai / 6)
+            for p in ps:
+                cr.rectangle(p[0], p[1], p[6], p[6])
+            cr.fill()
+        cr.set_operator(cairo.OPERATOR_OVER)
+
+        # falling ash (tumbling: width follows the spin), batched by shade
+        buckets = {}
+        for p in self.flakes:
+            key = -1 if p[8] else int(p[7] * 10)
+            buckets.setdefault(key, []).append(p)
+        cos = math.cos
+        for key, ps in buckets.items():
+            if key < 0:
+                cr.set_source_rgba(1.0, 0.45, 0.12, 0.9)
+            else:
+                g = key / 10
+                cr.set_source_rgba(g, g * 0.97, g * 0.93, 0.92)
+            for p in ps:
+                sz = p[4]
+                w = sz * (0.25 + 0.75 * abs(cos(p[5])))
+                cr.rectangle(p[0] - w / 2, p[1] - sz * 0.3, w, sz * 0.6)
+            cr.fill()
+
+        # final fade to black
+TOTAL = BLACK_T + SETTLE + FADE              # ~13.9 s, then power off
+
+S = 3               # burn maps are computed at 1/S resolution and smoothly upscaled
+STATS = bool(os.environ.get("JINN_BURN_STATS"))
+PILE_AVG = 0.060    # average ash heap height (fraction of screen height)
+
+
+def smooth(x):
+    x = min(max(x, 0.0), 1.0)
+    return x * x * (3 - 2 * x)
+
+
+def mix(a, b, k):
+    return tuple(p + (q - p) * k for p, q in zip(a, b))
+
+
+def clamp8(v):
+    return 0 if v < 0 else 255 if v > 255 else int(v)
+
+
+def blob(size, rgb, falloff=2.0):
+    """Pre-rendered soft round sprite."""
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, size, size)
+    cr = cairo.Context(s)
+    g = cairo.RadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+    for i in range(9):
+        t = i / 8
+        g.add_color_stop_rgba(t, *rgb, (1 - t) ** falloff)
+    cr.set_source(g)
+    cr.paint()
+    return s
+
+
+def shade(a):
+    """Look of one spot of the desktop `a` seconds after the fire front reached it.
+    -> (alpha, r, g, b) premultiplied 0..255, ember 0..1, ash 0..1"""
+    if a < -SCORCH:
+        return 0, 0, 0, 0, 0.0, 0.0
+    if a < 0:                                   # scorching: brown, then orange-hot
+        k = smooth((a + SCORCH) / SCORCH)
+        al = 0.92 * k ** 1.6
+        col = mix((110, 62, 22), (45, 20, 6), k)
+        hot = smooth((a + 0.14) / 0.14)
+        col = mix(col, (255, 150, 50), hot * 0.9)
+        al = max(al, hot)
+        return al, col[0] * al, col[1] * al, col[2] * al, 0.0, 0.0
+    if a < FRONT:                               # open flame
+        col = mix((255, 236, 170), (240, 96, 20), smooth(a / FRONT))
+        return 1.0, col[0], col[1], col[2], 0.0, 0.0
+    a -= FRONT
+    if a < CHAR:                                # char + glowing cracks
+        k = a / CHAR
+        col = mix((95, 30, 6), (14, 10, 8), smooth(min(k * 2.5, 1.0)))
+        return 1.0, col[0], col[1], col[2], (1 - k) ** 1.4, 0.0
+    a -= CHAR
+    if a < ASH:                                 # turning to grey ash
+        k = a / ASH
+        col = mix((14, 10, 8), (10, 9, 8), k)
+        return 1.0, col[0], col[1], col[2], 0.12 * (1 - k), smooth(k * 1.3)
+    a -= ASH
+    if a < CRUMBLE:                             # ash crumbles off, black behind it
+        k = a / CRUMBLE
+        col = mix((10, 9, 8), (0, 0, 0), k)
+        return 1.0, col[0], col[1], col[2], 0.0, 1 - smooth(k)
+    return 1.0, 0, 0, 0, 0.0, 0.0
+
+
+def glow_of(a):
+    """Light the fire throws on its surroundings."""
+    if a < -1.2 or a > FRONT + CHAR + 0.5:
+        return 0.0
+    g = math.exp(-((a - 0.05) / 0.45) ** 2)
+    if a > FRONT:
+        g = max(g, 0.30 * max(0.0, 1 - (a - FRONT) / CHAR))
+    return g
+
+
+def noise_field(w, h, cells, sigma=64):
+    """Smooth random field (L image, mean 128) with `cells` features across the width."""
+    cw = max(2, int(cells))
+    ch = max(2, int(round(cells * h / w)))
+    return Image.effect_noise((cw, ch), sigma).resize((w, h), Image.BICUBIC)
+
+
+class Burn:
+    """The whole effect, independent of any window: step(dt) then draw(cr)."""
+
+    def __init__(self, shot, W, H):
+        self.shot, self.W, self.H = shot, W, H
+        self.OW = (W // S + 3) // 4 * 4
+        self.OH = H // S + 1
+        self.t = 0.0
+        self.build_maps()
+        sp = 64
+        self.spr_core = blob(sp, (1.0, 0.92, 0.62), 1.6)
+        self.spr_flame = blob(sp, (1.0, 0.48, 0.10), 1.8)
+        self.spr_red = blob(sp, (0.78, 0.16, 0.03), 2.0)
+        self.spr_smoke = blob(sp, (0.42, 0.40, 0.38), 1.4)
+        # pre-scaled banks (index = radius in target pixels)
+        fl_max = int(H * 0.044 * 1.3 * (W // S) / W) + 2
+        self.bank_flame = [[self.oval(spr, r, r * 1.7) for r in range(fl_max + 1)]
+                           for spr in (self.spr_core, self.spr_flame, self.spr_red)]
+        sm_max = int(H * 0.06 * 2.6 * ((W // S) // 2) / W) + 2
+        self.bank_smoke = [self.oval(self.spr_smoke, r, r) for r in range(sm_max + 1)]
+        self.spr_ember = blob(32, (1.0, 0.55, 0.15), 2.2)
+        self.ember_oval = self.oval(self.spr_ember, 7, 5)
+        self.flames, self.smoke, self.sparks, self.flakes, self.pembers = [], [], [], [], []
+        self.ncol = W // 6 + 1
+        self.pile = [0.0] * self.ncol
+        self.mass_pending = 0.0
+        self.mass_k = PILE_AVG * H * self.ncol / len(self.ct)     # px per crumbled cell
+        self.acc = {"flame": 0.0, "smoke": 0.0, "spark": 0.0, "flake": 0.0, "wisp": 0.0}
+        self.k42 = [int(v * 0.42) for v in range(256)]
+        self.k08 = [int(v * 0.08) for v in range(256)]
+        self.k90 = [int(v * 0.90) for v in range(256)]
+        self.k96 = [int(v * 0.96) for v in range(256)]
+        self.g_r = [int(v * 0.95 * 0.55) for v in range(256)]
+        self.g_g = [int(v * 0.42 * 0.55) for v in range(256)]
+        self.g_b = [int(v * 0.10 * 0.55) for v in range(256)]
+        self.overlay = None
+        self.base = None
+        self.ov_black = None
+        self.work = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.OW, self.OH)
+        self.worker = None
+        self.SW = (self.OW // 2 + 3) // 4 * 4
+        self.SH = self.OH // 2
+        self.smoke_surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.SW, self.SH)
+
+    @staticmethod
+    def oval(spr, rx, ry):
+        w, h = max(1, int(2 * rx)), max(1, int(2 * ry))
+        o = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+        c = cairo.Context(o)
+        c.scale(w / spr.get_width(), h / spr.get_height())
+        c.set_source_surface(spr, 0, 0)
+        c.paint()
+        return o
+
+    # ------------------------------------------------------------ burn maps
+    def build_maps(self):
+        W, H, OW, OH = self.W, self.H, self.OW, self.OH
+        CW, CH = OW // 4, OH // 4
+        A = W / H
+
+        def field(cells, amp):
+            return [(v - 128) / 64.0 * amp for v in noise_field(CW, CH, cells).tobytes()]
+
+        wx = [p + q for p, q in zip(field(4, 0.10), field(11, 0.035))]
+        wy = [p + q for p, q in zip(field(4, 0.10), field(11, 0.035))]
+        det = [p + q for p, q in zip(field(8, 0.05), field(22, 0.025))]
+        r = random.random
+        corners = [(0.0, 1.0, 0.04 * r()), (A, 1.0, 0.04 * r()),          # bottom: ground fire
+                   (0.0, 0.0, 0.33 + 0.08 * r()), (A, 0.0, 0.33 + 0.08 * r())]  # top: catch later
+        arr = []
+        for j in range(CH):
+            v = (j + 0.5) / CH
+            for i in range(CW):
+                n = j * CW + i
+                x = (i + 0.5) / CW * A + wx[n]
+                y = v + wy[n]
+                best = 1e9
+                for cx, cy, d0 in corners:
+                    dy = y - cy
+                    d = d0 + math.hypot(x - cx, dy * (0.55 if dy < 0 else 1.25))  # climbs fast
+                    if d < best:
+                        best = d
+                arr.append(best + det[n])
+        lo, hi = min(arr), max(arr)
+        lev = [clamp8((a - lo) / (hi - lo) * 250) for a in arr]
+        # coarse cells sorted by arrival time -> particle spawning
+        sx, sy = W / CW, H / CH
+        cells = sorted((IGNITE + L * BURN / 250.0, (n % CW + 0.5) * sx, (n // CW + 0.5) * sy)
+                       for n, L in enumerate(lev))
+        self.ct = [c[0] for c in cells]
+        self.cx = [c[1] for c in cells]
+        self.cy = [c[2] for c in cells]
+        self.csx, self.csy = sx, sy
+        coarse = Image.frombytes("L", (CW, CH), bytes(lev))
+        T = coarse.resize((OW, OH), Image.BICUBIC)
+        fine = noise_field(OW, OH, OW // 3).point(lambda v: clamp8(128 + (v - 128) * 0.10))
+        self.T = ImageChops.add(T, fine, 1.0, -128)
+        self.GW = (OW // 4) // 4 * 4
+        self.GH = OH // 4
+        self.TG = self.T.resize((self.GW, self.GH), Image.BILINEAR)
+        # glowing crack network for the char
+        c1 = noise_field(OW, OH, 30).point(lambda v: clamp8(255 - abs(v - 128) * 9))
+        c2 = noise_field(OW, OH, 75).point(lambda v: clamp8(255 - abs(v - 128) * 12))
+        self.N1 = ImageChops.lighter(c1, c2).point(lambda v: clamp8(40 + v * 0.85))
+        # ash texture: soft mottled grey with a little grain
+        a1 = noise_field(OW, OH, 40).point(lambda v: clamp8(150 + (v - 128) * 1.0))
+        a2 = noise_field(OW, OH, OW // 3).point(lambda v: clamp8(205 + (v - 128) * 0.45))
+        self.N2 = ImageChops.multiply(a1, a2)
+
+    def base_bytes(self, now):
+        lA, lR, lG, lB, lE, lS, lGl = [], [], [], [], [], [], []
+        flick = 0.86 + 0.08 * math.sin(now * 17.0) + 0.06 * math.sin(now * 31.7 + 1.3)
+        any_e = any_s = False
+        for L in range(256):
+            a = now - (IGNITE + L * BURN / 250.0)
+            al, r, g, b, e, s = shade(a)
+            lA.append(clamp8(al * 255)); lR.append(clamp8(r)); lG.append(clamp8(g)); lB.append(clamp8(b))
+            lE.append(clamp8(e * flick * 255)); lS.append(clamp8(s * 175))
+            lGl.append(clamp8(glow_of(a) * 255))
+            any_e = any_e or e > 0
+            any_s = any_s or s > 0
+        T = self.T
+        A, R, G, B = T.point(lA), T.point(lR), T.point(lG), T.point(lB)
+        if any_e:
+            E = ImageChops.multiply(T.point(lE), self.N1)
+            R = ImageChops.add(R, E)
+            G = ImageChops.add(G, E.point(self.k42))
+            B = ImageChops.add(B, E.point(self.k08))
+        if any_s:
+            Sa = ImageChops.multiply(T.point(lS), self.N2)
+            R = ImageChops.add(R, Sa)
+            G = ImageChops.add(G, Sa.point(self.k96))
+            B = ImageChops.add(B, Sa.point(self.k90))
+        gl = self.TG.point(lGl).filter(ImageFilter.GaussianBlur(5)).resize((self.OW, self.OH), Image.BILINEAR)
+        # premultiplied colour with little alpha = light added on top of the desktop
+        R = ImageChops.add(R, gl.point(self.g_r))
+        G = ImageChops.add(G, gl.point(self.g_g))
+        B = ImageChops.add(B, gl.point(self.g_b))
+        return Image.merge("RGBA", (B, G, R, A)).tobytes()      # cairo ARGB32 = BGRA bytes
+
+    def build_base(self, now):
+        data = bytearray(self.base_bytes(now))
+        return cairo.ImageSurface.create_for_data(data, cairo.FORMAT_ARGB32, self.OW, self.OH, self.OW * 4)
+
+    def black_base(self):
+        if self.ov_black is None:
+            self.ov_black = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.OW, self.OH)
+            cairo.Context(self.ov_black).paint()        # default source is opaque black
+        return self.ov_black
+
+    def compose_overlay(self):
+        """Working overlay = current burn map + this frame's smoke and flames."""
+        cr = cairo.Context(self.work)
+        cr.set_operator(cairo.OPERATOR_SOURCE)
+        cr.set_source_surface(self.base, 0, 0)
+        cr.paint()
+        self.overlay = self.work
+        self.paint_particles()
+
+    def paint_particles(self):
+        """Smoke (at 1/2 of the overlay size) and flames, drawn into the low-res overlay
+        from pre-scaled sprite banks (whole-pixel blits, no per-sprite scaling)."""
+        FAST = cairo.FILTER_FAST
+        sm = self.smoke_surf
+        c = cairo.Context(sm)
+        c.set_operator(cairo.OPERATOR_CLEAR)
+        c.paint()
+        c.set_operator(cairo.OPERATOR_OVER)
+        kx, ky = self.SW / self.W, self.SH / self.H
+        bank, top = self.bank_smoke, len(self.bank_smoke) - 1
+        for p in self.smoke:
+            f = p[4] / p[5]
+            a = p[8] * min(1.0, f * 5) * (1 - f) ** 1.3
+            ri = min(max(int(p[6] * (1 + 1.6 * f) * kx + 0.5), 1), top)
+            c.set_source_surface(bank[ri], int(p[0] * kx) - ri, int(p[1] * ky) - ri)
+            c.get_source().set_filter(FAST)
+            c.paint_with_alpha(a)
+        cr = cairo.Context(self.overlay)
+        cr.save()
+        cr.scale(self.OW / self.SW, self.OH / self.SH)
+        pat = cairo.SurfacePattern(sm)
+        pat.set_filter(cairo.FILTER_BILINEAR)
+        cr.set_source(pat)
+        cr.paint()
+        cr.restore()
+        cr.set_operator(cairo.OPERATOR_ADD)
+        kx, ky = self.OW / self.W, self.OH / self.H
+        banks, top = self.bank_flame, len(self.bank_flame[0]) - 1
+        for p in self.flames:
+            f = p[4] / p[5]
+            r = p[6] * (0.7 + 0.6 * math.sin(math.pi * min(f * 1.4, 1.0)))
+            ri = min(max(int(r * kx + 0.5), 1), top)
+            spr = banks[0 if f < 0.28 else 1 if f < 0.62 else 2][ri]
+            cr.set_source_surface(spr, int(p[0] * kx) - ri, int((p[1] - r * 0.4) * ky) - spr.get_height())
+            cr.get_source().set_filter(FAST)
+            cr.paint_with_alpha(0.85 * (1 - f) ** 0.8)
+
+    # ------------------------------------------------------------ simulation
+    def band(self, t0, t1):
+        return bisect.bisect_left(self.ct, t0), bisect.bisect_left(self.ct, t1)
+
+    def spawn(self, key, rate, dt, cap, n_active):
+        self.acc[key] += rate * dt
+        k = int(self.acc[key])
+        self.acc[key] -= k
+        return max(0, min(k, cap - n_active))
+
+    def pick(self, i0, i1):
+        i = random.randrange(i0, i1)
+        return (self.cx[i] + (random.random() - 0.5) * self.csx,
+                self.cy[i] + (random.random() - 0.5) * self.csy)
+
+    def ground(self, x):
+        c = min(max(int(x / 6), 0), self.ncol - 1)
+        return self.H - self.pile[c]
+
+    def step(self, dt):
+        prev, now = self.t, self.t + dt
+        self.t = now
+        H, rnd, uni = self.H, random.random, random.uniform
+
+        # flames, sparks and smoke along the front
+        i0, i1 = self.band(now - 0.32, now + 0.04)
+        nf = i1 - i0
+        if nf > 0:
+            for _ in range(self.spawn("flame", min(nf * 6.0, 900), dt, 320, len(self.flames))):
+                x, y = self.pick(i0, i1)
+                life = uni(0.35, 0.8)
+                self.flames.append([x, y, uni(-25, 25), -uni(90, 230), 0.0, life, H * uni(0.018, 0.044)])
+            for _ in range(self.spawn("spark", min(nf * 0.9, 260), dt, 240, len(self.sparks))):
+                x, y = self.pick(i0, i1)
+                self.sparks.append([x, y, uni(-90, 90), -uni(150, 480), 0.0, uni(0.5, 1.5), uni(1.5, 3.2), rnd() * 6.3])
+        j0, j1 = self.band(now - FRONT - 1.2, now + 0.02)
+        ns = j1 - j0
+        if ns > 0:
+            for _ in range(self.spawn("smoke", min(ns * 0.06, 42), dt, 120, len(self.smoke))):
+                x, y = self.pick(j0, j1)
+                self.smoke.append([x, y, uni(-15, 15), -uni(40, 110), 0.0, uni(2.4, 4.0), H * uni(0.03, 0.06), rnd() * 6.3, uni(0.10, 0.20)])
+
+        # ash crumbling -> falling flakes carrying the heap's mass
+        e_lo, e_hi = now - END_AGE, now - END_AGE + CRUMBLE
+        c0, c1 = self.band(e_lo, e_hi)
+        d0, d1 = self.band(prev - END_AGE, now - END_AGE)
+        self.mass_pending += d1 - d0
+        if c1 > c0:
+            n = self.spawn("flake", min((c1 - c0) * 1.6, 300), dt, 520, len(self.flakes))
+            if n:
+                m = self.mass_pending / n
+                self.mass_pending = 0.0
+                for _ in range(n):
+                    x, y = self.pick(c0, c1)
+                    hot = rnd() < 0.07
+                    self.flakes.append([x, y, uni(-20, 20), uni(0, 30), uni(2.5, 7.0), rnd() * 6.3, uni(-6, 6),
+                                        uni(0.28, 0.55), hot, m, rnd() * 6.3])
+        elif self.mass_pending and now > BLACK_T:
+            self.drop_mass(rnd() * self.W, self.mass_pending)
+            self.mass_pending = 0.0
+
+        # smoke wisps from the heap while it smoulders
+        if now > LAST and now < TOTAL - FADE:
+            heat = max(0.0, 1 - (now - BLACK_T) / (SETTLE + 0.5)) if now > BLACK_T else 1.0
+            for _ in range(self.spawn("wisp", 10 * heat, dt, 120, len(self.smoke))):
+                x = uni(0, self.W)
+                self.smoke.append([x, self.ground(x), uni(-8, 8), -uni(30, 70), 0.0, uni(2.5, 3.8), H * uni(0.02, 0.04), rnd() * 6.3, uni(0.06, 0.12)])
+
+        # ---- integrate
+        fl = []
+        for p in self.flames:
+            p[4] += dt
+            if p[4] < p[5]:
+                p[0] += p[2] * dt; p[1] += p[3] * dt; p[3] -= 60 * dt
+                fl.append(p)
+        self.flames = fl
+        sp = []
+        for p in self.sparks:
+            p[4] += dt
+            if p[4] < p[5]:
+                p[7] += dt * 5
+                p[2] += math.sin(p[7]) * 120 * dt
+                p[0] += p[2] * dt; p[1] += p[3] * dt; p[3] += 140 * dt
+                sp.append(p)
+        self.sparks = sp
+        sm = []
+        for p in self.smoke:
+            p[4] += dt
+            if p[4] < p[5]:
+                p[7] += dt * 0.9
+                p[0] += (p[2] + math.sin(p[7]) * 18 + 22) * dt     # slight drift to the right
+                p[1] += p[3] * dt
+                p[3] *= (1 - 0.15 * dt)
+                sm.append(p)
+        self.smoke = sm
+        fk = []
+        for p in self.flakes:
+            p[10] += dt * 4
+            p[3] = min(p[3] + 900 * dt, 520)
+            p[2] += (math.sin(p[10]) * 260 - p[2] * 1.5) * dt
+            p[0] += p[2] * dt; p[1] += p[3] * dt; p[5] += p[6] * dt
+            if p[1] >= self.ground(p[0]):
+                self.drop_mass(p[0], p[9])
+                if p[8] or rnd() < 0.05:
+                    self.pembers.append([p[0], uni(1.0, 3.5), 0.0, uni(1.5, 4.0)])
+            else:
+                fk.append(p)
+        self.flakes = fk
+        pe = []
+        for e in self.pembers:
+            e[2] += dt
+            if e[2] < e[3]:
+                pe.append(e)
+        self.pembers = pe[-260:]
+
+        # heap slides to its angle of repose
+        h, R = self.pile, 2.2
+        for _ in range(2):
+            for i in range(self.ncol - 1):
+                d = h[i] - h[i + 1]
+                if d > R:
+                    m = (d - R) * 0.3; h[i] -= m; h[i + 1] += m
+                elif d < -R:
+                    m = (-d - R) * 0.3; h[i] += m; h[i + 1] -= m
+
+        if now < BLACK_T:
+            w = self.worker
+            if w:
+                r = w.take()
+                if r is not None:
+                    self.base = r
+                w.request(now + 1 / 60)
+            if self.base is None or not w:
+                self.base = self.build_base(now)
+        else:
+            self.base = self.black_base()
+        self.compose_overlay()
+
+    def drop_mass(self, x, m):
+        c = min(max(int(x / 6), 0), self.ncol - 1)
+        dh = m * self.mass_k
+        for k, w in ((-2, 0.1), (-1, 0.2), (0, 0.4), (1, 0.2), (2, 0.1)):
+            if 0 <= c + k < self.ncol:
+                self.pile[c + k] += dh * w
+
+    # ------------------------------------------------------------ drawing
+    def sprite(self, cr, spr, x, y, rx, ry, a):
+        sz = spr.get_width()
+        cr.save()
+        cr.translate(x - rx, y - ry)
+        cr.scale(2 * rx / sz, 2 * ry / sz)
+        cr.set_source_surface(spr, 0, 0)
+        cr.paint_with_alpha(min(a, 1.0))
+        cr.restore()
+
+    def draw(self, cr):
+        W, H, now = self.W, self.H, self.t
+        cr.set_operator(cairo.OPERATOR_SOURCE)
+        if now < COVER_T:
+            cr.set_source_surface(self.shot, 0, 0)
+        else:
+            cr.set_source_rgb(0, 0, 0)
+        cr.paint()
+        cr.set_operator(cairo.OPERATOR_OVER)
+
+        if self.overlay is not None:
+            cr.save()
+            cr.scale(W / self.OW, H / self.OH)
+            pat = cairo.SurfacePattern(self.overlay)
+            pat.set_filter(cairo.FILTER_BILINEAR)
+            pat.set_extend(cairo.EXTEND_PAD)
+            cr.set_source(pat)
+            cr.paint()
+            cr.restore()
+
+        # heap of ash on the ground
+        self.draw_pile(cr)
+
+        cr.set_operator(cairo.OPERATOR_ADD)
+        buckets = {}
+        for p in self.sparks:
+            f = p[4] / p[5]
+            a = (1 - f) * (0.6 + 0.4 * math.sin(p[4] * 40 + p[7]))
+            buckets.setdefault((int(a * 6 + 0.5), int(f * 3)), []).append(p)
+        for (ai, fi), ps in buckets.items():
+            if ai <= 0:
+                continue
+            f = (fi + 0.5) / 3
+            cr.set_source_rgba(1.0, 0.75 - 0.35 * f, 0.30 - 0.25 * f, ai / 6)
+            for p in ps:
+                cr.rectangle(p[0], p[1], p[6], p[6])
+            cr.fill()
+        cr.set_operator(cairo.OPERATOR_OVER)
+
+        # falling ash
+        for p in self.flakes:
+            cr.save()
+            cr.translate(p[0], p[1])
+            cr.rotate(p[5])
+            s = p[4]
+            if p[8]:
+                cr.set_source_rgba(1.0, 0.45, 0.12, 0.9)
+            else:
+                g = p[7]
+                cr.set_source_rgba(g, g * 0.97, g * 0.93, 0.92)
+            cr.rectangle(-s / 2, -s * 0.3, s, s * 0.6)
+            cr.fill()
+            cr.restore()
+
+        # final fade
+        if now > TOTAL - FADE:
+            cr.set_source_rgba(0, 0, 0, smooth((now - (TOTAL - FADE)) / FADE))
+            cr.paint()
+
+    def draw_pile(self, cr):
+        W, H, h = self.W, self.H, self.pile
+        if max(h) < 0.5:
+            return
+        cr.move_to(0, H)
+        for i in range(self.ncol):
+            a = h[max(i - 1, 0)]; b = h[i]; c = h[min(i + 1, self.ncol - 1)]
+            cr.line_to(i * 6, H - (a + 2 * b + c) / 4)
+        cr.line_to(W, H)
+        cr.close_path()
+        top = H - max(h)
+        g = cairo.LinearGradient(0, top, 0, H)
+        g.add_color_stop_rgb(0, 0.46, 0.44, 0.41)
+        g.add_color_stop_rgb(0.35, 0.30, 0.28, 0.26)
+        g.add_color_stop_rgb(1, 0.12, 0.11, 0.10)
+        cr.set_source(g)
+        cr.fill()
+        # smouldering embers in the heap
+        cr.set_operator(cairo.OPERATOR_ADD)
+        for x, depth, age, life in self.pembers:
+            f = age / life
+            a = (1 - f) * (0.55 + 0.45 * math.sin(age * 9 + x))
+            y = self.ground(x) + depth
+            if a > 0.02:
+                cr.set_source_surface(self.ember_oval, int(x) - 7, int(y) - 5)
+                cr.paint_with_alpha(a * 0.9)
+        cr.set_operator(cairo.OPERATOR_OVER)
+
+
+class BaseWorker:
+    """Builds the next burn map in a forked helper process (keeps the main loop free),
+    double-buffered in shared memory: the helper only ever writes the slot not on screen."""
+
+    def __init__(self, eng):
+        self.n = n = eng.OW * eng.OH * 4
+        self.shm = shared_memory.SharedMemory(create=True, size=2 * n)
+        ctx = multiprocessing.get_context("fork")
+        self.conn, child = ctx.Pipe()
+        self.proc = ctx.Process(target=self.child, args=(eng, child), daemon=True)
+        self.proc.start()
+        child.close()
+        buf = self.shm.buf
+        self.surfs = [cairo.ImageSurface.create_for_data(buf[k * n:(k + 1) * n], cairo.FORMAT_ARGB32,
+                                                         eng.OW, eng.OH, eng.OW * 4) for k in (0, 1)]
+        self.cur = 0
+        self.busy = False
+
+    def child(self, eng, conn):
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        buf, n = self.shm.buf, self.n
+        try:
+            while True:
+                msg = conn.recv()
+                if msg is None:
+                    break
+                t, k = msg
+                buf[k * n:(k + 1) * n] = eng.base_bytes(t)
+                conn.send(k)
+        except (EOFError, OSError):
+            pass
+
+    def request(self, t):
+        if not self.busy:
+            self.conn.send((t, 1 - self.cur))
+            self.busy = True
+
+    def take(self):
+        if self.busy and self.conn.poll():
+            self.cur = self.conn.recv()
+            self.busy = False
+            return self.surfs[self.cur]
+        return None
+
+    def close(self):
+        try:
+            self.conn.send(None)
+        except OSError:
+            pass
+        self.proc.join(0.5)
+        if self.proc.is_alive():
+            self.proc.kill()
+        self.surfs = []
+        try:
+            self.shm.unlink()
+        except FileNotFoundError:
+            pass
+
+
+# ---------------------------------------------------------------- live window
+def grab_screen():
+    root = Gdk.get_default_root_window()
+    w, h = root.get_width(), root.get_height()
+    pb = Gdk.pixbuf_get_from_window(root, 0, 0, w, h)
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h)
+    cr = cairo.Context(surf)
+    Gdk.cairo_set_source_pixbuf(cr, pb, 0, 0)
+    cr.paint()
+    return surf, w, h
+
+
+class Win(Gtk.Window):
+    def __init__(self, eng, test, silent):
+        super().__init__()
+        self.eng, self.test, self.silent = eng, test, silent
+        self.snd = None
+        self.dts, self.draw_ms, self.step_ms, self.ts = [], [], [], []
+        self.last = None
+        self.off = False
+        self.set_decorated(False)
+        self.set_app_paintable(True)
+        self.set_keep_above(True)
+        self.set_skip_taskbar_hint(True)
+        self.set_skip_pager_hint(True)
+        self.set_default_size(eng.W, eng.H)
+        self.move(0, 0)
+        da = Gtk.DrawingArea()
+        da.connect("draw", self.on_draw)
+        self.add(da)
+        self.connect("key-press-event", self.on_key)
+        self.connect("map-event", self.on_map)
+        self.connect("delete-event", lambda *a: True)
+        self.fullscreen()
+        self.show_all()
+        self.add_tick_callback(self.tick)
+
+    def on_map(self, *a):
+        gw = self.get_window()
+        # keep the screenshot on the X server side (GPU-composited paints)
+        try:
+            sim = gw.create_similar_surface(cairo.CONTENT_COLOR, self.eng.W, self.eng.H)
+            c = cairo.Context(sim)
+            c.set_source_surface(self.eng.shot, 0, 0)
+            c.paint()
+            self.eng.shot = sim
+        except Exception:
+            pass
+        gw.set_cursor(Gdk.Cursor.new_for_display(gw.get_display(), Gdk.CursorType.BLANK_CURSOR))
+        seat = gw.get_display().get_default_seat()
+        GLib.timeout_add(50, lambda: seat.grab(gw, Gdk.SeatCapabilities.KEYBOARD, False, None, None, None, None) and False)
+        self.present()
+
+    def start_sound(self):
+        if self.silent or not os.path.exists(SOUND):
+            return
+        for cmd in (["pw-play", "--volume", "0.9", SOUND], ["paplay", SOUND]):
+            if shutil.which(cmd[0]):
+                self.snd = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                return
+
+    def tick(self, w, clock):
+        ft = clock.get_frame_time() / 1e6
+        if self.last is None:
+            self.last = ft
+            self.start_sound()
+            return True
+        dt = min(max(ft - self.last, 0.0), 0.05)
+        self.last = ft
+        if STATS:
+            self.dts.append(ft)
+            self.ts.append(self.eng.t)
+        if self.eng.t < TOTAL + 0.3:
+            a = time.perf_counter()
+            self.eng.step(dt)
+            if STATS:
+                self.step_ms.append((time.perf_counter() - a) * 1000)
+            self.queue_draw()
+        elif not self.off:
+            self.off = True
+            self.power_off()
+        return True
+
+    def on_draw(self, w, cr):
+        a = time.perf_counter()
+        sf = w.get_scale_factor()
+        if sf != 1:
+            cr.scale(1 / sf, 1 / sf)
+        self.eng.draw(cr)
+        if STATS:
+            self.draw_ms.append((time.perf_counter() - a) * 1000)
+        return True
+
+    def on_key(self, w, ev):
+        if ev.keyval == Gdk.KEY_Escape:
+            self.quit()
+        return True
+
+    def quit(self):
+        try:
+            if self.snd and self.snd.poll() is None:
+                self.snd.terminate()
+            if STATS:
+                self.print_stats()
+        except Exception:
+            pass
+        Gtk.main_quit()
+
+    def print_stats(self):
+        if len(self.dts) > 2:
+            gaps = [(b - a) * 1000 for a, b in zip(self.dts, self.dts[1:])]
+            print("frames %d  fps %.1f  frame gap avg %.1f ms  >20 ms: %d  >34 ms: %d  draw avg %.1f ms  step avg %.1f ms" % (
+                len(gaps) + 1, len(gaps) / (self.dts[-1] - self.dts[0]), sum(gaps) / len(gaps),
+                sum(g > 20 for g in gaps), sum(g > 34 for g in gaps),
+                sum(self.draw_ms) / max(1, len(self.draw_ms)), sum(self.step_ms) / max(1, len(self.step_ms))), file=sys.stderr)
+            per = {}
+            for t, g, st, dr in zip(self.ts[1:], gaps, self.step_ms, self.draw_ms):
+                b = per.setdefault(int(t), [0, 0, 0.0, 0.0])
+                b[0] += 1; b[1] += g > 20; b[2] += st; b[3] += dr
+            for k in sorted(per):
+                n, sl, st, dr = per[k]
+                print("  t=%2d s  frames %2d  slow %2d  step %.1f ms  draw %.1f ms" % (k, n, sl, st / n, dr / n), file=sys.stderr)
+
+    def power_off(self):
+        if self.test:
+            self.quit()
+            return
+        for cmd in (["xfce4-session-logout", "--halt", "--fast"], ["systemctl", "poweroff"]):
+            if shutil.which(cmd[0]):
+                try:
+                    if subprocess.run(cmd, timeout=20).returncode == 0:
+                        break
+                except Exception:
+                    pass
+        # if the system is still up after 60 s, give the desktop back
+        GLib.timeout_add_seconds(60, lambda: self.quit() and False)
+
+
+# ---------------------------------------------------------------- dev helpers
+def offscreen_engine():
+    shot, W, H = grab_screen()
+    return Burn(shot, W, H)
+
+
+def render_frames(outdir, times):
+    eng = offscreen_engine()
+    os.makedirs(outdir, exist_ok=True)
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, eng.W, eng.H)
+    for t in sorted(times):
+        while eng.t < t:
+            eng.step(1 / 60)
+        eng.draw(cairo.Context(surf))
+        path = os.path.join(outdir, "burn-%05.2f.png" % t)
+        surf.write_to_png(path)
+        print(path)
+
+
+def bench():
+    t0 = time.perf_counter()
+    eng = offscreen_engine()
+    print("setup %.0f ms" % ((time.perf_counter() - t0) * 1000))
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, eng.W, eng.H)
+    cr = cairo.Context(surf)
+    worst, total, n, slow = 0, 0, 0, 0
+    while eng.t < TOTAL:
+        a = time.perf_counter()
+        eng.step(1 / 60)
+        eng.draw(cr)
+        ms = (time.perf_counter() - a) * 1000
+        worst = max(worst, ms); total += ms; n += 1; slow += ms > 16.7
+        if n % 60 == 0:
+            print("t=%5.1f  %5.1f ms  flames %d smoke %d sparks %d flakes %d" %
+                  (eng.t, ms, len(eng.flames), len(eng.smoke), len(eng.sparks), len(eng.flakes)))
+    print("frames %d  avg %.1f ms  worst %.1f ms  over 16.7 ms: %d  heap avg %.0f px max %.0f px" %
+          (n, total / n, worst, slow, sum(eng.pile) / len(eng.pile), max(eng.pile)))
+
+
+def main():
+    args = sys.argv[1:]
+    if "--frames" in args:
+        i = args.index("--frames")
+        render_frames(args[i + 1], [float(x) for x in args[i + 2].split(",")])
+        return
+    if "--bench" in args:
+        bench()
+        return
+    lock = open(os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "jinn-burn.lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit(0)
+    shot, W, H = grab_screen()          # before our window exists
+    eng = Burn(shot, W, H)
+    eng.worker = BaseWorker(eng)
+    win = Win(eng, "--test" in args, "--silent" in args)
+    signal.signal(signal.SIGINT, lambda *a: win.quit())
+    signal.signal(signal.SIGTERM, lambda *a: win.quit())
+    GLib.timeout_add(200, lambda: True)  # lets Python signal handlers run
+    try:
+        Gtk.main()
+    finally:
+        eng.worker.close()
+
+
+if __name__ == "__main__":
+    main()

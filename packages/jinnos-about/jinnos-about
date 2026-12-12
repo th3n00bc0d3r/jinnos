@@ -209,7 +209,7 @@ class About(Gtk.Window):
             "It aims to feel fast, look crafted, and stay out of your way, with a gold-on-black "
             "identity from the boot splash to the shutdown button.")
         self.section(b, "Performance",
-            "• CachyOS kernel with the <b>scx_lavd</b> scheduler and ananicy-cpp rules\n"
+            "• The <b>scx_lavd</b> sched-ext scheduler and ananicy-cpp rules\n"
             "• Tuned zram, I/O scheduler and memory settings, a lean service set\n"
             "• Hardware video decode/encode set up out of the box")
         self.section(b, "Desktop",
@@ -246,7 +246,7 @@ class About(Gtk.Window):
     def page_credits(self):
         b = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=12)
         self.section(b, "Built on the work of",
-            "Fedora Linux · the Xfce desktop · the CachyOS kernel and sched-ext schedulers · "
+            "Fedora Linux · the Xfce desktop · the sched-ext schedulers and CachyOS ananicy rules · "
             "picom · linux-surface (touch support) · RPM Fusion · and thousands of open-source "
             "contributors. Thank you.")
         self.section(b, "License",
