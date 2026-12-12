@@ -1,5 +1,7 @@
 # Getting JinnOS listed on DistroWatch
 
+Submission: by e-mail to distro@distrowatch.com. Ready-to-send text: `docs/distrowatch-submission.txt`.
+
 DistroWatch blocks automated access, so these points come from search results about its
 "Submit New Distribution" page, FAQ and waiting list. **Read the live page before submitting:**
 <https://distrowatch.com/dwres.php?resource=submit>
@@ -21,13 +23,14 @@ DistroWatch blocks automated access, so these points come from search results ab
 | Requirement | Status |
 |---|---|
 | Public website with a page for the distribution | https://jinnos.wiki |
-| **Downloadable ISO** (live + installer), directly linkable | **Not yet**: needs the ISO build |
-| Checksums (SHA256) and a signature for the ISO | Not yet |
-| Release announcement / changelog for each release | Start with "JinnOS 45 (Ifrit)" |
-| Source / build scripts in public | GitHub: th3n00bc0d3r/jinnos (to publish) |
+| Downloadable ISO (live + installer), directly linkable | Done: GitHub Release v45 |
+| Checksums (SHA256) for the ISO | Done (a GPG signature is still to do) |
+| Release announcement / changelog for each release | Done: v45 release notes |
+| Source / build scripts in public | Done: github.com/th3n00bc0d3r/jinnos |
+| Documentation, support, bug tracker | Done: jinnos.wiki/guide, GitHub Discussions, GitHub Issues |
 | Distinct identity (name, os-release, logos) | Done: jinnos-release, jinnos-logos |
 | Fedora trademark compliance ("Fedora Remix", no Fedora logos) | Done in packages; keep wording |
-| Screenshots | Take from the live ISO |
+| Screenshots | Done: on jinnos.wiki |
 | Regular releases | Plan one per Fedora release (every ~6 months) |
 
 Host the ISO on **GitHub Releases** (direct links, up to 2 GiB per file) or SourceForge.
