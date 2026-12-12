@@ -1,7 +1,7 @@
 # JinnOS 45 "Ifrit": first release
 
 **A fast, beautiful Xfce desktop built on Fedora Linux 45.**
-By [Muhammad Bilal](https://www.muhammadbilal.guru) · a [Jinn Systems](https://jinn.systems) product
+By [Muhammad Bilal](https://www.muhammadbilal.guru) · a [Jinn Systems](https://jinn.systems) product · **Website and install guide: <https://jinnos.wiki>**
 
 ## Download
 
@@ -37,7 +37,7 @@ Requirements: 64-bit PC with UEFI (legacy BIOS boot is not tested yet), 2 GB RAM
 - **App drawer**: Android-style launcher with instant search over a blurred desktop
 - **Performance**: scx_lavd sched-ext scheduler, ananicy-cpp with CachyOS rules, tuned memory,
   writeback and NVMe I/O settings, zram swap
-- **Jinn apps**: Jinn Blackboard, Jinn System Monitor (top bar), Jinn Flame,
+- **Jinn apps**: Keep Awake, Jinn Blackboard, Jinn System Monitor (top bar), Jinn Flame,
   Burn & Shut Down, battery and power-mode popup, About JinnOS
 - **Firefox** as the web browser
 - **Installer**: Calamares with JinnOS branding; erase disk, install alongside or manual
@@ -52,6 +52,8 @@ Requirements: 64-bit PC with UEFI (legacy BIOS boot is not tested yet), 2 GB RAM
   change them on the **Location** step if needed.
 - RPM Fusion is not included. Add it for extra codecs:
   <https://rpmfusion.org/Configuration>
+
+Full install guide with screenshots: <https://jinnos.wiki/guide/>
 
 Report problems: <https://github.com/th3n00bc0d3r/jinnos/issues>
 

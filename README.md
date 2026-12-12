@@ -43,7 +43,8 @@ gold-on-black look from boot splash to shutdown, and a set of small, fast Jinn a
 | `packages/jinnos-desktop` | Default panel/dock layout, picom animations, greeter and boot splash themes, performance settings; `jinnos-backgrounds` wallpaper |
 | `packages/jinnos-calamares` | Branded Calamares installer, "Try or Install" welcome, live-session setup |
 | `kickstart/jinnos-live.ks` | Live ISO definition |
-| `scripts/` | `build-rpms.sh` (packages + local repo), `build-iso.sh` (live ISO in a Fedora 45 container) |
+| `scripts/` | `build-rpms.sh` (packages + local repo), `build-iso.sh` (live ISO in a Fedora 45 container), `deploy-website.sh` |
+| `website/` | jinnos.wiki (static HTML + Tailwind CSS) |
 | `artwork/` | Logo emblem (SVG) and wordmark |
 
 ## Installing
@@ -82,7 +83,8 @@ scripts/build-iso.sh       # -> build/iso/JinnOS-45-x86_64.iso (+ .sha256)
 
 ## Links
 
-- Website: <https://jinn.systems/jinnos/>
+- Website: <https://jinnos.wiki> (install guide: <https://jinnos.wiki/guide/>)
+- Product page: <https://jinn.systems/jinnos/>
 - Creator: <https://www.muhammadbilal.guru>
 - Issues: <https://github.com/th3n00bc0d3r/jinnos/issues>
 

@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@source "../index.html";
+@source "../guide/index.html";
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("fonts/cinzel.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Cinzel", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", monospace;
+
+  /* JinnOS palette: the same golds and bronzes as the desktop theme */
+  --color-ink: #070502;
+  --color-night: #0e0a05;
+  --color-coal: #17110a;
+  --color-gold: #dcac52;
+  --color-gold-bright: #f2c96e;
+  --color-gold-pale: #fff0b8;
+  --color-bronze: #82390e;
+  --color-ember: #f0641a;
+  --color-parchment: #f3e2b8;
+  --color-dust: #b8a57a;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-ink text-parchment font-sans antialiased; }
+  ::selection { background: color-mix(in srgb, var(--color-gold) 40%, transparent); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-gold-bright); outline-offset: 3px; border-radius: 4px; }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-gold-bright to-gold px-6 py-3
+           font-semibold text-ink shadow-[0_0_30px_-6px] shadow-gold/60 transition
+           hover:shadow-[0_0_44px_-4px] hover:shadow-gold-bright/80 hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-gold/50 px-6 py-3 font-semibold
+           text-gold-bright transition hover:border-gold-bright hover:bg-gold/10;
+  }
+  .eyebrow { @apply font-sans text-xs font-semibold uppercase tracking-[0.25em] text-gold; }
+  .h-section { @apply text-balance font-display text-3xl font-bold tracking-wide text-gold-pale sm:text-4xl; }
+  .card {
+    @apply rounded-2xl border border-gold/20 bg-gradient-to-b from-coal to-night p-6
+           transition hover:border-gold/50 hover:shadow-[0_0_40px_-12px] hover:shadow-gold/40;
+  }
+  .shot {
+    @apply overflow-hidden rounded-xl border border-gold/30 bg-night shadow-2xl shadow-black/80;
+  }
+  .divider { @apply mx-auto h-px max-w-5xl bg-gradient-to-r from-transparent via-gold/40 to-transparent; }
+  .prose-jinn h2 { @apply mt-14 mb-4 scroll-mt-24 font-display text-2xl font-bold text-gold-pale; }
+  .prose-jinn h3 { @apply mt-8 mb-2 text-lg font-semibold text-gold-bright; }
+  .prose-jinn p, .prose-jinn li { @apply leading-relaxed text-parchment/85; }
+  .prose-jinn p { @apply my-3; }
+  .prose-jinn ul { @apply my-3 list-disc space-y-1.5 pl-6 marker:text-gold; }
+  .prose-jinn ol { @apply my-3 list-decimal space-y-2 pl-6 marker:font-semibold marker:text-gold; }
+  .prose-jinn a { @apply text-gold-bright underline decoration-gold/40 underline-offset-4 hover:decoration-gold-bright; }
+  .prose-jinn code { @apply rounded bg-coal px-1.5 py-0.5 font-mono text-[0.9em] text-gold-pale; }
+  .prose-jinn pre { @apply my-4 overflow-x-auto rounded-xl border border-gold/20 bg-coal p-4 font-mono text-sm text-gold-pale; }
+  .prose-jinn pre code { @apply bg-transparent p-0; }
+  .prose-jinn kbd { @apply rounded border border-gold/40 bg-coal px-1.5 py-0.5 font-mono text-xs text-gold-pale; }
+  .prose-jinn table { @apply my-4 w-full text-left text-sm; }
+  .prose-jinn th { @apply border-b border-gold/30 py-2 pr-4 font-semibold text-gold-bright; }
+  .prose-jinn td { @apply border-b border-gold/10 py-2 pr-4 align-top text-parchment/85; }
+}
+
+/* Soft drifting sparks behind the hero, like the wallpaper. Off for reduced motion. */
+@keyframes drift { from { transform: translateY(0); opacity: .0; } 20% { opacity: .9; } to { transform: translateY(-120px); opacity: 0; } }
+.spark { position: absolute; width: 3px; height: 3px; border-radius: 9999px; background: var(--color-gold-bright);
+         box-shadow: 0 0 8px 2px color-mix(in srgb, var(--color-ember) 70%, transparent); animation: drift 7s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spark { animation: none; opacity: .4; } html { scroll-behavior: auto; } }

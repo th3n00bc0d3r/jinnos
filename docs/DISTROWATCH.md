@@ -20,7 +20,7 @@ DistroWatch blocks automated access, so these points come from search results ab
 
 | Requirement | Status |
 |---|---|
-| Public website with a page for the distribution | Planned: https://jinn.systems/jinnos/ |
+| Public website with a page for the distribution | https://jinnos.wiki |
 | **Downloadable ISO** (live + installer), directly linkable | **Not yet**: needs the ISO build |
 | Checksums (SHA256) and a signature for the ISO | Not yet |
 | Release announcement / changelog for each release | Start with "JinnOS 45 (Ifrit)" |
@@ -36,7 +36,7 @@ Do not use Google Drive, MEGA or similar.
 ## Submission text (draft)
 
 - **Name:** JinnOS
-- **Website:** https://jinn.systems/jinnos/
+- **Website:** https://jinnos.wiki
 - **Download:** https://github.com/th3n00bc0d3r/jinnos/releases
 - **Based on:** Fedora Linux (a Fedora Remix)
 - **Origin:** United Arab Emirates

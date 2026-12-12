@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JinnOS: a fast, beautiful Linux desktop built on Fedora</title>
+  <meta name="description" content="JinnOS is a free Linux distribution built on Fedora 45 with the Xfce desktop: a low-latency scheduler, smooth window animations, an app drawer and a gold-on-black look from boot to shutdown.">
+  <link rel="canonical" href="https://jinnos.wiki/">
+  <meta name="theme-color" content="#070502">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jinnos.wiki/">
+  <meta property="og:title" content="JinnOS: a fast, beautiful Linux desktop">
+  <meta property="og:description" content="Fedora 45 + Xfce with a low-latency scheduler, smooth animations and a crafted gold-on-black look. Free and open source.">
+  <meta property="og:image" content="https://jinnos.wiki/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=cdb3757a1d">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"JinnOS","operatingSystem":"Linux","applicationCategory":"OperatingSystem",
+   "softwareVersion":"45","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+   "downloadUrl":"https://github.com/th3n00bc0d3r/jinnos/releases/latest","url":"https://jinnos.wiki/",
+   "author":{"@type":"Person","name":"Muhammad Bilal","url":"https://www.muhammadbilal.guru"}}
+  </script>
+</head>
+<body>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-gold">Skip to content</a>
+
+<!-- ============ Header ============ -->
+<header class="fixed inset-x-0 top-0 z-40 border-b border-gold/15 bg-ink/80 backdrop-blur-md">
+  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5" aria-label="Main">
+    <a href="/" class="flex items-center gap-2.5">
+      <img src="/assets/img/logo.png" alt="" width="32" height="32" class="size-8">
+      <span class="font-display text-xl font-bold tracking-wider text-gold-pale">JinnOS</span>
+    </a>
+    <div class="hidden items-center gap-8 text-sm font-medium text-parchment/80 md:flex">
+      <a href="#tour" class="hover:text-gold-bright">Tour</a>
+      <a href="#features" class="hover:text-gold-bright">Features</a>
+      <a href="#apps" class="hover:text-gold-bright">Jinn apps</a>
+      <a href="/guide/" class="hover:text-gold-bright">Guide</a>
+      <a href="#faq" class="hover:text-gold-bright">FAQ</a>
+      <a href="https://github.com/th3n00bc0d3r/jinnos" class="hover:text-gold-bright">GitHub</a>
+    </div>
+    <a href="#download" class="btn-gold !px-4 !py-2 text-sm">Download</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ Hero ============ -->
+<section class="relative overflow-hidden pt-28 pb-16 sm:pt-36">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+    <div class="absolute left-1/2 top-24 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl"></div>
+    <span class="spark" style="left:12%;top:58%;animation-delay:0s"></span>
+    <span class="spark" style="left:24%;top:70%;animation-delay:2.1s"></span>
+    <span class="spark" style="left:41%;top:52%;animation-delay:4.4s"></span>
+    <span class="spark" style="left:63%;top:66%;animation-delay:1.2s"></span>
+    <span class="spark" style="left:78%;top:55%;animation-delay:3.3s"></span>
+    <span class="spark" style="left:88%;top:72%;animation-delay:5.6s"></span>
+  </div>
+
+  <div class="relative mx-auto max-w-5xl px-5 text-center">
+    <p class="eyebrow">Free &amp; open source · Linux distribution · Built on Fedora 45</p>
+    <h1 class="mt-6">
+      <img src="/assets/img/wordmark.webp" alt="JinnOS" width="820" height="250" class="mx-auto w-[min(560px,88vw)] drop-shadow-[0_0_40px_rgba(240,100,26,0.35)]">
+    </h1>
+    <p class="mx-auto mt-4 max-w-3xl text-balance font-display text-2xl text-gold-pale sm:text-3xl">A desktop that feels like magic, and stays fast.</p>
+    <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-parchment/75">
+      JinnOS pairs Fedora's solid base and the light Xfce desktop with a low-latency scheduler,
+      smooth window animations and one crafted gold-on-black look, from the boot splash to the shutdown button.
+    </p>
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+      <a href="#download" class="btn-gold text-lg">
+        <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>
+        Download JinnOS 45
+      </a>
+      <a href="#tour" class="btn-ghost text-lg">Take the tour</a>
+    </div>
+    <p class="mt-4 text-sm text-dust">64-bit PCs · 1.9 GB live ISO · Secure Boot ready</p>
+  </div>
+
+  <!-- Hero screenshot in a monitor frame -->
+  <div class="relative mx-auto mt-16 max-w-6xl px-5">
+    <div class="shot ring-1 ring-gold/10">
+      <div class="flex items-center gap-1.5 border-b border-gold/15 bg-coal px-4 py-2.5" aria-hidden="true">
+        <span class="size-2.5 rounded-full bg-gold/50"></span><span class="size-2.5 rounded-full bg-gold/30"></span><span class="size-2.5 rounded-full bg-gold/20"></span>
+      </div>
+      <img src="/assets/shots/desktop.webp" width="1920" height="1080" alt="The JinnOS desktop: a black wallpaper with the glowing gold JinnOS wordmark, a top bar with a system monitor and clock, and a dock of gold-framed app icons at the bottom." class="block w-full" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- ============ At a glance ============ -->
+<section aria-label="At a glance" class="pb-20">
+  <dl class="mx-auto grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-gold/20 bg-gold/15 sm:grid-cols-4">
+    <div class="bg-night p-6 text-center"><dt class="text-sm text-dust">Price</dt><dd class="mt-1 font-display text-2xl font-bold text-gold-bright sm:text-3xl">$0</dd></div>
+    <div class="bg-night p-6 text-center"><dt class="text-sm text-dust">Base</dt><dd class="mt-1 font-display text-2xl font-bold text-gold-bright sm:text-3xl">Fedora 45</dd></div>
+    <div class="bg-night p-6 text-center"><dt class="text-sm text-dust">Desktop</dt><dd class="mt-1 font-display text-2xl font-bold text-gold-bright sm:text-3xl">Xfce</dd></div>
+    <div class="bg-night p-6 text-center"><dt class="text-sm text-dust">Install time</dt><dd class="mt-1 font-display text-2xl font-bold text-gold-bright sm:text-3xl">~5 min</dd></div>
+  </dl>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ Tour / screenshots ============ -->
+<section id="tour" class="py-24">
+  <div class="mx-auto max-w-7xl px-5">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="eyebrow">Tour</p>
+      <h2 class="h-section mt-3">One look, everywhere</h2>
+      <p class="mt-4 text-parchment/75">Real screenshots of JinnOS 45, from the boot splash to the desktop. Click any one to see it full size.</p>
+    </div>
+
+    <div class="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <figure>
+        <button type="button" class="shot block w-full cursor-zoom-in" data-full="/assets/shots/drawer.webp" aria-label="View full size: App drawer">
+          <img src="/assets/shots/drawer.webp" width="1920" height="1080" loading="lazy" alt="The app drawer: a grid of app icons with a search box, over a blurred desktop." class="w-full transition duration-500 hover:scale-[1.03]">
+        </button>
+        <figcaption class="mt-3"><span class="font-semibold text-gold-bright">App drawer.</span> <span class="text-parchment/70">Every app over a blurred desktop. Start typing to search.</span></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot block w-full cursor-zoom-in" data-full="/assets/shots/drawer-search.webp" aria-label="View full size: Instant search">
+          <img src="/assets/shots/drawer-search.webp" width="1920" height="1080" loading="lazy" alt="The app drawer searching for “jinn”, showing Jinn Blackboard, Jinn Flame, About JinnOS, Burn & Shut Down and Keep Awake." class="w-full transition duration-500 hover:scale-[1.03]">
+        </button>
+        <figcaption class="mt-3"><span class="font-semibold text-gold-bright">Instant search.</span> <span class="text-parchment/70">Type a few letters and only matching apps remain.</span></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot block w-full cursor-zoom-in" data-full="/assets/shots/keepawake.webp" aria-label="View full size: Keep Awake">
+          <img src="/assets/shots/keepawake.webp" width="1920" height="1080" loading="lazy" alt="Keep Awake switched on: the lamp in the dock is lit and a notification says the computer won't sleep, dim or lock." class="w-full transition duration-500 hover:scale-[1.03]">
+        </button>
+        <figcaption class="mt-3"><span class="font-semibold text-gold-bright">Keep Awake.</span> <span class="text-parchment/70">Light the lamp and your PC won't sleep, dim or lock.</span></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot block w-full cursor-zoom-in" data-full="/assets/shots/sysmon.webp" aria-label="View full size: System monitor">
+          <img src="/assets/shots/sysmon.webp" width="1920" height="1080" loading="lazy" alt="The processor popup from the top bar: usage graph, per-thread load, uptime, power mode and top processes." class="w-full transition duration-500 hover:scale-[1.03]">
+        </button>
+        <figcaption class="mt-3"><span class="font-semibold text-gold-bright">System monitor.</span> <span class="text-parchment/70">CPU, memory and network in the top bar; click for details.</span></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot block w-full cursor-zoom-in" data-full="/assets/shots/blackboard.webp" aria-label="View full size: Jinn Blackboard">
+          <img src="/assets/shots/blackboard.webp" width="1920" height="1080" loading="lazy" alt="Jinn Blackboard full screen: a chalk sketch titled PLAN with three boxes joined by yellow arrows, and the chalk toolbar at the bottom." class="w-full transition duration-500 hover:scale-[1.03]">
+        </button>
+        <figcaption class="mt-3"><span class="font-semibold text-gold-bright">Jinn Blackboard.</span> <span class="text-parchment/70">An endless chalkboard for touch, pen or mouse.</span></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot block w-full cursor-zoom-in" data-full="/assets/shots/burn.webp" aria-label="View full size: Burn &amp; Shut Down">
+          <img src="/assets/shots/burn.webp" width="1920" height="1080" loading="lazy" alt="Burn & Shut Down in progress: flames and ash sweep across the desktop." class="w-full transition duration-500 hover:scale-[1.03]">
+        </button>
+        <figcaption class="mt-3"><span class="font-semibold text-gold-bright">Burn &amp; Shut Down.</span> <span class="text-parchment/70">The desktop burns to ash, then the computer turns off.</span></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot block w-full cursor-zoom-in" data-full="/assets/shots/about.webp" aria-label="View full size: About JinnOS">
+          <img src="/assets/shots/about.webp" width="1920" height="1080" loading="lazy" alt="The About JinnOS window showing the operating system, kernel, desktop, processor, memory and disk." class="w-full transition duration-500 hover:scale-[1.03]">
+        </button>
+        <figcaption class="mt-3"><span class="font-semibold text-gold-bright">About JinnOS.</span> <span class="text-parchment/70">Your version, hardware and system at a glance.</span></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot block w-full cursor-zoom-in" data-full="/assets/shots/apps.webp" aria-label="View full size: Ready to work">
+          <img src="/assets/shots/apps.webp" width="1920" height="1080" loading="lazy" alt="A terminal showing JinnOS 45 with the scx_lavd scheduler active, next to the Thunar file manager." class="w-full transition duration-500 hover:scale-[1.03]">
+        </button>
+        <figcaption class="mt-3"><span class="font-semibold text-gold-bright">Ready to work.</span> <span class="text-parchment/70">Terminal, files, text editor, media player and Firefox included.</span></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot block w-full cursor-zoom-in" data-full="/assets/shots/boot-splash.webp" aria-label="View full size: Boot splash">
+          <img src="/assets/shots/boot-splash.webp" width="1920" height="1080" loading="lazy" alt="The JinnOS boot splash: the gold JinnOS wordmark above a thin progress bar on black." class="w-full transition duration-500 hover:scale-[1.03]">
+        </button>
+        <figcaption class="mt-3"><span class="font-semibold text-gold-bright">Boot splash.</span> <span class="text-parchment/70">A glowing wordmark and a gold progress bar while it starts.</span></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot block w-full cursor-zoom-in" data-full="/assets/shots/login.webp" aria-label="View full size: Login">
+          <img src="/assets/shots/login.webp" width="1920" height="1080" loading="lazy" alt="The JinnOS login screen with a gold-framed user card and password field below the wordmark." class="w-full transition duration-500 hover:scale-[1.03]">
+        </button>
+        <figcaption class="mt-3"><span class="font-semibold text-gold-bright">Login.</span> <span class="text-parchment/70">The same look greets you every time you start up.</span></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot block w-full cursor-zoom-in" data-full="/assets/shots/live-welcome.webp" aria-label="View full size: Try or install">
+          <img src="/assets/shots/live-welcome.webp" width="1920" height="1080" loading="lazy" alt="The welcome window on the live USB, offering Try JinnOS or Install JinnOS." class="w-full transition duration-500 hover:scale-[1.03]">
+        </button>
+        <figcaption class="mt-3"><span class="font-semibold text-gold-bright">Try or install.</span> <span class="text-parchment/70">The live USB asks what you'd like to do.</span></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot block w-full cursor-zoom-in" data-full="/assets/shots/install-slides.webp" aria-label="View full size: While it installs">
+          <img src="/assets/shots/install-slides.webp" width="1920" height="1080" loading="lazy" alt="The JinnOS installer copying files, with a slide about the scheduler and a progress bar." class="w-full transition duration-500 hover:scale-[1.03]">
+        </button>
+        <figcaption class="mt-3"><span class="font-semibold text-gold-bright">While it installs.</span> <span class="text-parchment/70">About five minutes, with a short slideshow.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ Why ============ -->
+<section id="features" class="py-24">
+  <div class="mx-auto max-w-7xl px-5">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="eyebrow">Why JinnOS</p>
+      <h2 class="h-section mt-3">Fast underneath, beautiful on top</h2>
+    </div>
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <article class="card">
+        <p class="eyebrow">Fast</p>
+        <h3 class="mt-2 text-xl font-semibold text-gold-pale">Tuned from the kernel up</h3>
+        <p class="mt-3 text-parchment/75">The scx_lavd scheduler, ananicy-cpp and tuned memory and disk settings keep the desktop responsive while the computer is busy.</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Smooth</p>
+        <h3 class="mt-2 text-xl font-semibold text-gold-pale">Animations that make sense</h3>
+        <p class="mt-3 text-parchment/75">Windows zoom open and shrink into their own button in the top bar, so you always see where they went.</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Crafted</p>
+        <h3 class="mt-2 text-xl font-semibold text-gold-pale">One look, everywhere</h3>
+        <p class="mt-3 text-parchment/75">Boot splash, installer, login, lock screen, top bar and dock all share one gold-on-black identity.</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Easy</p>
+        <h3 class="mt-2 text-xl font-semibold text-gold-pale">Try first, install in minutes</h3>
+        <p class="mt-3 text-parchment/75">Boot from USB, look around, then press Install. Pick a disk, make a user, and you're done in about five minutes.</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Familiar</p>
+        <h3 class="mt-2 text-xl font-semibold text-gold-pale">Fedora underneath</h3>
+        <p class="mt-3 text-parchment/75">Fedora's packages, security updates and documentation work as you expect. Secure Boot stays on.</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Open</p>
+        <h3 class="mt-2 text-xl font-semibold text-gold-pale">Every change in the open</h3>
+        <p class="mt-3 text-parchment/75">All packages, settings and build scripts are on GitHub. Rebuild the ISO yourself with one command.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Jinn apps ============ -->
+<section id="apps" class="relative py-24">
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-coal/60 to-transparent"></div>
+  <div class="mx-auto max-w-7xl px-5">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="eyebrow">Built in</p>
+      <h2 class="h-section mt-3">The Jinn apps</h2>
+      <p class="mt-4 text-parchment/75">Small programs that each do one thing well, made for JinnOS.</p>
+    </div>
+    <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <li class="card flex gap-4"><img src="/assets/img/app-drawer.svg" alt="" width="56" height="56" class="size-14 shrink-0"><div><h3 class="font-semibold text-gold-pale">App Drawer</h3><p class="mt-1 text-sm text-parchment/75">Phone-style launcher with instant search over a blurred desktop.</p></div></li>
+      <li class="card flex gap-4"><img src="/assets/img/app-keepawake.svg" alt="" width="56" height="56" class="size-14 shrink-0"><div><h3 class="font-semibold text-gold-pale">Keep Awake</h3><p class="mt-1 text-sm text-parchment/75">One click stops sleep, screen dimming and the screensaver. Click again to switch it off.</p></div></li>
+      <li class="card flex gap-4"><img src="/assets/img/app-blackboard.svg" alt="" width="56" height="56" class="size-14 shrink-0"><div><h3 class="font-semibold text-gold-pale">Jinn Blackboard</h3><p class="mt-1 text-sm text-parchment/75">An endless chalkboard for touch, pen or mouse.</p></div></li>
+      <li class="card flex gap-4"><img src="/assets/img/app-sysmon.svg" alt="" width="56" height="56" class="size-14 shrink-0"><div><h3 class="font-semibold text-gold-pale">System Monitor</h3><p class="mt-1 text-sm text-parchment/75">CPU, memory and network live in the top bar; click for details.</p></div></li>
+      <li class="card flex gap-4"><img src="/assets/img/app-flame.svg" alt="" width="56" height="56" class="size-14 shrink-0"><div><h3 class="font-semibold text-gold-pale">Jinn Flame</h3><p class="mt-1 text-sm text-parchment/75">A living flame that greets you when you log in.</p></div></li>
+      <li class="card flex gap-4"><img src="/assets/img/app-burn.svg" alt="" width="56" height="56" class="size-14 shrink-0"><div><h3 class="font-semibold text-gold-pale">Burn &amp; Shut Down</h3><p class="mt-1 text-sm text-parchment/75">The desktop burns to ash, then the computer shuts down. <kbd class="rounded border border-gold/40 px-1 text-xs">Esc</kbd> cancels.</p></div></li>
+    </ul>
+    <figure class="mx-auto mt-14 max-w-3xl">
+      <img src="/assets/shots/dock.webp" width="780" height="80" loading="lazy" alt="The JinnOS dock: app drawer, show desktop, terminal, files, search, Firefox, Jinn Flame, Jinn Blackboard, Keep Awake and Burn &amp; Shut Down." class="w-full rounded-2xl">
+      <figcaption class="mt-3 text-center text-sm text-dust">The dock: app drawer, desktop, terminal, files, search, Firefox, then the Jinn apps.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ What you get ============ -->
+<section class="py-24">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-3">
+    <div>
+      <h3 class="font-display text-xl font-bold text-gold-bright">Performance</h3>
+      <ul class="mt-4 space-y-2.5 text-parchment/80">
+        <li class="flex gap-3"><span class="text-gold">◆</span>scx_lavd low-latency scheduler with ananicy-cpp</li>
+        <li class="flex gap-3"><span class="text-gold">◆</span>Fedora's signed kernel, so Secure Boot just works</li>
+        <li class="flex gap-3"><span class="text-gold">◆</span>zram swap and tuned memory and disk writeback</li>
+        <li class="flex gap-3"><span class="text-gold">◆</span>Lean set of background services</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-display text-xl font-bold text-gold-bright">Desktop</h3>
+      <ul class="mt-4 space-y-2.5 text-parchment/80">
+        <li class="flex gap-3"><span class="text-gold">◆</span>Xfce 4.20 with a top bar and a dock</li>
+        <li class="flex gap-3"><span class="text-gold">◆</span>Zoom-open and minimize-to-top-bar animations</li>
+        <li class="flex gap-3"><span class="text-gold">◆</span>Themed boot splash, login and lock screen</li>
+        <li class="flex gap-3"><span class="text-gold">◆</span>Battery and power-mode popup on laptops</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-display text-xl font-bold text-gold-bright">Ready to use</h3>
+      <ul class="mt-4 space-y-2.5 text-parchment/80">
+        <li class="flex gap-3"><span class="text-gold">◆</span>Firefox web browser</li>
+        <li class="flex gap-3"><span class="text-gold">◆</span>Files, terminal, text editor and media player</li>
+        <li class="flex gap-3"><span class="text-gold">◆</span>Fedora and JinnOS updates switched on</li>
+        <li class="flex gap-3"><span class="text-gold">◆</span>Optional full-disk encryption in the installer</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ Download ============ -->
+<section id="download" class="py-24">
+  <div class="mx-auto max-w-5xl px-5">
+    <div class="text-center">
+      <p class="eyebrow">Download</p>
+      <h2 class="h-section mt-3">Get JinnOS 45 “Ifrit”</h2>
+      <p class="mt-4 text-parchment/75">One live image: try JinnOS from a USB stick, then install it if you like it.</p>
+    </div>
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-5">
+      <div class="card flex flex-col items-center justify-center text-center lg:col-span-2">
+        <img src="/assets/img/logo.png" alt="" width="96" height="96" class="size-24">
+        <p class="mt-4 font-display text-2xl font-bold text-gold-pale">JinnOS 45</p>
+        <p class="text-sm text-dust">x86_64 · live ISO · 1.9 GB</p>
+        <a href="https://github.com/th3n00bc0d3r/jinnos/releases/latest/download/JinnOS-45-x86_64.iso" class="btn-gold mt-6 w-full justify-center">
+          <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>
+          Download ISO
+        </a>
+        <a href="https://github.com/th3n00bc0d3r/jinnos/releases/latest/download/JinnOS-45-x86_64.iso.sha256" class="mt-3 text-sm text-gold-bright underline decoration-gold/40 underline-offset-4 hover:decoration-gold-bright">SHA-256 checksum</a>
+        <a href="https://github.com/th3n00bc0d3r/jinnos/releases" class="mt-1 text-sm text-gold-bright underline decoration-gold/40 underline-offset-4 hover:decoration-gold-bright">Release notes and older versions</a>
+      </div>
+
+      <div class="lg:col-span-3">
+        <ol class="space-y-5">
+          <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full border border-gold/50 font-display font-bold text-gold-bright">1</span>
+            <div><p class="font-semibold text-gold-pale">Write it to a USB stick</p><p class="mt-1 text-parchment/75">4 GB or larger. Use <a class="text-gold-bright underline decoration-gold/40 underline-offset-4" href="https://fedoraproject.org/workstation/download">Fedora Media Writer</a>, <a class="text-gold-bright underline decoration-gold/40 underline-offset-4" href="https://etcher.balena.io/">balenaEtcher</a> or <code class="rounded bg-coal px-1.5 font-mono text-sm text-gold-pale">dd</code>.</p></div></li>
+          <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full border border-gold/50 font-display font-bold text-gold-bright">2</span>
+            <div><p class="font-semibold text-gold-pale">Start the computer from it</p><p class="mt-1 text-parchment/75">Open the boot menu (often <kbd class="rounded border border-gold/40 px-1 text-xs">F12</kbd>, <kbd class="rounded border border-gold/40 px-1 text-xs">F11</kbd> or <kbd class="rounded border border-gold/40 px-1 text-xs">Esc</kbd>) and pick the USB stick. Secure Boot can stay on.</p></div></li>
+          <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full border border-gold/50 font-display font-bold text-gold-bright">3</span>
+            <div><p class="font-semibold text-gold-pale">Try it, then install</p><p class="mt-1 text-parchment/75">Choose <strong class="text-parchment">Try JinnOS</strong> to look around, or <strong class="text-parchment">Install JinnOS</strong> and follow the steps. It takes about five minutes.</p></div></li>
+        </ol>
+        <div class="mt-8 rounded-xl border border-gold/20 bg-coal p-4">
+          <p class="text-sm text-dust">Check your download (Linux and macOS):</p>
+          <pre class="mt-2 overflow-x-auto font-mono text-sm text-gold-pale"><code>sha256sum -c JinnOS-45-x86_64.iso.sha256</code></pre>
+        </div>
+        <p class="mt-6 text-sm text-dust">Needs a 64-bit PC with UEFI, 2 GB RAM (4 GB recommended) and 15 GB of disk. <a href="/guide/" class="text-gold-bright underline decoration-gold/40 underline-offset-4">Read the full install guide →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="py-24">
+  <div class="mx-auto max-w-3xl px-5">
+    <div class="text-center">
+      <p class="eyebrow">Questions</p>
+      <h2 class="h-section mt-3">Good to know</h2>
+    </div>
+    <div class="mt-12 divide-y divide-gold/15 rounded-2xl border border-gold/20 bg-night">
+      <details class="group p-6" open>
+        <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-gold-pale">Is JinnOS free?<span class="text-gold transition group-open:rotate-45">+</span></summary>
+        <p class="mt-3 text-parchment/75">Yes. JinnOS is free to download, use and share. Its own code is open source on GitHub, and everything else comes from Fedora and other open-source projects under their own licences.</p>
+      </details>
+      <details class="group p-6">
+        <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-gold-pale">How is it different from Fedora?<span class="text-gold transition group-open:rotate-45">+</span></summary>
+        <p class="mt-3 text-parchment/75">Underneath it <em>is</em> Fedora 45: the same packages and security updates. JinnOS adds a ready-made Xfce desktop with its own look and animations, the Jinn apps, a low-latency scheduler and performance settings, and a simpler installer.</p>
+      </details>
+      <details class="group p-6">
+        <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-gold-pale">How long is it supported?<span class="text-gold transition group-open:rotate-45">+</span></summary>
+        <p class="mt-3 text-parchment/75">JinnOS 45 follows Fedora 45, which gets updates until about December 2027. JinnOS updates arrive through the normal software updates.</p>
+      </details>
+      <details class="group p-6">
+        <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-gold-pale">Can I keep Windows?<span class="text-gold transition group-open:rotate-45">+</span></summary>
+        <p class="mt-3 text-parchment/75">Yes. In the installer choose <strong class="text-parchment">Install alongside</strong> instead of <strong class="text-parchment">Erase disk</strong>, and pick how much space to give JinnOS. Back up your files first.</p>
+      </details>
+      <details class="group p-6">
+        <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-gold-pale">Do I have to turn off Secure Boot?<span class="text-gold transition group-open:rotate-45">+</span></summary>
+        <p class="mt-3 text-parchment/75">No. JinnOS uses Fedora's signed boot loader and kernel, so it starts with Secure Boot on.</p>
+      </details>
+      <details class="group p-6">
+        <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-gold-pale">Will it run on my computer?<span class="text-gold transition group-open:rotate-45">+</span></summary>
+        <p class="mt-3 text-parchment/75">Most 64-bit PCs and laptops from the last ten years work. Try it from the USB stick first: if Wi-Fi, sound and graphics work there, they'll work once installed. Apple computers and ARM devices aren't supported yet.</p>
+      </details>
+      <details class="group p-6">
+        <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-gold-pale">Is it an official Fedora edition?<span class="text-gold transition group-open:rotate-45">+</span></summary>
+        <p class="mt-3 text-parchment/75">No. JinnOS is a Fedora Remix: built from Fedora, but not made or endorsed by the Fedora Project.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Closing ============ -->
+<section class="relative overflow-hidden py-24">
+  <img src="/assets/img/wallpaper.webp" alt="" aria-hidden="true" class="absolute inset-0 -z-10 size-full object-cover opacity-40">
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-ink/40 to-ink"></div>
+  <div class="mx-auto max-w-3xl px-5 text-center">
+    <h2 class="font-display text-4xl font-bold text-gold-pale">Make a wish.</h2>
+    <p class="mt-4 text-lg text-parchment/80">Download JinnOS, try it from a USB stick, and keep it if it feels right.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <a href="#download" class="btn-gold">Download JinnOS 45</a>
+      <a href="https://github.com/th3n00bc0d3r/jinnos" class="btn-ghost">Source on GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="border-t border-gold/15 bg-night">
+  <div class="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:grid-cols-3">
+    <div>
+      <a href="/" class="flex items-center gap-2.5"><img src="/assets/img/logo.png" alt="" width="28" height="28" class="size-7"><span class="font-display text-lg font-bold text-gold-pale">JinnOS</span></a>
+      <p class="mt-3 text-sm text-dust">By <a href="https://www.muhammadbilal.guru" class="text-gold-bright hover:underline">Muhammad Bilal</a> · a <a href="https://jinn.systems" class="text-gold-bright hover:underline">Jinn Systems</a> product</p>
+    </div>
+    <nav aria-label="Footer" class="grid grid-cols-2 gap-2 text-sm text-parchment/75">
+      <a href="#download" class="hover:text-gold-bright">Download</a>
+      <a href="/guide/" class="hover:text-gold-bright">Guide</a>
+      <a href="https://github.com/th3n00bc0d3r/jinnos" class="hover:text-gold-bright">GitHub</a>
+      <a href="https://github.com/th3n00bc0d3r/jinnos/issues" class="hover:text-gold-bright">Report a problem</a>
+      <a href="https://copr.fedorainfracloud.org/coprs/th3n00bc0d3r/jinnos/" class="hover:text-gold-bright">Package repository</a>
+      <a href="https://github.com/th3n00bc0d3r/jinnos/releases" class="hover:text-gold-bright">Releases</a>
+    </nav>
+    <p class="text-xs leading-relaxed text-dust/80">JinnOS is a Fedora Remix. It is not produced, sponsored or endorsed by the Fedora Project. Fedora is a trademark of Red Hat, Inc. Linux is a registered trademark of Linus Torvalds.</p>
+  </div>
+</footer>
+
+<!-- Full-size screenshot viewer -->
+<dialog id="viewer" class="m-auto max-h-[92vh] max-w-[94vw] rounded-xl border border-gold/40 bg-ink p-0 backdrop:bg-black/85">
+  <form method="dialog"><button class="absolute top-2 right-3 z-10 text-3xl leading-none text-gold-bright" aria-label="Close">×</button></form>
+  <img id="viewer-img" alt="" class="max-h-[92vh] w-auto">
+</dialog>
+<script>
+  const v = document.getElementById('viewer'), vi = document.getElementById('viewer-img');
+  document.querySelectorAll('[data-full]').forEach(b => b.addEventListener('click', () => {
+    vi.src = b.dataset.full; vi.alt = b.querySelector('img').alt; v.showModal();
+  }));
+  v.addEventListener('click', e => { if (e.target === v) v.close(); });
+</script>
+</body>
+</html>

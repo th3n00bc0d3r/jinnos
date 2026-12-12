@@ -45,6 +45,20 @@ def main():
             run("input-send-event", events=[{"type": "btn", "data": {"down": True, "button": "left"}}])
             time.sleep(0.05)
             run("input-send-event", events=[{"type": "btn", "data": {"down": False, "button": "left"}}])
+    elif a[0] == "drag":
+        # drag X1 Y1 X2 Y2 [X3 Y3 ...]: hold the left button along a path (drawing, dragging)
+        pts = [(int(a[i]), int(a[i + 1])) for i in range(1, len(a) - 1, 2)]
+        def at(x, y):
+            run("input-send-event", events=[{"type": "abs", "data": {"axis": "x", "value": int(x * 32767 / W)}},
+                                            {"type": "abs", "data": {"axis": "y", "value": int(y * 32767 / H)}}])
+        at(*pts[0]); time.sleep(0.15)
+        run("input-send-event", events=[{"type": "btn", "data": {"down": True, "button": "left"}}])
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            n = max(3, int(max(abs(x1 - x0), abs(y1 - y0)) / 5))
+            for i in range(1, n + 1):
+                at(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n); time.sleep(0.025)
+        time.sleep(0.05)
+        run("input-send-event", events=[{"type": "btn", "data": {"down": False, "button": "left"}}])
     elif a[0] == "type":
         for ch in a[1]:
             k = KEYMAP.get(ch)

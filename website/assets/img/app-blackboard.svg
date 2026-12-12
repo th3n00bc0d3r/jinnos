@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1209"/><stop offset="1" stop-color="#070502"/>
+    </linearGradient>
+    <radialGradient id="slate" cx="0.45" cy="0.4" r="0.75">
+      <stop offset="0" stop-color="#2c4237"/><stop offset="1" stop-color="#16221c"/>
+    </radialGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2c96e"/><stop offset="0.5" stop-color="#dcac52"/><stop offset="1" stop-color="#82390e"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#tile)" stroke="#dcac52" stroke-width="3"/>
+  <!-- board -->
+  <rect x="18" y="26" width="92" height="66" rx="4" fill="url(#frame)"/>
+  <rect x="22.5" y="30.5" width="83" height="57" rx="2" fill="url(#slate)"/>
+  <!-- faint erased smudge -->
+  <ellipse cx="80" cy="46" rx="16" ry="7" fill="#ffffff" opacity="0.05"/>
+  <!-- chalk scribbles -->
+  <g fill="none" stroke="#f4f1e6" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" opacity="0.92">
+    <path d="M30 70 C 36 52, 42 52, 46 66 S 56 80, 62 58"/>
+    <path d="M70 44 l 12 0 M76 38 l 0 12"/>
+  </g>
+  <path d="M68 74 C 76 70, 86 78, 96 70" fill="none" stroke="#f2c96e" stroke-linecap="round" stroke-width="3" opacity="0.9"/>
+  <!-- chalk ledge + chalk stick -->
+  <rect x="16" y="91" width="96" height="6" rx="2" fill="#120c05" stroke="#dcac52" stroke-width="1.5"/>
+  <rect x="74" y="86" width="22" height="6" rx="2.5" fill="#f4f1e6" transform="rotate(-8 85 89)"/>
+  <!-- stand legs -->
+  <path d="M34 97 L 28 114 M94 97 L 100 114" stroke="#dcac52" stroke-width="3" stroke-linecap="round"/>
+</svg>
