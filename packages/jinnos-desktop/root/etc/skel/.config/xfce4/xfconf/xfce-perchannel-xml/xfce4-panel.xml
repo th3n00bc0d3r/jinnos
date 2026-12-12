@@ -47,6 +47,7 @@
         <value type="int" value="29" />
         <value type="int" value="28" />
         <value type="int" value="30" />
+        <value type="int" value="38" />
         <value type="int" value="35" />
         <value type="int" value="34" />
       </property>
@@ -165,6 +166,13 @@
       <property name="update-period" type="int" value="2000" />
       <property name="command" type="string" value="/usr/bin/jinn-sysmon-panel net" />
       <property name="font" type="string" value="Sans 10" />
+    </property>
+    <property name="plugin-38" type="string" value="genmon">
+      <property name="command" type="string" value="/usr/bin/jinn-keepawake --panel" />
+      <property name="update-period" type="int" value="5000" />
+      <property name="use-label" type="bool" value="false" />
+      <property name="enable-single-row" type="bool" value="true" />
+      <property name="text" type="string" value="" />
     </property>
     <property name="plugin-35" type="string" value="separator" />
     <property name="plugin-34" type="string" value="launcher">

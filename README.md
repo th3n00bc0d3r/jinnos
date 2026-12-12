@@ -55,7 +55,7 @@ gold-on-black look from boot splash to shutdown, and a set of small, fast Jinn a
 3. Boot from the stick (Secure Boot can stay on) and choose **Install JinnOS**.
    The installer asks for your language, keyboard, disk and user name; everything else is set up for you.
 
-Requirements: 64-bit PC with UEFI or BIOS, 2 GB RAM (4 GB recommended), 15 GB of disk.
+Requirements: 64-bit PC with UEFI (legacy BIOS boot is not tested yet), 2 GB RAM (4 GB recommended), 15 GB of disk.
 
 ## Building
 

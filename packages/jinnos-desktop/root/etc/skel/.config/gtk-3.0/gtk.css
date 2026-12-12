@@ -70,3 +70,13 @@
 }
 /* Dock separators in faint gold */
 #separator-12, #separator-17, #separator-25, #separator-29, #separator-35 { color: alpha(@jinn_gold, 0.4); }
+
+/* Keep Awake (genmon-38) in the dock: plain like a launcher, same magnify + gold glow on hover */
+#genmon-38, #genmon-38 box, #genmon-38 button { background: transparent; border-color: transparent; box-shadow: none; }
+#genmon-38 image { -gtk-icon-transform: scale(1); transition: -gtk-icon-transform 180ms ease-out; }
+#genmon-38:hover image, #genmon-38 button:hover image { -gtk-icon-transform: scale(1.28); }
+#genmon-38 button:hover {
+  background: alpha(@jinn_gold, 0.12);
+  border-color: alpha(@jinn_gold, 0.45);
+  box-shadow: 0 0 10px alpha(@jinn_gold, 0.35);
+}

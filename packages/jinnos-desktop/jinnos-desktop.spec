@@ -1,6 +1,6 @@
 Name:           jinnos-desktop
 Version:        1.0.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        JinnOS desktop defaults, theme and performance settings
 License:        MIT
 URL:            https://github.com/th3n00bc0d3r/jinnos
@@ -11,7 +11,7 @@ BuildRequires:  systemd-rpm-macros
 Requires:       jinnos-release
 Requires:       jinnos-logos
 Requires:       jinnos-backgrounds = %{version}-%{release}
-Requires:       jinnos-apps
+Requires:       jinnos-apps >= 1.0.0-2
 Requires:       jinnos-about
 Requires:       jinn-system-monitor
 Requires:       jinn-blackboard
@@ -107,6 +107,9 @@ dconf update >/dev/null 2>&1 || :
 %{_datadir}/backgrounds/images/
 
 %changelog
+* Sat Dec 12 2026 Muhammad Bilal <th3n00bc0d3r@users.noreply.github.com> - 1.0.0-3
+- Dock: Keep Awake toggle next to Jinn Blackboard
+
 * Sat Dec 12 2026 Muhammad Bilal <th3n00bc0d3r@users.noreply.github.com> - 1.0.0-2
 - picom: xrender backend on virtual machines and without a GPU driver (fixes frozen screen)
 - Trim the default xfce4-session settings

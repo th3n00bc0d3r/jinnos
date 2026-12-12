@@ -39,7 +39,8 @@ $PODMAN run --rm --privileged --security-opt label=disable --network host \
         livemedia-creator --ks /ks/jinnos-live.ks --no-virt --make-iso --squashfs-only \
             --resultdir /out/result --logfile /out/lmc.log \
             --project JinnOS --releasever $VERSION --volid JinnOS-$VERSION-x86_64 \
-            --iso-only --iso-name $ISO --nomacboot
+            --iso-only --iso-name $ISO --nomacboot \
+            --compression xz --compress-arg=-b --compress-arg=1M --compress-arg=-Xbcj --compress-arg=x86
         cp -f /tmp/*.log /out/logs/ 2>/dev/null || :
         mv /out/result/$ISO /out/$ISO
         rm -rf /out/result

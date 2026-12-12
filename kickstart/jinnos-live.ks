@@ -15,9 +15,10 @@ network --bootproto=dhcp --device=link --activate
 rootpw --lock
 shutdown
 
-# Fedora master mirror: the mirrorlist can hand out mirrors that stall
-url --url=https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/os/
-repo --name=updates --baseurl=https://dl.fedoraproject.org/pub/fedora/linux/updates/45/Everything/x86_64/
+# Mirrors from a few well-connected countries: a failed download moves on to the next
+# mirror (the unrestricted list could hand out mirrors that stall)
+url --mirrorlist=https://mirrors.fedoraproject.org/mirrorlist?repo=fedora-45&arch=x86_64&country=DE,US,NL,GB,AU
+repo --name=updates --mirrorlist=https://mirrors.fedoraproject.org/mirrorlist?repo=updates-released-f45&arch=x86_64&country=DE,US,NL,GB,AU
 repo --name=cachyos-addons --baseurl=https://download.copr.fedorainfracloud.org/results/bieszczaders/kernel-cachyos-addons/fedora-45-x86_64/
 repo --name=jinn-blackboard --baseurl=https://download.copr.fedorainfracloud.org/results/th3n00bc0d3r/jinn-blackboard/fedora-45-x86_64/
 repo --name=jinn-system-monitor --baseurl=https://download.copr.fedorainfracloud.org/results/th3n00bc0d3r/jinn-system-monitor/fedora-45-x86_64/
@@ -73,6 +74,12 @@ glibc-all-langpacks
 -xfce4-screensaver
 -dnfdragora*
 -xscreensaver*
+# stable sched-ext schedulers, not the nightly build (it is replaced on the server several times a day)
+-scx-scheds-git
+# cloud libraries pulled in as weak dependencies (keeps the ISO under 2 GiB)
+-python3-boto3
+-python3-botocore
+-python3-s3transfer
 %end
 
 %post

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Keep Awake
+GenericName=Prevent Sleep
+Comment=Keep the computer awake: no sleep, screen dimming or screensaver until you switch it off
+Exec=jinn-keepawake
+Icon=jinn-keepawake-on
+Terminal=false
+Categories=Utility;System;
+Keywords=caffeine;amphetamine;awake;sleep;suspend;screensaver;dim;inhibit;presentation;
+StartupNotify=false

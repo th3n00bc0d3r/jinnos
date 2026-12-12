@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14100b"/><stop offset="1" stop-color="#070502"/>
+    </linearGradient>
+    <linearGradient id="dim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a7350"/><stop offset="1" stop-color="#3e2f1a"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#tile)" stroke="#6e5a36" stroke-width="3"/>
+  <!-- spout, no flame -->
+  <path d="M46 78 C 34 78, 26 70, 18 58 C 28 64, 36 66, 46 66 Z" fill="url(#dim)" stroke="#2a1f10" stroke-width="1.5"/>
+  <path d="M88 70 C 106 64, 110 88, 90 88" fill="none" stroke="url(#dim)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M38 74 C 38 94, 92 94, 92 74 Z" fill="url(#dim)" stroke="#2a1f10" stroke-width="1.5"/>
+  <path d="M50 72 C 50 58, 80 58, 80 72 Z" fill="url(#dim)" stroke="#2a1f10" stroke-width="1.5"/>
+  <circle cx="65" cy="56" r="4.5" fill="url(#dim)" stroke="#2a1f10" stroke-width="1.2"/>
+  <rect x="36" y="70" width="58" height="6" rx="3" fill="#8a7350" stroke="#2a1f10" stroke-width="1.5"/>
+  <rect x="57" y="90" width="16" height="6" fill="#4e3c22"/>
+  <ellipse cx="65" cy="99" rx="17" ry="4.5" fill="url(#dim)" stroke="#2a1f10" stroke-width="1.2"/>
+  <!-- sleeping: z z -->
+  <text x="18" y="46" font-family="sans-serif" font-weight="bold" font-size="16" fill="#8a7350">z</text>
+  <text x="28" y="34" font-family="sans-serif" font-weight="bold" font-size="12" fill="#6e5a36">z</text>
+</svg>

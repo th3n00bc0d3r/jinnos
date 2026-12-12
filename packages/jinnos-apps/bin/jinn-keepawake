@@ -1,0 +1,110 @@
+#!/bin/bash
+# Jinn Keep Awake: one click keeps the computer awake, another click lets it sleep again.
+# While on: no suspend, no screen dimming, no display power-off, no screensaver or lock.
+#
+#   jinn-keepawake            toggle (what the dock icon and the menu entry run)
+#   jinn-keepawake on|off     switch explicitly
+#   jinn-keepawake status     print "on" or "off"
+#   jinn-keepawake --panel    output for the xfce4-genmon-plugin dock icon
+#
+# Closing a laptop lid still puts it to sleep, as you would expect.
+
+RUN="${XDG_RUNTIME_DIR:-/tmp/jinn-keepawake-$UID}/jinn-keepawake"
+PIDF="$RUN/pid"
+SAVED="$RUN/saved"            # settings to restore when switched off
+XFPM=(xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/presentation-mode)
+ICON_ON=jinn-keepawake-on
+ICON_OFF=jinn-keepawake-off
+
+is_on() { [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF" 2>/dev/null)" 2>/dev/null; }
+
+# Ask the dock's genmon plugin(s) showing this widget to refresh right away.
+refresh_panel() {
+    local p
+    for p in $(xfconf-query -c xfce4-panel -l 2>/dev/null | grep -E '^/plugins/plugin-[0-9]+/command$'); do
+        if xfconf-query -c xfce4-panel -p "$p" 2>/dev/null | grep -q 'jinn-keepawake'; then
+            p=${p#/plugins/plugin-}; p=${p%/command}
+            xfce4-panel --plugin-event="genmon-$p:refresh:bool:true" 2>/dev/null &
+        fi
+    done
+}
+
+notify() { command -v notify-send >/dev/null && notify-send -a "Keep Awake" -i "$1" -t 2500 "$2" "$3" & }
+
+save_and_apply() {
+    mkdir -p "$RUN"
+    local pres timeout dpms
+    pres=$("${XFPM[@]}" 2>/dev/null || echo false)
+    timeout=$(xset q 2>/dev/null | awk '/timeout:/ {print $2; exit}')
+    dpms=$(xset q 2>/dev/null | grep -q "DPMS is Enabled" && echo on || echo off)
+    printf 'pres=%s\ntimeout=%s\ndpms=%s\n' "$pres" "${timeout:-0}" "$dpms" > "$SAVED"
+
+    "${XFPM[@]}" -n -t bool -s true 2>/dev/null   # xfce4-power-manager: no dimming/blanking/sleep
+    xset s off -dpms 2>/dev/null                   # X screensaver and display power-off
+}
+
+restore() {
+    [ -f "$SAVED" ] || return 0
+    local pres=false timeout=0 dpms=on
+    # shellcheck disable=SC1090
+    . "$SAVED"
+    "${XFPM[@]}" -n -t bool -s "$pres" 2>/dev/null
+    xset s "$timeout" 2>/dev/null
+    [ "$dpms" = on ] && xset +dpms 2>/dev/null
+    rm -f "$SAVED"
+}
+
+# Background process that holds the inhibitors while Keep Awake is on.
+daemon() {
+    save_and_apply
+    systemd-inhibit --what=idle:sleep --mode=block --who="Keep Awake" \
+        --why="Keep Awake is on" sleep infinity &
+    local inh=$!
+    stop() { kill "$inh" 2>/dev/null; restore; rm -f "$PIDF"; refresh_panel; exit 0; }
+    trap stop TERM INT HUP
+    echo $$ > "$PIDF"
+    refresh_panel
+    # Screen lockers that ignore the settings above (xfce4-screensaver, light-locker) count
+    # idle time themselves: tell them every 50 s that the user is still here.
+    while kill -0 "$inh" 2>/dev/null; do
+        xset s reset 2>/dev/null
+        command -v xfce4-screensaver-command >/dev/null && xfce4-screensaver-command --poke >/dev/null 2>&1
+        sleep 50 & wait $!
+    done
+    stop
+}
+
+turn_on() {
+    is_on && return 0
+    setsid "$0" --daemon >/dev/null 2>&1 < /dev/null &
+    notify "$ICON_ON" "Keep Awake is on" "Your computer won't sleep, dim or lock until you click again."
+}
+
+turn_off() {
+    is_on && kill "$(cat "$PIDF")" 2>/dev/null
+    notify "$ICON_OFF" "Keep Awake is off" "Normal sleep and screen settings are back."
+}
+
+panel() {
+    # After a crash or logout while on, put the user's settings back.
+    if ! is_on && [ -f "$SAVED" ]; then restore; fi
+    if is_on; then
+        echo "<icon>$ICON_ON</icon>"
+        printf '<tool>Keep Awake: ON\nNo sleep, dimming or screensaver.\nClick to let the computer sleep again.</tool>\n'
+    else
+        echo "<icon>$ICON_OFF</icon>"
+        printf '<tool>Keep Awake: off\nClick to keep the computer awake.</tool>\n'
+    fi
+    echo "<iconclick>$(readlink -f "$0")</iconclick>"
+}
+
+case "${1:-toggle}" in
+    toggle)   if is_on; then turn_off; else turn_on; fi ;;
+    on)       turn_on ;;
+    off)      turn_off ;;
+    status)   is_on && echo on || echo off ;;
+    --panel)  panel ;;
+    --daemon) daemon ;;
+    -h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//' ;;
+    *) echo "usage: jinn-keepawake [toggle|on|off|status]" >&2; exit 2 ;;
+esac
