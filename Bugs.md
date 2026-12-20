@@ -7,29 +7,35 @@ This repository is public: don't put personal details, network names or password
 
 | | |
 |---|---|
-| Released ISO | `JinnOS-45-x86_64.iso` (release `v45`, 2026-12-12) |
-| **New ISO needed?** | **Yes: BUG-001 affects the released ISO. Fix it first, then rebuild.** |
+| Released ISO | `JinnOS-45.1-x86_64.iso` (release `v45.1`, 2026-12-19, built on EC2) |
+| Previous | `JinnOS-45-x86_64.iso` (release `v45`, 2026-12-12) |
+| **New ISO needed?** | No |
 
-JinnOS has no package repository yet (see the README roadmap), so people who already installed it
-don't get fixes to the `jinnos-*` packages through normal updates.
+Installed systems get the `jinnos-*` fixes from the JinnOS COPR (`th3n00bc0d3r/jinnos`), which is enabled
+out of the box; 45.1's packages were uploaded there on 2026-12-19.
 
-## Waiting for the next ISO
+## Fixed in 45.1 (2026-12-19)
 
 | ID | Problem | Package | Fixed in repo? | In an ISO? |
 |---|---|---|---|---|
-| BUG-001 | Power button at the lock screen puts the laptop back to sleep | `jinnos-desktop` | **No** | No |
-| BUG-003 | Minimize animation squashes the window | `jinnos-desktop` 1.0.0-4 | Yes | No |
-| BUG-004 | Folders can open in Catfish (file search) instead of the file manager | `jinnos-desktop` 1.0.0-4 | Yes | No |
-| CHANGE-001 | Nemo replaces Thunar as the file manager, with a gold-on-black skin | `jinnos-desktop` 1.0.0-4, kickstart | Yes | No |
-| CHANGE-002 | Gold-on-black window frames and gold folder icons | `jinnos-desktop` 1.0.0-4 | Yes | No |
-| BUG-005 | Apps are light although JinnOS asks for a dark theme | `jinnos-desktop` 1.0.0-4 | Yes | No |
-| BUG-006 | Login returns to the login screen (session crashes when Nemo starts with it) | `jinnos-desktop` 1.0.0-4 | Yes | No |
-| BUG-009 | App launches feel slow: the scheduler parks CPU cores even in Performance mode | `jinnos-desktop` 1.0.0-4 | Yes | No |
-| BUG-010 | Battery widget runs a slow Python tool every 5 seconds (~0.8 s of CPU each time) | `jinnos-apps` 1.0.0-3 | Yes | No |
-| BUG-011 | App drawer takes about a second to open, and its first scroll stutters every time | `jinnos-apps` 1.0.0-3 | Yes | No |
-| CHANGE-003 | Drag a window onto a workspace box in the top bar to move it there; workspace boxes outlined and the current one gold | `jinnos-apps` 1.0.0-3, `jinnos-desktop` 1.0.0-4 | Yes | No |
-| CHANGE-004 | Modern notification toasts: bottom-right, gold-on-black, close (×) button (`jinn-notifyd` replaces xfce4-notifyd) | `jinnos-apps` 1.0.0-3, kickstart | Yes | No |
-| CHANGE-005 | Graphics drivers: AMD/Radeon (open, listed explicitly) and NVIDIA (nouveau live, proprietary driver installable) | kickstart, maybe `jinnos-apps` | **No** (planned, see CONTINUE.md step 5) | No |
+| BUG-001 | Power button at the lock screen puts the laptop back to sleep | `jinnos-desktop` 1.0.0-4 | Yes | 45.1 |
+| BUG-003 | Minimize animation squashes the window | `jinnos-desktop` 1.0.0-4 | Yes | 45.1 |
+| BUG-004 | Folders can open in Catfish (file search) instead of the file manager | `jinnos-desktop` 1.0.0-4 | Yes | 45.1 |
+| CHANGE-001 | Nemo replaces Thunar as the file manager, with a gold-on-black skin | `jinnos-desktop` 1.0.0-4, kickstart | Yes | 45.1 |
+| CHANGE-002 | Gold-on-black window frames and gold folder icons | `jinnos-desktop` 1.0.0-4 | Yes | 45.1 |
+| BUG-005 | Apps are light although JinnOS asks for a dark theme | `jinnos-desktop` 1.0.0-4 | Yes | 45.1 |
+| BUG-006 | Login returns to the login screen (session crashes when Nemo starts with it) | `jinnos-desktop` 1.0.0-4 | Yes | 45.1 |
+| BUG-009 | App launches feel slow: the scheduler parks CPU cores even in Performance mode | `jinnos-desktop` 1.0.0-4 | Yes | 45.1 |
+| BUG-010 | Battery widget runs a slow Python tool every 5 seconds (~0.8 s of CPU each time) | `jinnos-apps` 1.0.0-3 | Yes | 45.1 |
+| BUG-011 | App drawer takes about a second to open, and its first scroll stutters every time | `jinnos-apps` 1.0.0-3 | Yes | 45.1 |
+| CHANGE-003 | Drag a window onto a workspace box in the top bar to move it there; workspace boxes outlined and the current one gold | `jinnos-apps` 1.0.0-3, `jinnos-desktop` 1.0.0-4 | Yes | 45.1 |
+| CHANGE-004 | Modern notification toasts: bottom-right, gold-on-black, close (×) button (`jinn-notifyd` replaces xfce4-notifyd) | `jinnos-apps` 1.0.0-3, kickstart | Yes | 45.1 |
+| CHANGE-005 | Graphics drivers: open AMD/Radeon, NVIDIA (nouveau) and Intel drivers listed explicitly. Proprietary NVIDIA installer still planned (CONTINUE.md) | kickstart | Yes (open drivers) | 45.1 |
+| BUG-013 | The ISO had no Fedora updates (kernel, Mesa, Firefox from Fedora 45's release day) | kickstart | Yes | 45.1 |
+
+## Waiting for the next ISO
+
+Nothing yet.
 
 ## Under investigation
 
@@ -147,6 +153,16 @@ Found while building and testing, before release:
 - **Lost:** xfce4-notifyd's notification log, do-not-disturb and its settings dialog.
 - **To do:**
   - [ ] Test on a fresh install (no xfce4-notifyd present)
+
+### BUG-013: The ISO had no Fedora updates
+
+- **Found:** 2026-12-19, checking the first 45.1 build: kernel 7.2.11, Mesa 26.2.3 and Firefox 158.0.1, the same as the
+  45 ISO a week earlier, while Fedora's updates had kernel 7.3.9, Mesa 26.3.2 and Firefox 162.0. The 45 ISO has it too.
+- **Cause:** the kickstart named its updates repository `updates`. Anaconda adds it but never loads a repository with
+  that name (its product config controls "updates" itself), and says nothing about it.
+- **Fix:** the repository is now called `fedora-updates-released`. Installed systems were never affected: they update
+  from Fedora's normal repositories.
+- **Check after each build:** `rpm -q kernel-core` in the image matches the latest in Fedora's updates.
 
 ### BUG-005: Apps are light although JinnOS asks for a dark theme
 
@@ -286,5 +302,5 @@ Found while building and testing, before release:
 
 ## Adding a bug
 
-Use the next number (**BUG-013**, or **CHANGE-006** for a new feature), add a row to the right table and a details entry with: found, symptom, cause,
+Use the next number (**BUG-014**, or **CHANGE-006** for a new feature), add a row to the right table and a details entry with: found, symptom, cause,
 fix, what's done and what's left. Update "New ISO needed?" if the bug affects the released ISO.

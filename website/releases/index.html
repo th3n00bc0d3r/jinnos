@@ -51,10 +51,14 @@
     <table class="w-full min-w-[46rem] text-left text-sm text-parchment/80">
       <thead class="text-xs uppercase tracking-wider text-dust"><tr><th class="pb-3">Version</th><th class="pb-3">Codename</th><th class="pb-3">Based on</th><th class="pb-3">Released</th><th class="pb-3">Updates until</th><th class="pb-3">Status</th></tr></thead>
       <tbody><tr class="border-t border-gold/10">
+          <td class="py-3 pr-4 font-semibold text-gold-pale">JinnOS 45.1</td><td class="py-3 pr-4">Ifrit</td>
+          <td class="py-3 pr-4">Fedora Linux 45</td><td class="py-3 pr-4">19 December 2026</td>
+          <td class="py-3 pr-4">About four weeks after Fedora 47 is released (expected late 2027)</td>
+          <td class="py-3"><span class="rounded-full border border-gold/40 px-2.5 py-0.5 text-xs text-gold-bright">Current</span></td></tr><tr class="border-t border-gold/10">
           <td class="py-3 pr-4 font-semibold text-gold-pale">JinnOS 45</td><td class="py-3 pr-4">Ifrit</td>
           <td class="py-3 pr-4">Fedora Linux 45</td><td class="py-3 pr-4">12 December 2026</td>
           <td class="py-3 pr-4">About four weeks after Fedora 47 is released (expected late 2027)</td>
-          <td class="py-3"><span class="rounded-full border border-gold/40 px-2.5 py-0.5 text-xs text-gold-bright">Current</span></td></tr>
+          <td class="py-3"><span class="rounded-full border border-gold/40 px-2.5 py-0.5 text-xs text-gold-bright">Replaced by 45.1</span></td></tr>
         <tr class="border-t border-gold/10 text-dust"><td class="py-3 pr-4 font-semibold">JinnOS 46</td><td class="py-3 pr-4">to be announced</td><td class="py-3 pr-4">Fedora Linux 46</td><td class="py-3 pr-4">After Fedora 46</td><td class="py-3 pr-4">About four weeks after Fedora 48</td><td class="py-3"><span class="rounded-full border border-dust/40 px-2.5 py-0.5 text-xs">Planned</span></td></tr>
       </tbody>
     </table>
@@ -63,6 +67,7 @@
   <section class="prose-jinn mt-12 max-w-3xl">
     <h2>How releases work</h2>
     <p>JinnOS follows Fedora Linux. A new JinnOS version comes out after each Fedora release, about every six months, and carries the same number: JinnOS 45 is built on Fedora Linux 45.</p>
+    <p>Between those, point releases such as JinnOS 45.1 bring a fresh ISO with the latest fixes and features. If JinnOS is already installed, you don't need it: the same changes arrive with the normal software updates.</p>
     <p>Each version gets updates for as long as Fedora supports its base, about 13 months. That gives you a few months to move to the next version.</p>
     <h2>Updates between versions</h2>
     <p>You don't need to reinstall to stay current. Security fixes and new package versions arrive every week from Fedora, and JinnOS's own packages come from the <a href="https://copr.fedorainfracloud.org/coprs/th3n00bc0d3r/jinnos/">JinnOS COPR repository</a>, which is turned on out of the box. Update in a terminal:</p>

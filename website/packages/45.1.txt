@@ -1,0 +1,1752 @@
+7zip	26.06-1.fc45	x86_64	A file archiver
+abattis-cantarell-fonts	0.301-18.fc45	noarch	Humanist sans serif font
+abattis-cantarell-vf-fonts	0.301-18.fc45	noarch	Humanist sans serif font (variable)
+abrt	2.17.10-1.fc45	x86_64	Automatic bug detection and reporting tool
+abrt-addon-ccpp	2.17.10-1.fc45	x86_64	abrt's C/C++ addon
+abrt-addon-kerneloops	2.17.10-1.fc45	x86_64	abrt's kerneloops addon
+abrt-addon-pstoreoops	2.17.10-1.fc45	x86_64	abrt's pstore oops addon
+abrt-addon-vmcore	2.17.10-1.fc45	x86_64	abrt's vmcore addon
+abrt-addon-xorg	2.17.10-1.fc45	x86_64	abrt's Xorg addon
+abrt-dbus	2.17.10-1.fc45	x86_64	ABRT DBus service
+abrt-desktop	2.17.10-1.fc45	x86_64	Virtual package to make easy default installation on desktop environments
+abrt-gui	2.17.10-1.fc45	x86_64	abrt's gui
+abrt-gui-libs	2.17.10-1.fc45	x86_64	Libraries for abrt-gui
+abrt-libs	2.17.10-1.fc45	x86_64	Libraries for abrt
+abrt-plugin-bodhi	2.17.10-1.fc45	x86_64	abrt's bodhi plugin
+abseil-cpp	20260526.0-3.fc45	x86_64	C++ Common Libraries
+accountsservice	26.27.3-2.fc45	x86_64	D-Bus interfaces for querying and manipulating user account information
+accountsservice-libs	26.27.3-2.fc45	x86_64	Client-side library to talk to accountsservice
+acl	2.4.0-2.fc45	x86_64	Access control list utilities
+adobe-mappings-cmap	20231115-6.fc45	noarch	CMap resources for Adobe's character collections
+adobe-mappings-cmap-deprecated	20231115-6.fc45	noarch	Deprecated CMap resources for Adobe's character collections
+adobe-mappings-pdf	20190401-13.fc45	noarch	PDF mapping resources from Adobe
+adwaita-cursor-theme	51.0-1.fc45	noarch	Adwaita cursor theme
+adwaita-icon-theme	51.0-1.fc45	noarch	Adwaita icon theme
+adwaita-icon-theme-legacy	46.2-12.fc45	noarch	Full-color icons for the Adwaita icon theme
+adwaita-mono-fonts	51.0-1.fc45	noarch	Adwaita Mono font family
+adwaita-sans-fonts	51.0-1.fc45	noarch	Adwaita Sans font family
+alsa-lib	1.2.16.1-2.fc45	x86_64	The Advanced Linux Sound Architecture (ALSA) library
+alsa-sof-firmware	2026.09.2-1.fc45	noarch	Firmware and topology files for Sound Open Firmware project
+alsa-ucm	1.2.16.1-2.fc45	noarch	ALSA Use Case Manager configuration
+alsa-utils	1.2.16-2.fc45	x86_64	Advanced Linux Sound Architecture (ALSA) utilities
+alternatives	1.33-6.fc45	x86_64	A tool to maintain symbolic links determining default commands
+amd-gpu-firmware	20261124-1.fc45	noarch	Firmware for AMD GPUs
+amd-ucode-firmware	20261124-1.fc45	noarch	Microcode updates for AMD CPUs
+ananicy-cpp	1.2.0-2.fc45	x86_64	Rewrite of ananicy in c++ for lower cpu and memory usage
+anthy-unicode	1.0.0.20260213-3.fc45	x86_64	Japanese character set input library for Unicode
+antiword	0.38.2-2.fc45	x86_64	MS Word to ASCII/Postscript converter
+appstream	1.1.3-4.fc45	x86_64	Utilities to generate, maintain and access the AppStream database
+appstream-data	45-3.fc45	noarch	Fedora AppStream metadata
+aribb24	1.0.3^20160216git5e9be27-6.fc45	x86_64	A library for ARIB STD-B24
+asunder	3.0.1-10.fc45	x86_64	A graphical Audio CD ripper and encoder
+at	3.2.5-22.fc45	x86_64	Job spooling tools
+at-spi2-atk	2.62.2-1.fc45	x86_64	A GTK+ module that bridges ATK to D-Bus at-spi
+at-spi2-core	2.62.2-1.fc45	x86_64	Protocol definitions and daemon for D-Bus at-spi
+atheros-firmware	20261124-1.fc45	noarch	Firmware for Qualcomm Atheros WiFi/Bluetooth adapters
+atk	2.62.2-1.fc45	x86_64	Interfaces for accessibility support
+atkmm	2.28.5-3.fc45	x86_64	C++ interface for the ATK library
+atril	1.28.7-2.fc45	x86_64	Document viewer
+atril-libs	1.28.7-2.fc45	x86_64	Libraries for the mate-document-viewer
+attr	2.6.0-2.fc45	x86_64	Utilities for managing filesystem extended attributes
+audit	4.2.2-2.fc45	x86_64	User space tools for kernel auditing
+audit-libs	4.2.2-2.fc45	x86_64	Dynamic library for libaudit
+audit-rules	4.2.2-2.fc45	x86_64	audit rules and utilities
+augeas-libs	1.14.2-0.13.20260408gitada6219.fc45	x86_64	Libraries for augeas
+authselect	1.8.0-1.fc45	x86_64	Configures authentication and identity sources from supported profiles
+authselect-libs	1.8.0-1.fc45	x86_64	Utility library used by the authselect tool
+avahi	0.9~rc2-9.fc45	x86_64	Local network service discovery
+avahi-glib	0.9~rc2-9.fc45	x86_64	Glib libraries for avahi
+avahi-gobject	0.9~rc2-9.fc45	x86_64	GObject wrapper library for Avahi
+avahi-libs	0.9~rc2-9.fc45	x86_64	Libraries for avahi run-time use
+avahi-tools	0.9~rc2-9.fc45	x86_64	Command line tools for mDNS browsing and publishing
+b43-fwcutter	021-1.fc45	x86_64	Firmware extraction tool for Broadcom wireless driver
+b43-openfwwf	5.2-49.fc45	noarch	Open firmware for some Broadcom 43xx series WLAN chips
+bash	5.3.15-2.fc45	x86_64	The GNU Bourne Again shell
+bash-color-prompt	0.7.1-4.fc45	noarch	Color prompt for bash shell
+bash-completion	2.18-1.fc45	noarch	Programmable completion for Bash
+bat	0.26.1-4.fc45	x86_64	Cat(1) clone with wings
+bc	1.08.2-5.fc45	x86_64	GNU's bc (a numeric processing language) and dc (a calculator)
+bind-libs	9.18.51^git20261102.973d8646-43.fc45	x86_64	Libraries used by the BIND DNS packages
+bind-utils	9.18.51^git20261102.973d8646-43.fc45	x86_64	Utilities for querying DNS name servers
+binutils	2.47-1.fc45	x86_64	A GNU collection of binary utilities
+blueman	2.4.6-10.fc45	x86_64	GTK+ Bluetooth Manager
+blueman-nemo	2.4.6-10.fc45	noarch	Blueman integration for Nemo
+bluez	5.88-1.fc45	x86_64	Bluetooth utilities
+bluez-cups	5.88-1.fc45	x86_64	CUPS printer backend for Bluetooth printers
+bluez-libs	5.88-1.fc45	x86_64	Libraries for use in Bluetooth applications
+bluez-obexd	5.88-1.fc45	x86_64	Object Exchange daemon for sharing content
+boost-container	1.90.0-13.fc45	x86_64	Run-time component of boost container library
+boost-graph	1.90.0-13.fc45	x86_64	Run-time component of boost graph library
+boost-python3	1.90.0-13.fc45	x86_64	Run-time component of boost python library for Python 3
+boost-regex	1.90.0-13.fc45	x86_64	Run-time component of boost regular expression library
+braille-printer-app	2.0~b0^386eea385f-12.fc45	x86_64	Braille printer application
+brcmfmac-firmware	20261124-1.fc45	noarch	Firmware for Broadcom/Cypress brcmfmac WiFi/Bluetooth adapters
+brlapi	0.8.8-9.fc45	x86_64	Application Programming Interface for BRLTTY
+brltty	6.9.1-9.fc45	x86_64	Braille display driver for Linux/Unix
+btrfs-progs	7.1-1.fc45	x86_64	Userspace programs for btrfs
+bubblewrap	0.13.1-1.fc45	x86_64	Core execution tool for unprivileged containers
+bzip2	1.0.8-24.fc45	x86_64	File compression utility
+bzip2-libs	1.0.8-24.fc45	x86_64	Libraries for applications using bzip2
+c-ares	1.34.9-1.fc45	x86_64	A library that performs asynchronous DNS operations
+ca-certificates	2026.2.94_v10.0.405-1.fc45	noarch	The Mozilla CA root certificate bundle
+cachyos-ananicy-rules	1.1.50-1.fc45	x86_64	List of rules used to assign specific nice values to specific processes
+cairo	1.18.6-1.fc45	x86_64	A 2D graphics library
+cairo-gobject	1.18.6-1.fc45	x86_64	GObject bindings for cairo
+cairomm	1.14.6-1.fc45	x86_64	C++ API for the cairo graphics library
+cairomm1.16	1.18.1-1.fc45	x86_64	C++ API for the cairo graphics library
+calamares	3.3.14-12.fc45	x86_64	Installer from a live CD/DVD/USB to disk
+calamares-libs	3.3.14-12.fc45	x86_64	Calamares runtime libraries
+catfish	4.20.1-10.fc45	noarch	A handy file search tool
+cdparanoia	10.2-51.fc45	x86_64	Compact Disc Digital Audio (CDDA) extraction tool (or ripper)
+cdparanoia-libs	10.2-51.fc45	x86_64	Libraries for libcdda_paranoia (Paranoia III)
+checkpolicy	3.11-2.fc45	x86_64	SELinux policy compiler
+chrony	4.9-1.fc45	x86_64	An NTP client/server
+cifs-utils	7.9-2.fc45	x86_64	Utilities for mounting and managing CIFS mounts
+cifs-utils-info	7.9-2.fc45	x86_64	Additional tools for querying information about CIFS mount
+cinnamon-desktop	6.8.1-1.fc45	x86_64	Shared code among cinnamon-session, nemo, etc
+cinnamon-translations	6.8.1-1.fc45	noarch	Translations for Cinnamon and Nemo
+cirrus-audio-firmware	20261124-1.fc45	noarch	Firmware for Cirrus audio amplifiers and codecs
+cjson	1.7.19-2.fc45	x86_64	Ultralightweight JSON parser in ANSI C
+claws-mail	4.4.1-1.fc45	x86_64	Email client and news reader based on GTK+
+claws-mail-plugins-archive	4.4.1-1.fc45	x86_64	Archiving features for Claws Mail
+claws-mail-plugins-att-remover	4.4.1-1.fc45	x86_64	Attachments remover plugin for Claws Mail
+claws-mail-plugins-attachwarner	4.4.1-1.fc45	x86_64	Attachment warner plugin for Claws Mail
+claws-mail-plugins-fetchinfo	4.4.1-1.fc45	x86_64	Modify headers of downloaded messages in Claws Mail
+claws-mail-plugins-mailmbox	4.4.1-1.fc45	x86_64	Add support for mailboxes in mbox format to Claws Mail
+claws-mail-plugins-newmail	4.4.1-1.fc45	x86_64	Make Claws Mail write a message header summary to a file
+claws-mail-plugins-notification	4.4.1-1.fc45	x86_64	Various ways to notify about new messages in Claws Mail
+claws-mail-plugins-pgp	4.4.1-1.fc45	x86_64	PGP plugin for signing and encrypting with Claws Mail
+claws-mail-plugins-rssyl	4.4.1-1.fc45	x86_64	RSS plugin for Claws Mail
+claws-mail-plugins-smime	4.4.1-1.fc45	x86_64	S/MIME support for Claws Mail
+claws-mail-plugins-spam-report	4.4.1-1.fc45	x86_64	Report spam mail to various places with Claws Mail
+claws-mail-plugins-tnef	4.4.1-1.fc45	x86_64	TNEF message parsing for Claws Mail
+claws-mail-plugins-vcalendar	4.4.1-1.fc45	x86_64	Handling of vCalendar messages in Claws Mail
+cldr-emoji-annotation	49-1.fc45	noarch	Emoji annotation files in CLDR
+cldr-emoji-annotation-dtd	49-1.fc45	noarch	DTD files of CLDR common
+clutter	1.26.4-20.fc45	x86_64	Open Source software library for creating rich graphical user interfaces
+codec2	1.2.0-10.fc45	x86_64	Next-Generation Digital Voice for Two-Way Radio
+cogl	1.22.8-18.fc45	x86_64	A library for using 3D graphics hardware to draw pretty pictures
+color-filesystem	1-39.fc45	noarch	Color filesystem layout
+colord	1.4.8-5.fc45	x86_64	Color daemon
+colord-libs	1.4.8-5.fc45	x86_64	Color daemon library
+compface	1.5.2-46.fc45	x86_64	Library and tools for handling X-Face data
+compsize	1.5^git20250123.d79eacf-16.fc45	x86_64	Utility for measuring compression ratio of files on btrfs
+console-setup	1.248-2.fc45	noarch	Tools for configuring the console using X Window System key maps
+coreutils	9.11-6.fc45	x86_64	A set of basic GNU tools commonly used in shell scripts
+coreutils-common	9.11-6.fc45	x86_64	coreutils common optional components
+corosynclib	3.2.0-1.fc45	x86_64	The Corosync Cluster Engine Libraries
+cpio	2.15-10.fc45	x86_64	A GNU archiving program
+cpp	16.2.1-3.fc45	x86_64	The C Preprocessor
+cracklib	2.10.3-2.fc45	x86_64	A password-checking library
+cracklib-dicts	2.10.3-2.fc45	x86_64	The standard CrackLib dictionaries
+cronie	1.7.2-17.fc45	x86_64	Cron daemon for executing programs at set times
+cronie-anacron	1.7.2-17.fc45	x86_64	Utility for running regular jobs
+crontabs	1.11^20190603git9e74f2d-11.fc45	noarch	Root crontab files used to schedule the execution of programs
+crypto-policies	20260713-2.gitc42da77.fc45	noarch	System-wide crypto policies
+crypto-policies-scripts	20260713-2.gitc42da77.fc45	noarch	Tool to switch between crypto policies
+cryptsetup	2.8.9-1.fc45	x86_64	Utility for setting up encrypted disks
+cryptsetup-libs	2.8.9-1.fc45	x86_64	Cryptsetup shared library
+ctags	6.2.1-5.fc45	x86_64	A C programming language indexing and/or cross-reference tool
+cups	2.4.21-3.fc45	x86_64	CUPS printing system
+cups-browsed	2.1.1-9.fc45	x86_64	Daemon for local auto-installation of remote printers
+cups-client	2.4.21-3.fc45	x86_64	CUPS printing system - client programs
+cups-filesystem	2.4.21-3.fc45	noarch	CUPS printing system - directory layout
+cups-filters	2.0.1-18.fc45	x86_64	OpenPrinting CUPS filters for CUPS 2.X
+cups-filters-driverless	2.0.1-18.fc45	x86_64	OpenPrinting driverless backends and drivers for CUPS 2.X
+cups-ipptool	2.4.21-3.fc45	x86_64	CUPS printing system - tool for performing IPP requests
+cups-libs	2.4.21-3.fc45	x86_64	CUPS printing system - libraries
+cups-pk-helper	0.2.7-14.fc45	x86_64	A helper that makes system-config-printer use PolicyKit
+curl	8.21.0-13.fc45	x86_64	A utility for getting files from remote servers (FTP, HTTP, and others)
+cyrus-sasl-gssapi	2.1.28-37.fc45	x86_64	GSSAPI authentication support for Cyrus SASL
+cyrus-sasl-lib	2.1.28-37.fc45	x86_64	Shared libraries needed by applications which use Cyrus SASL
+cyrus-sasl-md5	2.1.28-37.fc45	x86_64	CRAM-MD5 and DIGEST-MD5 authentication support for Cyrus SASL
+cyrus-sasl-plain	2.1.28-37.fc45	x86_64	PLAIN and LOGIN authentication support for Cyrus SASL
+cyrus-sasl-scram	2.1.28-37.fc45	x86_64	SCRAM auxprop support for Cyrus SASL
+dbus	1.16.6-1.fc45	x86_64	D-BUS message bus
+dbus-broker	37-9.fc45	x86_64	Linux D-Bus Message Broker
+dbus-common	1.16.6-1.fc45	noarch	D-BUS message bus configuration
+dbus-daemon	1.16.6-1.fc45	x86_64	D-BUS message bus
+dbus-glib	0.112-14.fc45	x86_64	GLib bindings for D-Bus
+dbus-libs	1.16.6-1.fc45	x86_64	Libraries for accessing D-BUS
+dbus-tools	1.16.6-1.fc45	x86_64	D-BUS Tools and Utilities
+dconf	51.0-1.fc45	x86_64	A configuration system
+default-editor	9.2-1.fc45	noarch	Metapackage for DNF group
+default-fonts-am	4.3-3.fc45	noarch	Metapackage to install default fonts for Amharic
+default-fonts-ar	4.3-3.fc45	noarch	Metapackage to install default fonts for Arabic
+default-fonts-as	4.3-3.fc45	noarch	Metapackage to install default fonts for Assamese
+default-fonts-ast	4.3-3.fc45	noarch	Metapackage to install default fonts for Asturian
+default-fonts-be	4.3-3.fc45	noarch	Metapackage to install default fonts for Belarusian
+default-fonts-bg	4.3-3.fc45	noarch	Metapackage to install default fonts for Bulgarian
+default-fonts-bn	4.3-3.fc45	noarch	Metapackage to install default fonts for Bengali
+default-fonts-bo	4.3-3.fc45	noarch	Metapackage to install default fonts for Tibetan
+default-fonts-br	4.3-3.fc45	noarch	Metapackage to install default fonts for Breton
+default-fonts-chr	4.3-3.fc45	noarch	Metapackage to install default fonts for Cherokee
+default-fonts-cjk-mono	4.3-3.fc45	noarch	Metapackage to install default mono fonts for CJK languages
+default-fonts-cjk-sans	4.3-3.fc45	noarch	Metapackage to install default sans-serif fonts for CJK languages
+default-fonts-cjk-serif	4.3-3.fc45	noarch	Metapackage to install default serif fonts for CJK languages
+default-fonts-core-emoji	4.3-3.fc45	noarch	Metapackage to install default fonts for Emoji
+default-fonts-core-math	4.3-3.fc45	noarch	Metapackage to install default fonts for Math
+default-fonts-core-mono	4.3-3.fc45	noarch	Metapackage to install default mono fonts for Western characters
+default-fonts-core-sans	4.3-3.fc45	noarch	Metapackage to install default sans-serif fonts for Western characters
+default-fonts-core-serif	4.3-3.fc45	noarch	Metapackage to install default serif fonts for Western characters
+default-fonts-dv	4.3-3.fc45	noarch	Metapackage to install default fonts for Divehi
+default-fonts-dz	4.3-3.fc45	noarch	Metapackage to install default fonts for Bhutanese
+default-fonts-el	4.3-3.fc45	noarch	Metapackage to install default fonts for Greek
+default-fonts-eo	4.3-3.fc45	noarch	Metapackage to install default fonts for Esperanto
+default-fonts-eu	4.3-3.fc45	noarch	Metapackage to install default fonts for Basque
+default-fonts-fa	4.3-3.fc45	noarch	Metapackage to install default fonts for Persian
+default-fonts-got	4.3-3.fc45	noarch	Metapackage to install default fonts for Gothic
+default-fonts-gu	4.3-3.fc45	noarch	Metapackage to install default fonts for Gujarati
+default-fonts-he	4.3-3.fc45	noarch	Metapackage to install default fonts for Hebrew
+default-fonts-hi	4.3-3.fc45	noarch	Metapackage to install default fonts for Hindi
+default-fonts-hy	4.3-3.fc45	noarch	Metapackage to install default fonts for Armenian
+default-fonts-ia	4.3-3.fc45	noarch	Metapackage to install default fonts for Interlingua
+default-fonts-ii	4.3-3.fc45	noarch	Metapackage to install default fonts for Sichuan Yi
+default-fonts-iu	4.3-3.fc45	noarch	Metapackage to install default fonts for Inuktitut
+default-fonts-ka	4.3-3.fc45	noarch	Metapackage to install default fonts for Georgian
+default-fonts-kab	4.3-3.fc45	noarch	Metapackage to install default fonts for Kabyle
+default-fonts-km	4.3-3.fc45	noarch	Metapackage to install default fonts for Khmer
+default-fonts-kn	4.3-3.fc45	noarch	Metapackage to install default fonts for Kannada
+default-fonts-ku	4.3-3.fc45	noarch	Metapackage to install default fonts for Kurdish
+default-fonts-lo	4.3-3.fc45	noarch	Metapackage to install default fonts for Lao
+default-fonts-mai	4.3-3.fc45	noarch	Metapackage to install default fonts for Maithili
+default-fonts-ml	4.3-3.fc45	noarch	Metapackage to install default fonts for Malayalam
+default-fonts-mni	4.3-3.fc45	noarch	Metapackage to install default fonts for Manipuri
+default-fonts-mr	4.3-3.fc45	noarch	Metapackage to install default fonts for Marathi
+default-fonts-my	4.3-3.fc45	noarch	Metapackage to install default fonts for Burmese
+default-fonts-nb	4.3-3.fc45	noarch	Metapackage to install default fonts for Norwegian
+default-fonts-ne	4.3-3.fc45	noarch	Metapackage to install default fonts for Nepali
+default-fonts-nn	4.3-3.fc45	noarch	Metapackage to install default fonts for Nynorsk
+default-fonts-nqo	4.3-3.fc45	noarch	Metapackage to install default fonts for N'Ko
+default-fonts-nr	4.3-3.fc45	noarch	Metapackage to install default fonts for Southern Ndebele
+default-fonts-nso	4.3-3.fc45	noarch	Metapackage to install default fonts for Northern Sotho
+default-fonts-or	4.3-3.fc45	noarch	Metapackage to install default fonts for Odia
+default-fonts-other-mono	4.3-3.fc45	noarch	Metapackage to install default mono fonts for non-CJK languages
+default-fonts-other-sans	4.3-3.fc45	noarch	Metapackage to install default sans fonts for non-CJK languages
+default-fonts-other-serif	4.3-3.fc45	noarch	Metapackage to install default serif fonts for non-CJK languages
+default-fonts-pa	4.3-3.fc45	noarch	Metapackage to install default fonts for Punjabi
+default-fonts-ru	4.3-3.fc45	noarch	Metapackage to install default fonts for Russian
+default-fonts-sat	4.3-3.fc45	noarch	Metapackage to install default fonts for Santali
+default-fonts-si	4.3-3.fc45	noarch	Metapackage to install default fonts for Sinhala
+default-fonts-ss	4.3-3.fc45	noarch	Metapackage to install default fonts for Swati
+default-fonts-syr	4.3-3.fc45	noarch	Metapackage to install default fonts for Syriac
+default-fonts-ta	4.3-3.fc45	noarch	Metapackage to install default fonts for Tamil
+default-fonts-te	4.3-3.fc45	noarch	Metapackage to install default fonts for Telugu
+default-fonts-th	4.3-3.fc45	noarch	Metapackage to install default fonts for Thai
+default-fonts-tn	4.3-3.fc45	noarch	Metapackage to install default fonts for Tswana
+default-fonts-ts	4.3-3.fc45	noarch	Metapackage to install default fonts for Tsonga
+default-fonts-uk	4.3-3.fc45	noarch	Metapackage to install default fonts for Ukrainian
+default-fonts-ur	4.3-3.fc45	noarch	Metapackage to install default fonts for Urdu
+default-fonts-ve	4.3-3.fc45	noarch	Metapackage to install default fonts for Venda
+default-fonts-vi	4.3-3.fc45	noarch	Metapackage to install default fonts for Vietnamese
+default-fonts-xh	4.3-3.fc45	noarch	Metapackage to install default fonts for Xhosa
+default-fonts-yi	4.3-3.fc45	noarch	Metapackage to install default fonts for Yiddish
+default-fonts-zu	4.3-3.fc45	noarch	Metapackage to install default fonts for Zulu
+dejavu-sans-mono-fonts	2.37-30.fc45	noarch	DejaVu Sans Mono, a mono-space sans-serif font family
+deltarpm	3.6.5-11.fc45	x86_64	Create deltas between rpms
+desktop-backgrounds-gnome	45.0.0-3.fc45	noarch	The default Fedora wallpaper from GNOME desktop
+desktop-file-utils	0.28-8.fc45	x86_64	Utilities for manipulating .desktop files
+device-mapper	1.02.217-2.fc45	x86_64	Device mapper utility
+device-mapper-libs	1.02.217-2.fc45	x86_64	Device-mapper shared library
+diffutils	3.12-6.fc45	x86_64	GNU collection of diff utilities
+djvulibre-libs	3.5.30-2.fc45	x86_64	Library files for DjVuLibre
+dlm-lib	4.3.0-9.fc45	x86_64	Library for dlm
+dmidecode	3.7-2.fc45	x86_64	Tool to analyse BIOS DMI data
+dnf-data	4.25.0-1.fc45	noarch	Common data and configuration files for DNF
+dnf5	5.4.10.0-1.fc45	x86_64	Command-line package manager
+dnf5-plugins	5.4.10.0-1.fc45	x86_64	Plugins for dnf5
+dns-root-data	2026260100-5.fc45	noarch	DNS root hints and DNSSEC trust anchor
+dnsmasq	2.93-4.fc45	x86_64	A lightweight DHCP/caching DNS server
+dos2unix	7.5.7-1.fc45	x86_64	Text file format converters
+dosfstools	4.2-19.fc45	x86_64	Utilities for making and checking MS-DOS FAT filesystems on Linux
+dotconf	1.4.1-8.fc45	x86_64	Libraries to parse configuration files
+double-conversion	3.4.0-4.fc45	x86_64	Library providing binary-decimal and decimal-binary routines for IEEE doubles
+dracut	111-5.fc45	x86_64	Initramfs generator using udev
+dracut-config-rescue	111-5.fc45	x86_64	dracut configuration to turn on rescue image generation
+dracut-live	111-5.fc45	x86_64	dracut modules to build a dracut initramfs with live image capabilities
+dracut-network	111-5.fc45	x86_64	dracut modules to build a dracut initramfs with network support
+duktape	2.7.0-12.fc45	x86_64	Embeddable Javascript engine
+e2fsprogs	1.47.4-2.fc45	x86_64	Utilities for managing ext2, ext3, and ext4 file systems
+e2fsprogs-libs	1.47.4-2.fc45	x86_64	Ext2/3/4 file system specific shared libraries
+ed	1.22.6-1.fc45	x86_64	The GNU line editor
+efi-filesystem	6-9.fc45	noarch	The basic directory layout for EFI machines
+efibootmgr	18-13.fc45	x86_64	EFI Boot Manager
+efivar-libs	39-13.fc45	x86_64	Library to manage UEFI variables
+elfutils	0.197-1.fc45	x86_64	A collection of utilities and DSOs to handle ELF files and DWARF data
+elfutils-debuginfod-client	0.197-1.fc45	x86_64	Library and command line client for build-id HTTP ELF/DWARF server
+elfutils-libelf	0.197-1.fc45	x86_64	Library to read and write ELF files
+elfutils-libs	0.197-1.fc45	x86_64	Libraries to handle compiled objects
+emacs-filesystem	30.2-3.fc45	x86_64	Emacs filesystem layout
+enchant	1.6.0-42.fc45	x86_64	An Enchanting Spell Checking Library
+enchant2	2.8.22-1.fc45	x86_64	An Enchanting Spell Checking Library
+espeak-ng	1.52.0-4.fc45	x86_64	eSpeak NG Text-to-Speech
+ethtool	7.2-1.fc45	x86_64	Settings tool for Ethernet NICs
+exempi	2.6.4-10.fc45	x86_64	Library for easy parsing of XMP metadata
+exfatprogs	1.4.5-1.fc45	x86_64	Userspace utilities for exFAT filesystems
+exif	0.6.22-14.fc45	x86_64	Utility to show EXIF information hidden in JPEG files
+exiv2	0.28.9-1.fc45	x86_64	Exif, IPTC and XMP metadata manipulation library
+exiv2-libs	0.28.9-1.fc45	x86_64	Exif, IPTC and XMP metadata manipulation library
+exo	4.20.0-5.fc45	x86_64	Application library for the Xfce desktop environment
+expat	2.11.0-1.fc45	x86_64	An XML parser library
+f2fs-tools	1.16.0-11.fc45	x86_64	Tools for Flash-Friendly File System (F2FS)
+f45-backgrounds-base	45.0.4-1.fc45	noarch	Base images for Fedora  45 default background
+f45-backgrounds-gnome	45.0.4-1.fc45	noarch	Fedora  45 default wallpaper for Gnome and Cinnamon
+faad2-libs	2.11.4-1.fc45	x86_64	Shared libraries of the FAAD 2 AAC decoder
+farstream02	0.2.9-21.fc45	x86_64	Libraries for videoconferencing
+fatresize	1.1.0-21.20221116gitab78c48.fc45	x86_64	FAT16/FAT32 resizer
+fdk-aac-free	2.0.3-3.fc45	x86_64	Third-Party Modified Version of the Fraunhofer FDK AAC Codec Library for Android
+fedora-gpg-keys	45-1	noarch	Fedora RPM keys
+fedora-repos	45-1	noarch	Fedora package repositories
+ffmpeg-free	9.0.3-1.fc45	x86_64	A complete solution to record, convert and stream audio and video
+fftw-libs-double	3.3.10-18.fc45	x86_64	FFTW library, double precision
+fftw-libs-single	3.3.10-18.fc45	x86_64	FFTW library, single precision
+file	5.48-3.fc45	x86_64	Utility for determining file types
+file-libs	5.48-3.fc45	x86_64	Libraries for applications using libmagic
+file-roller	44.8-1.fc45	x86_64	Tool for viewing and creating archives
+filesystem	3.18-59.fc45	x86_64	The basic directory layout for a Linux system
+findutils	4.11.0-2.fc45	x86_64	The GNU versions of find utilities (find and xargs)
+fips-provider	1.5.3-2.fc45	x86_64	A FIPS provider built from the Kryoptic project
+firefox	162.0-1.fc45	x86_64	Mozilla Firefox Web browser
+firefox-langpacks	162.0-1.fc45	x86_64	Firefox langpacks
+firewall-config	2.5.2-1.fc45	noarch	Firewall configuration application
+firewalld	2.5.2-1.fc45	noarch	A firewall daemon with D-Bus interface providing a dynamic firewall
+firewalld-filesystem	2.5.2-1.fc45	noarch	Firewalld directory layout and rpm macros
+flac	1.5.0-9.fc45	x86_64	An encoder/decoder for the Free Lossless Audio Codec
+flac-libs	1.5.0-9.fc45	x86_64	Libraries for the Free Lossless Audio Codec
+flite	2.2-14.fc45	x86_64	Small, fast speech synthesis engine (text-to-speech)
+fmt	12.1.0-3.fc45	x86_64	Small, safe and fast formatting library for C++
+fontconfig	2.18.4-1.fc45	x86_64	Font configuration and customization library
+fonts-filesystem	5.0.0-4.fc45	noarch	Directories used by font packages
+fpaste	0.5.0.0-6.fc45	noarch	A simple tool for pasting info onto the Fedora community paste server
+fprintd	1.94.5-6.fc45	x86_64	D-Bus service for Fingerprint reader access
+fprintd-pam	1.94.5-6.fc45	x86_64	PAM module for fingerprint authentication
+freeglut	3.8.0-3.fc45	x86_64	A freely licensed alternative to the GLUT library
+freetype	2.14.3-3.fc45	x86_64	A free and portable font rendering engine
+fribidi	1.0.18-1.fc45	x86_64	Library implementing the Unicode Bidirectional Algorithm
+fstrm	0.6.1-15.fc45	x86_64	Frame Streams implementation in C
+fuse	2.9.9-26.fc45	x86_64	File System in Userspace (FUSE) v2 utilities
+fuse-common	3.18.3-1.fc45	x86_64	Common files for File System in Userspace (FUSE) v2 and v3
+fuse3	3.18.3-1.fc45	x86_64	File System in Userspace (FUSE) v3 utilities
+fuse3-libs	3.18.3-1.fc45	x86_64	File System in Userspace (FUSE) v3 libraries
+fwupd	2.1.10-1.fc45	x86_64	Firmware update daemon
+fwupd-efi	1.9-4.fc45	x86_64	Firmware update EFI binaries
+fwupd-plugin-modem-manager	2.1.10-1.fc45	x86_64	fwupd plugin using ModemManger
+fwupd-plugin-uefi-capsule-data	2.1.10-1.fc45	x86_64	Localized data for the UEFI UX capsule
+galculator	2.1.4-26.fc45	x86_64	GTK 3 based scientific calculator
+game-music-emu	0.6.5-2.fc45	x86_64	Video game music file emulation/playback library
+garcon	4.20.0-6.fc45	x86_64	Implementation of the freedesktop.org menu specification
+gawk	5.4.1-1.fc45	x86_64	The GNU version of the AWK text processing utility
+gawk-all-langpacks	5.4.1-1.fc45	x86_64	Additional localisation files for gawk utility
+gcr	4.4.1-1.fc45	x86_64	A library for bits of crypto UI and parsing
+gcr-libs	4.4.1-1.fc45	x86_64	gcr and gck libraries
+gcr3	3.41.1-13.fc45	x86_64	A library for bits of crypto UI and parsing
+gcr3-base	3.41.1-13.fc45	x86_64	Library files for gcr
+gd	2.3.3-22.fc45	x86_64	A graphics library for quick creation of PNG or JPEG images
+gdb-headless	18.1-1.fc45	x86_64	A GNU source-level debugger for C, C++, Fortran, Go and other languages
+gdbm	1.23-12.fc45	x86_64	A GNU set of database routines which use extensible hashing
+gdbm-libs	1.23-12.fc45	x86_64	Libraries files for gdbm
+gdk-pixbuf2	2.44.8-3.fc45	x86_64	An image loading library
+gdouros-symbola-fonts	10.24-20.fc45	noarch	A symbol font
+geany	2.1-5.fc45	x86_64	A fast and lightweight IDE using GTK3
+geany-libgeany	2.1-5.fc45	x86_64	Core functions of Geany
+geoclue2	2.8.2-2.fc45	x86_64	Geolocation service
+gettext-envsubst	1.0-6.fc45	x86_64	Substitutes the values of environment variables
+gettext-libs	1.0-6.fc45	x86_64	Libraries for gettext
+gettext-runtime	1.0-6.fc45	x86_64	GNU runtime libraries and programs for producing multi-lingual messages
+ghostscript	10.07.1-5.fc45	x86_64	Interpreter for PostScript language & PDF
+ghostscript-tools-fontutils	10.07.1-5.fc45	noarch	Ghostscript's font utilities
+ghostscript-tools-printing	10.07.1-5.fc45	noarch	Ghostscript's printing utilities
+giflib	6.1.3-3.fc45	x86_64	A library and utilities for processing GIFs
+glib-networking	2.90.1-1.fc45	x86_64	Networking support for GLib
+glib2	2.90.2-1.fc45	x86_64	A library of handy utility functions
+glibc	2.44-3.fc45	x86_64	The GNU libc libraries
+glibc-all-langpacks	2.44-3.fc45	x86_64	All language packs for glibc.
+glibc-common	2.44-3.fc45	x86_64	Common binaries and locale data for glibc
+glibc-gconv-extra	2.44-3.fc45	x86_64	All iconv converter modules for glibc.
+glibmm2.4	2.66.10-1.fc45	x86_64	C++ interface for the GLib library
+glibmm2.68	2.90.0-1.fc45	x86_64	C++ interface for the GLib library
+glx-utils	9.0.0-12.fc45	x86_64	GLX utilities
+glycin-libs	2.2.6-1.fc45	x86_64	Sandboxed image rendering (C library)
+glycin-loaders	2.2.6-1.fc45	x86_64	Sandboxed image rendering (image loading backends)
+gmp	6.3.0-6.fc45	x86_64	GNU arbitrary precision library
+gnome-abrt	1.4.3-12.fc45	x86_64	A utility for viewing problems that have occurred with the system
+gnome-icon-theme	3.12.0-28.fc45	noarch	GNOME icon theme
+gnome-online-accounts-libs	3.58.1-4.fc45	x86_64	Libraries for gnome-online-accounts
+gnulib-l10n	20241231-4.fc45	noarch	Localizations for Gnulib
+gnupg2	2.4.9-18.fc45	x86_64	Utility for secure communication and data storage
+gnupg2-dirmngr	2.4.9-18.fc45	x86_64	GnuPG network certificate management service
+gnupg2-gpg-agent	2.4.9-18.fc45	x86_64	GnuPG cryptographic agent
+gnupg2-gpgconf	2.4.9-18.fc45	x86_64	GnuPG core configuration utilities
+gnupg2-keyboxd	2.4.9-18.fc45	x86_64	GnuPG public key material service
+gnupg2-verify	2.4.9-18.fc45	x86_64	GnuPG signature verification tool
+gnutls	3.8.14-1.fc45	x86_64	A TLS protocol implementation
+gnutls-dane	3.8.14-1.fc45	x86_64	A DANE protocol implementation for GnuTLS
+go-l2tp	0.1.8-5.fc45	x86_64	Go library for building L2TP applications on Linux systems
+gobject-introspection	1.86.0-11.fc45	x86_64	Introspection system for GObject-based libraries
+google-droid-sans-fonts	20200215-25.fc45	noarch	Droid Sans, a humanist sans-serif font family
+google-noto-color-emoji-fonts	20260921-1.fc45	noarch	Google “Noto Color Emoji” colored emoji font
+google-noto-emoji-fonts	20260921-1.fc45	noarch	Google “Noto Emoji” Black-and-White emoji font
+google-noto-fonts-common	20260601-3.fc45	noarch	Common files for Noto fonts
+google-noto-naskh-arabic-vf-fonts	20260601-3.fc45	noarch	Noto Naskh Arabic variable font
+google-noto-sans-arabic-vf-fonts	20260601-3.fc45	noarch	Noto Sans Arabic variable font
+google-noto-sans-armenian-vf-fonts	20260601-3.fc45	noarch	Noto Sans Armenian variable font
+google-noto-sans-bengali-vf-fonts	20260601-3.fc45	noarch	Noto Sans Bengali variable font
+google-noto-sans-canadian-aboriginal-vf-fonts	20260601-3.fc45	noarch	Noto Sans Canadian Aboriginal variable font
+google-noto-sans-cherokee-vf-fonts	20260601-3.fc45	noarch	Noto Sans Cherokee variable font
+google-noto-sans-cjk-vf-fonts	2.004-12.fc45	noarch	Google Noto Sans CJK Variable Fonts
+google-noto-sans-devanagari-vf-fonts	20260601-3.fc45	noarch	Noto Sans Devanagari variable font
+google-noto-sans-ethiopic-vf-fonts	20260601-3.fc45	noarch	Noto Sans Ethiopic variable font
+google-noto-sans-georgian-vf-fonts	20260601-3.fc45	noarch	Noto Sans Georgian variable font
+google-noto-sans-gothic-fonts	20260601-3.fc45	noarch	Noto Sans Gothic font
+google-noto-sans-gujarati-vf-fonts	20260601-3.fc45	noarch	Noto Sans Gujarati variable font
+google-noto-sans-gurmukhi-vf-fonts	20260601-3.fc45	noarch	Noto Sans Gurmukhi variable font
+google-noto-sans-hebrew-vf-fonts	20260601-3.fc45	noarch	Noto Sans Hebrew variable font
+google-noto-sans-kannada-vf-fonts	20260601-3.fc45	noarch	Noto Sans Kannada variable font
+google-noto-sans-khmer-vf-fonts	20260601-3.fc45	noarch	Noto Sans Khmer variable font
+google-noto-sans-lao-vf-fonts	20260601-3.fc45	noarch	Noto Sans Lao variable font
+google-noto-sans-math-fonts	20260601-3.fc45	noarch	Noto Sans Math font
+google-noto-sans-meetei-mayek-vf-fonts	20260601-3.fc45	noarch	Noto Sans Meetei Mayek variable font
+google-noto-sans-mono-cjk-vf-fonts	2.004-12.fc45	noarch	Google Noto Sans Mono CJK Variable Fonts
+google-noto-sans-mono-vf-fonts	20260601-3.fc45	noarch	Noto Sans Mono variable font
+google-noto-sans-nko-fonts	20260601-3.fc45	noarch	Noto Sans NKo font
+google-noto-sans-ol-chiki-vf-fonts	20260601-3.fc45	noarch	Noto Sans Ol Chiki variable font
+google-noto-sans-oriya-vf-fonts	20260601-3.fc45	noarch	Noto Sans Oriya variable font
+google-noto-sans-sinhala-vf-fonts	20260601-3.fc45	noarch	Noto Sans Sinhala variable font
+google-noto-sans-symbols-2-fonts	20260601-3.fc45	noarch	Noto Sans Symbols 2 font
+google-noto-sans-symbols-vf-fonts	20260601-3.fc45	noarch	Noto Sans Symbols variable font
+google-noto-sans-syriac-vf-fonts	20260601-3.fc45	noarch	Noto Sans Syriac variable font
+google-noto-sans-tamil-vf-fonts	20260601-3.fc45	noarch	Noto Sans Tamil variable font
+google-noto-sans-telugu-vf-fonts	20260601-3.fc45	noarch	Noto Sans Telugu variable font
+google-noto-sans-thaana-vf-fonts	20260601-3.fc45	noarch	Noto Sans Thaana variable font
+google-noto-sans-thai-vf-fonts	20260601-3.fc45	noarch	Noto Sans Thai variable font
+google-noto-sans-vf-fonts	20260601-3.fc45	noarch	Noto Sans variable font
+google-noto-sans-yi-fonts	20260601-3.fc45	noarch	Noto Sans Yi font
+google-noto-serif-armenian-vf-fonts	20260601-3.fc45	noarch	Noto Serif Armenian variable font
+google-noto-serif-bengali-vf-fonts	20260601-3.fc45	noarch	Noto Serif Bengali variable font
+google-noto-serif-cjk-vf-fonts	2.003-5.fc45	noarch	Google Noto Serif CJK Variable Fonts
+google-noto-serif-devanagari-vf-fonts	20260601-3.fc45	noarch	Noto Serif Devanagari variable font
+google-noto-serif-ethiopic-vf-fonts	20260601-3.fc45	noarch	Noto Serif Ethiopic variable font
+google-noto-serif-georgian-vf-fonts	20260601-3.fc45	noarch	Noto Serif Georgian variable font
+google-noto-serif-gujarati-vf-fonts	20260601-3.fc45	noarch	Noto Serif Gujarati variable font
+google-noto-serif-gurmukhi-vf-fonts	20260601-3.fc45	noarch	Noto Serif Gurmukhi variable font
+google-noto-serif-hebrew-vf-fonts	20260601-3.fc45	noarch	Noto Serif Hebrew variable font
+google-noto-serif-kannada-vf-fonts	20260601-3.fc45	noarch	Noto Serif Kannada variable font
+google-noto-serif-khmer-vf-fonts	20260601-3.fc45	noarch	Noto Serif Khmer variable font
+google-noto-serif-lao-vf-fonts	20260601-3.fc45	noarch	Noto Serif Lao variable font
+google-noto-serif-oriya-vf-fonts	20260601-3.fc45	noarch	Noto Serif Oriya variable font
+google-noto-serif-sinhala-vf-fonts	20260601-3.fc45	noarch	Noto Serif Sinhala variable font
+google-noto-serif-tamil-vf-fonts	20260601-3.fc45	noarch	Noto Serif Tamil variable font
+google-noto-serif-telugu-vf-fonts	20260601-3.fc45	noarch	Noto Serif Telugu variable font
+google-noto-serif-thai-vf-fonts	20260601-3.fc45	noarch	Noto Serif Thai variable font
+google-noto-serif-vf-fonts	20260601-3.fc45	noarch	Noto Serif variable font
+gparted	1.8.1-1.fc45	x86_64	Gnome Partition Editor
+gpgme	2.3.1-1.fc45	x86_64	GnuPG Made Easy - high level crypto API
+gpgmepp	2.0.0-2.fc45	x86_64	C++ bindings/wrapper for GPGME
+gpm-libs	1.20.7-54.fc45	x86_64	Dynamic library for gpm
+graphene	1.10.8-6.fc45	x86_64	Thin layer of types for graphic libraries
+graphite2	1.3.14-22.fc45	x86_64	Font rendering capabilities for complex non-Roman writing systems
+grep	3.12-4.fc45	x86_64	Pattern matching utilities
+greybird-dark-theme	3.23.4-5.fc45	noarch	Greybird Dark themes
+greybird-light-theme	3.23.4-5.fc45	noarch	Greybird light themes
+greybird-xfwm4-theme	3.23.4-5.fc45	noarch	Greybird Xfwm4 themes
+groff-base	1.24.1-2.fc45	x86_64	Parts of the groff formatting system required to display manual pages
+grub2-common	2.12-83.fc45	noarch	grub2 common layout
+grub2-efi-ia32	2.12-83.fc45	x86_64	GRUB for EFI systems.
+grub2-efi-x64	2.12-83.fc45	x86_64	GRUB for EFI systems.
+grub2-efi-x64-cdboot	2.12-83.fc45	x86_64	Files used to boot removeable media with EFI
+grub2-pc	2.12-83.fc45	x86_64	Bootloader with support for Linux, Multiboot, and more
+grub2-pc-modules	2.12-83.fc45	noarch	Modules used to build custom grub images
+grub2-tools	2.12-83.fc45	x86_64	Support tools for GRUB.
+grub2-tools-extra	2.12-83.fc45	x86_64	Support tools for GRUB.
+grub2-tools-minimal	2.12-83.fc45	x86_64	Support tools for GRUB.
+grubby	8.40-91.fc45	x86_64	Command line tool for updating bootloader configs
+gsettings-desktop-schemas	51.0-1.fc45	x86_64	A collection of GSettings schemas
+gsm	1.0.24-3.fc45	x86_64	Shared libraries for GSM speech compressor
+gspell	1.14.6-1.fc45	x86_64	Spell-checking library for GTK+
+gssdp	1.6.6-3.fc45	x86_64	Resource discovery and announcement over SSDP
+gssproxy	0.9.2-13.fc45	x86_64	GSSAPI Proxy
+gstreamer1	1.28.10-1.fc45	x86_64	GStreamer streaming media framework runtime
+gstreamer1-plugin-dav1d	0.15.4-1.fc45	x86_64	GStreamer dav1d AV1 decoder Plugin
+gstreamer1-plugin-libav	1.28.10-1.fc45	x86_64	GStreamer FFmpeg/LibAV plugin
+gstreamer1-plugin-openh264	1.28.10-1.fc45	x86_64	GStreamer OpenH264 plugin
+gstreamer1-plugins-bad-free	1.28.10-1.fc45	x86_64	GStreamer streaming media framework "bad" plugins
+gstreamer1-plugins-bad-free-libs	1.28.10-1.fc45	x86_64	Runtime libraries for the GStreamer media framework "bad" plug-ins
+gstreamer1-plugins-base	1.28.10-1.fc45	x86_64	GStreamer streaming media framework base plugins
+gstreamer1-plugins-good	1.28.10-2.fc45	x86_64	GStreamer plugins with good code and licensing
+gstreamer1-plugins-good-gtk	1.28.10-2.fc45	x86_64	GStreamer "good" plugins gtk plugin
+gstreamer1-plugins-good-qt6	1.28.10-2.fc45	x86_64	GStreamer "good" plugins qt6 qml plugin
+gstreamer1-plugins-ugly-free	1.28.10-1.fc45	x86_64	GStreamer streaming media framework "ugly" plugins
+gtk-layer-shell	0.10.1-2.fc45	x86_64	Library to create components for Wayland using the Layer Shell
+gtk-murrine-engine	0.98.2-44.fc45	x86_64	Murrine GTK2 engine
+gtk-update-icon-cache	3.24.52-7.fc45	x86_64	Icon theme caching utility
+gtk-xfce-engine	3.2.0-26.fc45	x86_64	Xfce GTK theme engine
+gtk2	2.24.33-29.fc45	x86_64	GTK+ graphical user interface library
+gtk2-immodule-xim	2.24.33-29.fc45	x86_64	XIM support for GTK+
+gtk3	3.24.52-7.fc45	x86_64	GTK+ graphical user interface library
+gtk3-immodule-xim	3.24.52-7.fc45	x86_64	XIM support for GTK+
+gtk4	4.24.2-2.fc45	x86_64	GTK graphical user interface library
+gtkmm3.0	3.24.11-3.fc45	x86_64	C++ interface for the GTK+ library
+gtkmm4.0	4.24.0-1.fc45	x86_64	C++ interface for the GTK+ library
+gtksourceview4	4.8.4-13.fc45	x86_64	Source code editing widget
+gtkspell	2.0.16-35.fc45	x86_64	On-the-fly spell checking for GtkTextView widgets
+gupnp	1.6.10-4.fc45	x86_64	A framework for creating UPnP devices & control points
+gupnp-igd	1.6.0-15.fc45	x86_64	Library to handle UPnP IGD port mapping
+gutenprint	5.3.5-10.fc45	x86_64	Printer Drivers Package
+gutenprint-cups	5.3.5-10.fc45	x86_64	CUPS drivers for Canon, Epson, HP and compatible printers
+gutenprint-libs	5.3.5-10.fc45	x86_64	libgutenprint library
+gvfs	1.62.0-4.fc45	x86_64	Backends for the gio framework in GLib
+gvfs-client	1.62.0-4.fc45	x86_64	Client modules of backends for the gio framework in GLib
+gvfs-fuse	1.62.0-4.fc45	x86_64	FUSE support for gvfs
+gvfs-goa	1.62.0-4.fc45	x86_64	GOA support for gvfs
+gvfs-mtp	1.62.0-4.fc45	x86_64	MTP support for gvfs
+gzip	1.14-4.fc45	x86_64	GNU data compression program
+harfbuzz	15.0.0-2.fc45	x86_64	Text shaping library
+harfbuzz-icu	15.0.0-2.fc45	x86_64	Harfbuzz ICU support library
+hddtemp	0.3-0.61.beta15.fc45	x86_64	Hard disk temperature tool
+hfsplus-tools	540.1.linux3-38.fc45	x86_64	Tools to create/check Apple HFS+ filesystems
+hfsutils	3.2.6-57.fc45	x86_64	Tools for reading and writing Macintosh HFS volumes
+hicolor-icon-theme	0.18-6.fc45	noarch	Basic requirement for icon themes
+hidapi	0.15.0-4.fc45	x86_64	Library for communicating with USB and Bluetooth HID devices
+highway	1.3.0-3.fc45	x86_64	Efficient and performance-portable SIMD
+hiredis	1.2.0-10.fc45	x86_64	Minimalistic C client library for Redis
+hostname	3.25-5.fc45	x86_64	Utility to set/show the host name or domain name
+hplip	3.26.6-3.fc45	x86_64	HP Linux Imaging and Printing Project
+hplip-common	3.26.6-3.fc45	x86_64	Files needed by the HPLIP printer and scanner drivers
+hplip-libs	3.26.6-3.fc45	x86_64	HPLIP libraries
+hunspell	1.7.6-1.fc45	x86_64	A spell checker and morphological analyzer library
+hunspell-en	0.20260225-3.fc45	noarch	English hunspell dictionaries
+hunspell-en-AU	0.20260225-3.fc45	noarch	AU English hunspell dictionaries
+hunspell-en-CA	0.20260225-3.fc45	noarch	UK English hunspell dictionaries
+hunspell-en-GB	0.20260225-3.fc45	noarch	UK English hunspell dictionaries
+hunspell-en-US	0.20260225-3.fc45	noarch	US English hunspell dictionaries
+hunspell-filesystem	1.7.6-1.fc45	x86_64	Hunspell filesystem layout
+hwdata	0.414-1.fc45	noarch	Hardware identification and configuration data
+hyperv-daemons	6.10-4.fc45	x86_64	Hyper-V daemons suite
+hyperv-daemons-license	6.10-4.fc45	noarch	License of the Hyper-V daemons suite
+hypervfcopyd	6.10-4.fc45	x86_64	Hyper-V FCOPY daemon
+hypervkvpd	6.10-4.fc45	x86_64	Hyper-V key value pair (KVP) daemon
+hypervvssd	6.10-4.fc45	x86_64	Hyper-V VSS daemon
+hyphen	2.8.10-1.fc45	x86_64	A text hyphenation library
+ibus	1.5.35-2.fc45	x86_64	Intelligent Input Bus for Linux OS
+ibus-anthy	1.5.18-4.fc45	x86_64	The Anthy engine for IBus input platform
+ibus-anthy-python	1.5.18-4.fc45	noarch	Anthy Python files for IBus
+ibus-chewing	2.2.0-1.fc45	x86_64	The Chewing engine for IBus input platform
+ibus-gtk2	1.5.35-2.fc45	x86_64	IBus IM module for GTK2
+ibus-gtk3	1.5.35-2.fc45	x86_64	IBus IM module for GTK3
+ibus-gtk4	1.5.35-2.fc45	x86_64	IBus IM module for GTK4
+ibus-hangul	1.5.5-13.fc45	x86_64	The Hangul engine for IBus input platform
+ibus-libpinyin	1.16.5-6.fc45	x86_64	Intelligent Pinyin engine based on libpinyin for IBus
+ibus-libs	1.5.35-2.fc45	x86_64	IBus libraries
+ibus-m17n	1.4.42-1.fc45	x86_64	The M17N engine for IBus platform
+ibus-panel	1.5.35-2.fc45	x86_64	IBus Panel icon
+ibus-setup	1.5.35-2.fc45	noarch	IBus setup utility
+ibus-table	1.19.1-1.fc45	noarch	The Table engine for IBus platform
+ibus-table-chinese	1.8.15-1.fc45	noarch	Chinese input tables for IBus
+ibus-table-chinese-cangjie	1.8.15-1.fc45	noarch	Cangjie based input methods
+ibus-typing-booster	2.31.6-1.fc45	noarch	A completion input method
+ibus-xinit	1.5.35-2.fc45	noarch	IBus Xinit
+iceauth	1.0.11-4.fc45	x86_64	Display the authorization information used in connecting with ICE
+icu-tzdata	2026f-1.fc45	noarch	Updated tzdata for libicu
+ilbc	3.0.4-21.fc45	x86_64	Internet Low Bitrate Codec
+im-chooser	1.7.7-2.fc45	x86_64	Desktop Input Method configuration tool
+im-chooser-common	1.7.7-2.fc45	x86_64	Common files for im-chooser subpackages
+im-chooser-xfce	1.7.7-2.fc45	x86_64	XFCE settings panel for im-chooser
+ima-evm-utils-libs	1.7-1.fc45	x86_64	Libraries for ima-evm-utils
+ImageMagick	7.1.2.38-2.fc45	x86_64	An X application for displaying and manipulating images
+ImageMagick-libs	7.1.2.38-2.fc45	x86_64	ImageMagick libraries to link with
+imath	3.1.12-9.fc45	x86_64	Library of 2D and 3D vector, matrix, and math operations for computer graphics
+imsettings	1.8.12-2.fc45	x86_64	Delivery framework for general Input Method configuration
+imsettings-gsettings	1.8.12-2.fc45	x86_64	GSettings support on imsettings
+imsettings-libs	1.8.12-2.fc45	x86_64	Libraries for imsettings
+inih	62-3.fc45	x86_64	Simple INI file parser library
+inih-cpp	62-3.fc45	x86_64	INIReader C++ library
+initscripts-service	10.27-3.fc45	noarch	Support for service command
+intel-audio-firmware	20261124-1.fc45	noarch	Firmware for Intel audio DSP amplifiers and codecs
+intel-gmmlib	22.10.2-1.fc45	x86_64	Intel Graphics Memory Management Library
+intel-gpu-firmware	20261124-1.fc45	noarch	Firmware for Intel GPUs
+intel-lpmd	0.1.1-2.fc45	x86_64	Intel Low Power Mode Daemon
+intel-mediasdk	23.2.2-12.fc45	x86_64	Hardware-accelerated video processing on Intel integrated GPUs library
+intel-npu-firmware	20261124-1.fc45	noarch	Firmware for Intel VPU/NPU accelerators
+intel-vpl-gpu-rt	26.3.4-1.fc45	x86_64	Intel Video Processing Library (Intel VPL) GPU Runtime
+intel-vsc-firmware	20261124-1.fc45	noarch	Firmware files for Intel Visual Sensing Controller (IVSC)
+iodine-client	0.9.1-1.fc45	x86_64	Client part of solution to tunnel IPv4 data through a DNS server
+ipp-usb	0.9.34-3.fc45	x86_64	HTTP reverse proxy, backed by IPP-over-USB connection to device
+iproute	7.0.0-2.fc45	x86_64	Advanced IP routing and network device configuration tools
+ipset	7.24-4.fc45	x86_64	Manage Linux IP sets
+ipset-libs	7.24-4.fc45	x86_64	Shared library providing the IP sets functionality
+iptables-libs	1.8.13-3.fc45	x86_64	libxtables and iptables extensions userspace support
+iptables-nft	1.8.13-3.fc45	x86_64	nftables compatibility for iptables, arptables and ebtables
+iptstate	2.3.0-2.fc45	x86_64	A top-like display of IP Tables state table entries
+iputils	20250605-3.fc45	x86_64	Network monitoring tools including ping
+irqbalance	1.9.5-4.fc45	x86_64	IRQ balancing daemon
+iso-codes	4.20.1-4.fc45	noarch	ISO code lists and translations
+isomd5sum	1.2.5-9.fc45	x86_64	Utilities for working with md5sum implanted in ISO images
+iw	6.17-3.fc45	x86_64	A nl80211 based wireless configuration tool
+iwlbluetooth-firmware	20261124-1.fc45	noarch	Bluetooth Firmware for Intel(R) Wireless WiFi adapters
+iwlegacy-firmware	20261124-1.fc45	noarch	Firmware for Intel(R) Wireless WiFi Link 3945(A)BG and 4965AGN adapters
+iwlwifi-dvm-firmware	20261124-1.fc45	noarch	DVM Firmware for Intel(R) Wireless WiFi adapters
+iwlwifi-mld-firmware	20261124-1.fc45	noarch	MLD Firmware for Intel(R) Wireless WiFi adapters
+iwlwifi-mvm-firmware	20261124-1.fc45	noarch	MVM Firmware for Intel(R) Wireless WiFi adapters
+jansson	2.14-5.fc45	x86_64	C library for encoding, decoding and manipulating JSON data
+javascriptcoregtk4.1	2.54.5-1.fc45	x86_64	JavaScript engine from webkit2gtk4.1
+jbig2dec-libs	0.20-9.fc45	x86_64	A decoder implementation of the JBIG2 image compression format
+jbigkit-libs	2.1-34.fc45	x86_64	JBIG1 lossless image compression library
+jfsutils	1.1.15-33.fc45	x86_64	Utilities for managing the JFS filesystem
+jinn-blackboard	1.0.1-1.fc45	noarch	Infinite chalkboard for touch screens
+jinn-system-monitor	1.0.0-1.fc45	noarch	Animated CPU, RAM and network monitor for the Xfce panel
+jinnos-about	1.0.0-1.fc45	noarch	About JinnOS: system information, credits and links
+jinnos-apps	1.0.0-3.fc45	noarch	JinnOS desktop apps: app drawer, flame, Burn & Shut Down, Keep Awake, battery widget
+jinnos-backgrounds	1.0.0-4.fc45	noarch	JinnOS wallpaper, used as the system default background
+jinnos-calamares	1.0.0-3.fc45	noarch	JinnOS installer: Calamares branding, settings and live-session welcome
+jinnos-desktop	1.0.0-4.fc45	noarch	JinnOS desktop defaults, theme and performance settings
+jinnos-logos	1.0.0-1.fc45	noarch	JinnOS icons and pictures
+jinnos-release	45-2	noarch	JinnOS release files
+jinnos-release-common	45-2	noarch	JinnOS release files common to all variants
+jomolhari-fonts	0.003-46.fc45	noarch	Jomolhari a Bhutanese style font for Tibetan and Dzongkha
+jq	1.8.2-5.fc45	x86_64	Command-line JSON processor
+json-c	0.18-9.fc45	x86_64	JSON implementation in C
+json-glib	1.10.8-11.fc45	x86_64	Library for JavaScript Object Notation format
+jxrlib	1.4.9-1.fc45	x86_64	Open source implementation of jpegxr
+kasumi-common	2.5-51.fc45	noarch	Anthy dictionary management common files between kasumi and kasumi-unicode
+kasumi-unicode	2.5-51.fc45	x86_64	An anthy-unicode dictionary management tool
+kbd	2.10.0-3.fc45	x86_64	Tools for configuring the console (keyboard, virtual terminals, etc.)
+kbd-legacy	2.10.0-3.fc45	noarch	Legacy data for kbd package
+kbd-misc	2.10.0-3.fc45	noarch	Data for kbd package
+kde-filesystem	5-8.fc45	x86_64	KDE filesystem layout
+kdesu	6.8.4-2.fc45	x86_64	Runs a program with elevated privileges
+kernel	7.3.9-300.fc45	x86_64	The Linux kernel
+kernel-core	7.3.9-300.fc45	x86_64	The Linux kernel
+kernel-modules	7.3.9-300.fc45	x86_64	kernel modules to match the core kernel
+kernel-modules-core	7.3.9-300.fc45	x86_64	Core kernel modules to match the core kernel
+kernel-modules-extra	7.3.9-300.fc45	x86_64	Extra kernel modules to match the kernel
+kexec-tools	2.0.32-4.fc45	x86_64	The kexec/kdump userspace component
+keybinder3	0.3.2-23.fc45	x86_64	A library for registering global keyboard shortcuts
+keyutils	1.6.3-8.fc45	x86_64	Linux Key Management Utilities
+keyutils-libs	1.6.3-8.fc45	x86_64	Key utilities library
+kf6-filesystem	6.33.0-1.fc45	x86_64	Filesystem for KDE Frameworks 6
+kf6-karchive	6.33.0-1.fc45	x86_64	KDE Frameworks 6 Tier 1 addon with archive functions
+kf6-kconfig	6.33.0-1.fc45	x86_64	KDE Frameworks 6 Tier 1 addon with advanced configuration system
+kf6-kcoreaddons	6.33.0-2.fc45	x86_64	KDE Frameworks 6 Tier 1 addon with various classes on top of QtCore
+kf6-kcrash	6.33.0-1.fc45	x86_64	KDE Frameworks 6 Tier 2 addon for handling application crashes
+kf6-kdesu	6.33.0-1.fc45	x86_64	KDE Frameworks 6 Tier 3 integration with su
+kf6-ki18n	6.33.0-1.fc45	x86_64	KDE Frameworks 6 Tier 1 addon for localization
+kf6-kimageformats	6.33.0-1.fc45	x86_64	KDE Frameworks 6 Tier 1 addon with additional image plugins for QtGui
+kf6-kpty	6.33.0-1.fc45	x86_64	KDE Frameworks 6 Tier 2 module providing Pty abstraction
+kf6-kwidgetsaddons	6.33.0-2.fc45	x86_64	KDE Frameworks 6 Tier 1 addon with various classes on top of QtWidgets
+kf6-kwindowsystem	6.33.0-2.fc45	x86_64	KDE Frameworks 6 Tier 1 integration module with classes for windows management
+kmod	34.2-6.fc45	x86_64	Linux kernel module management utilities
+kmod-libs	34.2-6.fc45	x86_64	Libraries to handle kernel module loading and unloading
+kmscon	10.1.3-3.fc45	x86_64	Linux KMS/DRM based virtual Console Emulator
+kmscon-freetype	10.1.3-3.fc45	x86_64	This adds freetype support to kmscon
+kpartx	0.14.3-2.fc45	x86_64	Partition device manager for device-mapper devices
+kpmcore	26.12.0-1.fc45	x86_64	Library for managing partitions by KDE programs
+krb5-libs	1.22.3-1.fc45	x86_64	The non-admin shared libraries used by Kerberos 5
+kyotocabinet-libs	1.2.80-10.fc45	x86_64	Libraries for applications using Kyoto Cabinet
+lame	4.0-1.fc45	x86_64	Free MP3 audio compressor
+lame-libs	4.0-1.fc45	x86_64	LAME MP3 encoding library
+langpacks-core-en	4.3-3.fc45	noarch	English langpacks core meta-package
+langpacks-en	4.3-3.fc45	noarch	English langpacks meta-package
+langpacks-fonts-en	4.3-3.fc45	noarch	Metapackage to install extra fonts for English
+langtable	0.0.72-1.fc45	noarch	Guessing reasonable defaults for locale, keyboard layout, territory, and language.
+lcms2	2.16-8.fc45	x86_64	Color Management Engine
+ldns	1.9.2-8.fc45	x86_64	Low-level DNS(SEC) library with API
+leptonica	1.87.0-5.fc45	x86_64	C library for efficient image processing and image analysis operations
+less	710-2.fc45	x86_64	A text file browser similar to more, but better
+less-color	710-2.fc45	x86_64	Colorizers for less
+liba52	0.7.4-54.fc45	x86_64	A free ATSC A/52 stream decoder, also known as AC-3 or AC3
+libacl	2.4.0-2.fc45	x86_64	Dynamic library for access control list support
+libadwaita	1.10.0-2.fc45	x86_64	Building blocks for modern GNOME applications
+libaio	0.3.111-24.fc45	x86_64	Linux-native asynchronous I/O access library
+libao	1.2.0-32.fc45	x86_64	Cross Platform Audio Output Library
+libaom	3.15.3-1.fc45	x86_64	Library files for aom
+libappindicator-gtk3	12.10.1-11.fc45	x86_64	Application indicators library - GTK 3
+libarchive	3.8.9-2.fc45	x86_64	A library for handling streaming archive formats
+libaribcaption	1.1.1-5.fc45	x86_64	Portable ARIB STD-B24 Caption Decoder/Renderer
+libass	0.17.4-3.fc45	x86_64	Portable library for SSA/ASS subtitles rendering
+libassuan	2.5.7-6.fc45	x86_64	GnuPG IPC library
+libasyncns	0.8-35.fc45	x86_64	Asynchronous Name Service Library
+libatasmart	0.19-33.fc45	x86_64	ATA S.M.A.R.T. Disk Health Monitoring Library
+libatomic	16.2.1-3.fc45	x86_64	The GNU Atomic library
+libattr	2.6.0-2.fc45	x86_64	Dynamic library for extended attribute support
+libavc1394	0.5.4-28.fc45	x86_64	Audio/Video Control library for IEEE-1394 devices
+libavcodec-free	9.0.3-1.fc45	x86_64	FFmpeg codec library
+libavdevice-free	9.0.3-1.fc45	x86_64	FFmpeg device library
+libavfilter-free	9.0.3-1.fc45	x86_64	FFmpeg audio and video filtering library
+libavformat-free	9.0.3-1.fc45	x86_64	FFmpeg's stream format library
+libavif	1.3.0-7.fc45	x86_64	Library for encoding and decoding .avif files
+libavutil-free	9.0.3-1.fc45	x86_64	FFmpeg's utility library
+libayatana-appindicator-gtk3	0.6.0-1.fc45	x86_64	Ayatana Application Indicators - GTK3
+libayatana-ido-gtk3	0.10.4-8.fc45	x86_64	Ayatana Indicator Display Objects library for GTK3
+libayatana-indicator-gtk3	0.9.5-1.fc45	x86_64	Ayatana Indicators Shared Library for GTK2 for GTK3
+libb2	0.98.1-16.fc45	x86_64	C library providing BLAKE2b, BLAKE2s, BLAKE2bp, BLAKE2sp
+libblkid	2.42.4-1.fc45	x86_64	Block device ID library
+libblockdev	3.6.0-1.fc45	x86_64	A library for low-level manipulation with block devices
+libblockdev-crypto	3.6.0-1.fc45	x86_64	The crypto plugin for the libblockdev library
+libblockdev-fs	3.6.0-1.fc45	x86_64	The FS plugin for the libblockdev library
+libblockdev-loop	3.6.0-1.fc45	x86_64	The loop plugin for the libblockdev library
+libblockdev-mdraid	3.6.0-1.fc45	x86_64	The MD RAID plugin for the libblockdev library
+libblockdev-nvme	3.6.0-1.fc45	x86_64	The NVMe plugin for the libblockdev library
+libblockdev-part	3.6.0-1.fc45	x86_64	The partitioning plugin for the libblockdev library
+libblockdev-smart	3.6.0-1.fc45	x86_64	The smart plugin for the libblockdev library
+libblockdev-swap	3.6.0-1.fc45	x86_64	The swap plugin for the libblockdev library
+libblockdev-utils	3.6.0-1.fc45	x86_64	A library with utility functions for the libblockdev library
+libbluray	1.4.0-5.fc45	x86_64	Library to access Blu-Ray disks for video playback
+libbpf	1.7.0-2.fc45	x86_64	Libbpf library
+libbrotli	1.2.1-1.fc45	x86_64	Library for brotli lossless compression algorithm
+libbs2b	3.1.0-38.fc45	x86_64	Bauer stereophonic-to-binaural DSP library
+libburn	1.5.8-2.fc45	x86_64	Library for reading, mastering and writing optical discs
+libbytesize	2.12-5.fc45	x86_64	A library for working with sizes in bytes
+libcaca	0.99-0.86.beta20.fc45	x86_64	Library for Colour AsCii Art, text mode graphics
+libcamera	0.7.2-6.fc45	x86_64	A library to support complex camera ISPs
+libcamera-ipa	0.7.2-6.fc45	x86_64	ISP Image Processing Algorithm Plugins for libcamera
+libcanberra	0.30-52.fc45	x86_64	Portable Sound Event Library
+libcanberra-backend-alsa	0.30-52.fc45	x86_64	ALSA backend for libcanberra
+libcanberra-backend-gstreamer	0.30-52.fc45	x86_64	GStreamer backend for libcanberra
+libcanberra-backend-pulse	0.30-52.fc45	x86_64	PulseAudio backend for libcanberra
+libcanberra-gtk2	0.30-52.fc45	x86_64	Gtk+ 2.x Bindings for libcanberra
+libcanberra-gtk3	0.30-52.fc45	x86_64	Gtk+ 3.x Bindings for libcanberra
+libcap	2.78-2.fc45	x86_64	Library for getting and setting POSIX.1e capabilities
+libcap-ng	1.0-1.fc45	x86_64	Alternate posix capabilities library
+libcap-ng-python3	1.0-1.fc45	x86_64	Python3 bindings for libcap-ng library
+libcbor	0.14.0-3.fc45	x86_64	A CBOR parsing library
+libcddb	1.3.2-48.fc45	x86_64	Library (C API) for accessing CDDB servers
+libcdio	2.3.0-3.fc45	x86_64	CD-ROM input and control library
+libcdio-paranoia	10.2+2.0.2-8.fc45	x86_64	CD paranoia on top of libcdio
+libchewing	0.13.1-4.fc45	x86_64	Intelligent phonetic input method library for Traditional Chinese
+libchromaprint	1.6.1-2.fc45	x86_64	Library implementing the AcoustID fingerprinting
+libcloudproviders	0.4.2-1.fc45	x86_64	Library for integration of cloud storage providers
+libcomps	0.1.25-1.fc45	x86_64	Comps XML file manipulation library
+libcom_err	1.47.4-2.fc45	x86_64	Common error description library
+libconfig	1.8.2-3.fc45	x86_64	C/C++ configuration file library
+libcue	2.4.4-1.fc45	x86_64	Cue sheet parser library
+libcupsfilters	2.2.1^20261125.c13d9e8-3.fc45	x86_64	Library for developing printing filters
+libcurl	8.21.0-13.fc45	x86_64	A library for getting files from web servers
+libdaemon	0.14-34.fc45	x86_64	Library for writing UNIX daemons
+libdatrie	0.2.14-3.fc45	x86_64	Implementation of Double-Array structure for representing trie
+libdav1d	1.5.5-1.fc45	x86_64	Library files for dav1d
+libdb	5.3.28-68.fc45	x86_64	The Berkeley DB database library for C
+libdbusmenu	16.04.0-32.fc45	x86_64	Library for passing menus over DBus
+libdbusmenu-gtk3	16.04.0-32.fc45	x86_64	Library for passing menus over DBus - Development files - GTK+2 version - GTK+3 version
+libdc1394	2.2.7-10.fc45	x86_64	1394-based digital camera control library
+libdecor	0.2.5-3.fc45	x86_64	Wayland client side decoration library
+libdeflate	1.27-1.fc45	x86_64	Fast implementation of DEFLATE, gzip, and zlib
+libdhash	0.5.0-63.fc45	x86_64	Dynamic hash table
+libdisplay-info	0.3.0-2.fc45	x86_64	EDID and DisplayID library
+libdnf	0.77.0-1.fc45	x86_64	Library providing simplified C and Python API to libsolv
+libdnf5	5.4.10.0-1.fc45	x86_64	Package management library
+libdnf5-cli	5.4.10.0-1.fc45	x86_64	Library for working with a terminal in a command-line package manager
+libdnf5-plugin-appstream	5.4.10.0-1.fc45	x86_64	Libdnf5 plugin to install repository AppStream data
+libdnf5-plugin-expired-pgp-keys	5.4.10.0-1.fc45	x86_64	Libdnf5 plugin for detecting and removing expired PGP keys
+libdnf5-plugin-systemd-inhibit	5.4.10.0-1.fc45	x86_64	Libdnf5 plugin that prevents system shutdown during a package transaction
+libdovi	3.3.2-4.fc45	x86_64	Dolby Vision metadata parsing and writing
+libdrm	2.4.134-2.fc45	x86_64	Direct Rendering Manager runtime library
+libdvdnav	7.0.0-2.fc45	x86_64	A library for reading DVD video discs based on Ogle code
+libdvdread	7.1.1-1.fc45	x86_64	A library for reading DVD video discs based on Ogle code
+libebur128	1.2.6-16.fc45	x86_64	A library that implements the EBU R 128 standard for loudness normalization
+libeconf	0.7.9-4.fc45	x86_64	Enhanced config file parser library
+libedit	3.1-60.20260512cvs.fc45	x86_64	The NetBSD Editline library
+libepoxy	1.5.10-13.fc45	x86_64	epoxy runtime library
+liberation-mono-fonts	2.1.5-16.fc45	noarch	Monospace fonts to replace commonly used Microsoft Courier New
+liberation-sans-fonts	2.1.5-16.fc45	noarch	Sans-serif fonts to replace commonly used Microsoft Arial
+liberation-serif-fonts	2.1.5-16.fc45	noarch	Serif fonts to replace commonly used Microsoft Times New Roman
+libertas-firmware	20261124-1.fc45	noarch	Firmware for Marvell Libertas SD/USB WiFi Network Adapters
+libestr	0.1.11-14.fc45	x86_64	String handling essentials library
+libetpan	1.10.1-4.fc45	x86_64	Portable, efficient middle-ware for different kinds of mail access
+libev	4.33-16.fc45	x86_64	High-performance event loop/event model with lots of features
+libevdev	1.13.7-1.fc45	x86_64	Kernel Evdev Device Wrapper Library
+libevent	2.1.13-1.fc45	x86_64	Abstract asynchronous event notification library
+libexif	0.6.26-2.fc45	x86_64	Library for extracting extra information from image files
+libfastjson	1.2304.0-11.fc45	x86_64	A JSON implementation in C
+libfdisk	2.42.4-1.fc45	x86_64	Partitioning library for fdisk-like programs
+libffi	3.5.2-3.fc45	x86_64	A portable foreign function interface library
+libfido2	1.17.0-6.fc45	x86_64	FIDO2 library
+libfontenc	1.1.10-1.fc45	x86_64	X.Org X11 libfontenc runtime library
+libfprint	1.94.100-1.fc45	x86_64	Toolkit for fingerprint scanner
+libfsverity	1.7-4.fc45	x86_64	Development package for fsverity-utils
+libfyaml	0.8-10.fc45	x86_64	Complete YAML parser and emitter
+libgadu	1.12.2-32.fc45	x86_64	A Gadu-gadu protocol compatible communications library
+libgcc	16.2.1-3.fc45	x86_64	GCC version 16 shared support library
+libgcrypt	1.12.2-2.fc45	x86_64	A general-purpose cryptography library
+libgexiv2	0.16.2-1.fc45	x86_64	Gexiv2 is a GObject-based wrapper around the Exiv2 library
+libgit2_1.9	1.9.7-3.fc45	x86_64	C implementation of the Git core methods as a library with a solid API
+libglvnd	1.7.0-10.fc45	x86_64	The GL Vendor-Neutral Dispatch library
+libglvnd-egl	1.7.0-10.fc45	x86_64	EGL support for libglvnd
+libglvnd-gles	1.7.0-10.fc45	x86_64	GLES support for libglvnd
+libglvnd-glx	1.7.0-10.fc45	x86_64	GLX support for libglvnd
+libglvnd-opengl	1.7.0-10.fc45	x86_64	OpenGL support for libglvnd
+libgnomekbd	3.28.1-10.fc45	x86_64	A keyboard configuration library
+libgomp	16.2.1-3.fc45	x86_64	GCC OpenMP v5.2 shared support library
+libgpg-error	1.61-2.fc45	x86_64	Library for error values used by GnuPG components
+libgphoto2	2.5.33-4.fc45	x86_64	Library for accessing digital cameras
+libgs	10.07.1-5.fc45	x86_64	Library providing Ghostcript's core functionality
+libgsf	1.14.61-2.fc45	x86_64	GNOME Structured File library
+libgtop2	2.41.5-1.fc45	x86_64	LibGTop library (version 2)
+libgudev	238-10.fc45	x86_64	GObject-based wrapper library for libudev
+libgusb	0.4.9-6.fc45	x86_64	GLib wrapper around libusb1
+libgxps	0.3.2-13.fc45	x86_64	GObject based library for handling and rendering XPS documents
+libhandy	1.8.3-16.fc45	x86_64	Building blocks for modern adaptive GNOME apps
+libhangul	0.2.0-6.fc45	x86_64	Hangul input library
+libheif	1.23.7-1.fc45	x86_64	HEIF and AVIF file format decoder and encoder
+libheif-ffmpeg	1.23.7-1.fc45	x86_64	FFmpeg plugin that enables hardware accelerated decoding of HEIF files
+libibverbs	64.0-3.fc45	x86_64	A library and drivers for direct userspace use of RDMA (InfiniBand/iWARP/RoCE) hardware
+libical	3.0.20-11.fc45	x86_64	Reference implementation of the iCalendar data type and serialization format
+libICE	1.1.2-5.fc45	x86_64	X.Org X11 ICE runtime library
+libicu	78.3-9.fc45	x86_64	International Components for Unicode - libraries
+libidn	1.44-2.fc45	x86_64	Internationalized Domain Name support library
+libidn2	2.3.8-4.fc45	x86_64	Library to support IDNA2008 internationalized domain names
+libiec61883	1.2.0-53.fc45	x86_64	Streaming library for IEEE1394
+libieee1284	0.2.11-50.fc45	x86_64	A library for interfacing IEEE 1284-compatible devices
+libijs	0.35-27.fc45	x86_64	IJS Raster Image Transport Protocol Library
+libimagequant	4.1.0-3.fc45	x86_64	Convert 24/32-bit images to 8-bit palette with alpha channel
+libimobiledevice	1.4.0-7.fc45	x86_64	Library for connecting to mobile devices
+libimobiledevice-glue	1.3.2-2.fc45	x86_64	Library with common code among libimobiledevice projects
+libini_config	2.0.0-63.fc45	x86_64	INI file parser for C
+libinput	1.33.1-1.fc45	x86_64	Input device library
+libipt	2.2-2.fc45	x86_64	Intel Processor Trace Decoder Library
+libisofs	1.5.8-4.fc45	x86_64	Library to create ISO 9660 disk images
+libjpeg-turbo	3.1.4.1-2.fc45	x86_64	A MMX/SSE2/SIMD accelerated library for manipulating JPEG image files
+libjxl	0.11.2-3.fc45	x86_64	Library files for JPEG-XL
+libkcapi	1.5.1-2.fc45	x86_64	User space interface to the Linux Kernel Crypto API
+libkcapi-hasher	1.5.1-2.fc45	x86_64	Common libkcapi hashing application
+libkcapi-hmaccalc	1.5.1-2.fc45	x86_64	Drop-in replacements for hmaccalc provided by the libkcapi package
+libklvanc	1.6.0-5.fc45	x86_64	VANC Processing Framework
+libksba	1.8.0-3.fc45	x86_64	CMS and X.509 library
+liblastlog2	2.42.4-1.fc45	x86_64	lastlog database library and PAM module
+liblc3	1.1.3-9.fc45	x86_64	Low Complexity Communication Codec (LC3)
+libldac	2.0.2.6-1.fc45	x86_64	A lossy audio codec for Bluetooth connections
+libldb	4.25.3-1.fc45	x86_64	A schema-less, ldap like, API and database
+liblerc	4.3.1-1.fc45	x86_64	Library for Limited Error Raster Compression
+liblockfile	1.17-13.fc45	x86_64	This implements a number of functions found in -lmail on SysV systems
+liblouis	3.33.0-9.fc45	x86_64	Braille translation and back-translation library
+liblouis-tables	3.33.0-9.fc45	noarch	Data tables
+liblouisutdml	2.12.0-10.fc45	x86_64	Braille transcription library for UTDML documents
+liblouisutdml-utils	2.12.0-10.fc45	x86_64	Utilities that convert various file formats into braille
+liblqr-1	0.4.2-30.fc45	x86_64	LiquidRescale library
+libmanette	0.2.13-9.fc45	x86_64	Game controller library
+libmaxminddb	1.14.1-1.fc45	x86_64	C library for reading MaxMind DB files
+libmbim	1.32.0-4.fc45	x86_64	Support library for the Mobile Broadband Interface Model protocol
+libmbim-utils	1.32.0-4.fc45	x86_64	Utilities to use the MBIM protocol from the command line
+libmediainfo	26.05-2.fc45	x86_64	Library for supplies technical and tag information about a video or audio file
+libmnl	1.0.5-10.fc45	x86_64	Minimalistic Netlink user-space library
+libmodplug	0.8.9.0-30.fc45	x86_64	Modplug mod music file format library
+libmodulemd	2.15.4-1.fc45	x86_64	Module metadata manipulation library
+libmount	2.42.4-1.fc45	x86_64	Device mounting library
+libmousepad0	0.7.0-5.fc45	x86_64	Mousepad plugin provider
+libmpc	1.4.1-2.fc45	x86_64	C library for multiple precision complex arithmetic
+libmpeg2	0.5.1-34.fc45	x86_64	MPEG-2 decoder libraries
+libmspack	0.10.1-0.17.alpha.fc45	x86_64	Library for CAB and related files compression and decompression
+libmtp	1.1.22-4.fc45	x86_64	Software library for MTP media players
+libmysofa	1.3.5-1.fc45	x86_64	C functions for reading HRTFs
+libnatpmp	20230423-10.fc45	x86_64	Library of The NAT Port Mapping Protocol (NAT-PMP)
+libndp	1.9-6.fc45	x86_64	Library for Neighbor Discovery Protocol
+libnetfilter_conntrack	1.1.1-2.fc45	x86_64	Netfilter conntrack userspace library
+libnfnetlink	1.0.2-2.fc45	x86_64	Netfilter netlink userspace library
+libnfsidmap	2.9.2-1.rc1.fc45.1	x86_64	NFSv4 User and Group ID Mapping Library
+libnftnl	1.3.1-3.fc45	x86_64	Library for low-level interaction with nftables Netlink's API over libmnl
+libnghttp2	1.69.0-6.fc45	x86_64	A library implementing the HTTP/2 protocol
+libnghttp3	1.19.0-1.fc45	x86_64	HTTP/3 library written in C
+libnice	0.1.23-3.fc45	x86_64	GLib ICE implementation
+libnice-gstreamer1	0.1.23-3.fc45	x86_64	GStreamer plugin for libnice
+libnl3	3.12.0-4.fc45	x86_64	Convenience library for kernel netlink sockets
+libnma	1.10.6-12.fc45	x86_64	NetworkManager GUI library
+libnma-common	1.10.6-12.fc45	noarch	Common files for NetworkManager GUI library
+libnma-gtk4	1.10.6-12.fc45	x86_64	Experimental GTK 4 version of NetworkManager GUI library
+libnotify	0.8.9-1.fc45	x86_64	Desktop notification library
+libnsl2	2.0.1-6.fc45	x86_64	Public client interface library for NIS(YP) and NIS+
+libnvme	1.16.2-1.fc45	x86_64	Linux-native nvme device management library
+libogg	1.3.6-4.fc45	x86_64	The Ogg bitstream file format library
+libopenjph	0.31.0-1.fc45	x86_64	JPEG-2000 Part-15 library
+libopenmpt	0.8.10-1.fc45	x86_64	C/C++ library to decode tracker music module (MOD) files
+libopusenc	0.3-3.fc45	x86_64	A library that provides an easy way to encode Ogg Opus files
+libosinfo	1.12.0-12.fc45	x86_64	A library for managing OS information for virtualization
+libpaper	2.1.1-11.fc45	x86_64	Library and tools for handling papersize
+libpasswdqc	2.0.3-10.fc45	x86_64	Passphrase quality checker shared library
+libpcap	1.11.1-1.fc45	x86_64	A system-independent interface for user-level packet capture
+libpciaccess	0.16-18.fc45	x86_64	PCI access library
+libpfm	4.14.1-2.fc45	x86_64	Library to encode performance events for use by perf tool
+libpinyin	2.11.91-3.fc45	x86_64	Library to deal with pinyin
+libpinyin-data	2.11.91-3.fc45	x86_64	Data files for libpinyin
+libpipeline	1.5.8-5.fc45	x86_64	A pipeline manipulation library
+libpkgconf	2.5.1-2.fc45	x86_64	Backend library for pkgconf
+libplacebo	7.360.1-4.fc45	x86_64	Reusable library for GPU-accelerated video/image rendering primitives
+libplist	2.7.0-4.fc45	x86_64	Library for manipulating Apple Binary and XML Property Lists
+libpng	1.6.59-1.fc45	x86_64	A library of functions for manipulating PNG image format files
+libppd	2.1.1-6.fc45	x86_64	Library for retro-fitting legacy printer drivers
+libproxy	0.5.12-3.fc45	x86_64	A library handling all the details of proxy configuration
+libpskc	2.6.14-4.fc45	x86_64	Library for PSKC handling
+libpsl	0.23.1-1.fc45	x86_64	C library for the Publix Suffix List
+libpurple	2.14.14-6.fc45	x86_64	libpurple library for IM clients like Pidgin and Finch
+libpwquality	1.4.5-18.fc45	x86_64	A library for password generation and password quality checking
+libqb	2.0.10-3.fc45	x86_64	Library providing high performance logging, tracing, ipc, and poll
+libqmi	1.36.0-4.fc45	x86_64	Support library to use the Qualcomm MSM Interface (QMI) protocol
+libqmi-utils	1.36.0-4.fc45	x86_64	Utilities to use the QMI protocol from the command line
+libqrtr-glib	1.2.2-10.fc45	x86_64	Support library to use and manage the QRTR (Qualcomm IPC Router) bus.
+librabbitmq	0.18.1-1.fc45	x86_64	Client library for AMQP
+libraqm	0.10.1-5.fc45	x86_64	Complex Textlayout Library
+LibRaw	0.22.3-1.fc45	x86_64	Library for reading RAW files obtained from digital photo cameras
+libraw1394	2.1.2-39.fc45	x86_64	Library providing low-level IEEE-1394 access
+librepo	1.22.1-1.fc45	x86_64	Repository metadata downloading library
+libreport	2.17.15-14.fc45	x86_64	Generic library for reporting various problems
+libreport-fedora	2.17.15-14.fc45	x86_64	Default configuration for reporting bugs via Fedora infrastructure
+libreport-filesystem	2.17.15-14.fc45	noarch	Filesystem layout for libreport
+libreport-gtk	2.17.15-14.fc45	x86_64	GTK front-end for libreport
+libreport-plugin-bugzilla	2.17.15-14.fc45	x86_64	libreport's bugzilla plugin
+libreport-plugin-kerneloops	2.17.15-14.fc45	x86_64	libreport's kerneloops reporter plugin
+libreport-plugin-logger	2.17.15-14.fc45	x86_64	libreport's logger reporter plugin
+libreport-plugin-reportuploader	2.17.15-14.fc45	x86_64	libreport's reportuploader plugin
+libreport-plugin-systemd-journal	2.17.15-14.fc45	x86_64	libreport's systemd journal reporter plugin
+libreport-plugin-ureport	2.17.15-14.fc45	x86_64	libreport's micro report plugin
+libreport-web	2.17.15-14.fc45	x86_64	Library providing network API for libreport
+libreswan	5.4.2-2.fc45	x86_64	Internet Key Exchange (IKEv1 and IKEv2) implementation for IPsec
+libreswan-minimal	5.4.2-2.fc45	x86_64	Internet Key Exchange (IKEv1 and IKEv2) implementation for IPsec (minimal version)
+librist	0.2.11-2.fc45	x86_64	Library for Reliable Internet Stream Transport (RIST) protocol
+librsvg2	2.63.4-1.fc45	x86_64	An SVG library based on cairo
+libsamplerate	0.2.2-13.fc45	x86_64	Sample rate conversion library for audio data
+libsane-airscan	0.99.38-1.fc45	x86_64	SANE backend for eSCL or WSD
+libsane-hpaio	3.26.6-3.fc45	x86_64	SANE driver for scanners in HP's multi-function devices
+libsbc	2.2-1.fc45	x86_64	Library for the SBC (Sub Band Codec)
+libseccomp	2.6.1-3.fc45	x86_64	Enhanced seccomp library
+libsecret	0.21.8.2-2.fc45	x86_64	Library for storing and retrieving passwords and other secrets
+libselinux	3.11-5.fc45	x86_64	SELinux library and simple utilities
+libselinux-utils	3.11-5.fc45	x86_64	SELinux libselinux utilities
+libsemanage	3.11-4.fc45	x86_64	SELinux binary policy manipulation library
+libsepol	3.11-2.fc45	x86_64	SELinux binary policy manipulation library
+libshaderc	2026.4-2.fc45	x86_64	A library for compiling shader strings into SPIR-V
+libshout	2.4.6-12.fc45	x86_64	Icecast source streaming library
+libsigc++20	2.12.2-3.fc45	x86_64	Typesafe signal framework for C++
+libsigc++30	3.8.1-2.fc45	x86_64	Typesafe signal framework for C++
+libSM	1.2.5-5.fc45	x86_64	X.Org X11 SM runtime library
+libsmartcols	2.42.4-1.fc45	x86_64	Formatting library for ls-like programs
+libsmbclient	4.25.3-1.fc45	x86_64	The SMB client library
+libsndfile	1.2.2-12.fc45	x86_64	Library for reading and writing sound files
+libsodium	1.0.22-2.fc45	x86_64	The Sodium crypto library
+libsolv	0.7.41-1.fc45	x86_64	Package dependency solver
+libsoup3	3.8.2-2.fc45	x86_64	Soup, an HTTP library implementation
+libspectre	0.2.12-12.fc45	x86_64	A library for rendering PostScript(TM) documents
+libsrtp	2.8.0-3.fc45	x86_64	An implementation of the Secure Real-time Transport Protocol (SRTP)
+libss	1.47.4-2.fc45	x86_64	Command line interface parsing library
+libssh	0.12.2-1.fc45	x86_64	A library implementing the SSH protocol
+libssh-config	0.12.2-1.fc45	noarch	Configuration files for libssh
+libssh2	1.11.1-10.fc45	x86_64	A library implementing the SSH2 protocol
+libsss_certmap	2.13.2-2.fc45	x86_64	SSSD Certificate Mapping Library
+libsss_idmap	2.13.2-2.fc45	x86_64	FreeIPA Idmap library
+libsss_nss_idmap	2.13.2-2.fc45	x86_64	Library for SID and certificate based lookups
+libsss_sudo	2.13.2-2.fc45	x86_64	A library to allow communication between SUDO and SSSD
+libstdc++	16.2.1-3.fc45	x86_64	GNU Standard C++ Library
+libstemmer	3.2.1-1.fc45	x86_64	Stemming algorithms written in C
+libswresample-free	9.0.3-1.fc45	x86_64	FFmpeg software resampling library
+libswscale-free	9.0.3-1.fc45	x86_64	FFmpeg image scaling and colorspace/pixel conversion library
+libtalloc	2.5.0-2.fc45	x86_64	The talloc library
+libtasn1	4.21.0-2.fc45	x86_64	The ASN.1 library used in GNUTLS
+libtdb	1.4.15-4.fc45	x86_64	The tdb library
+libtevent	0.17.4-3.fc45	x86_64	The tevent library
+libtextstyle	1.0-6.fc45	x86_64	Text styling library
+libthai	0.1.30-3.fc45	x86_64	Thai language support routines
+libtheora	1.1.1-42.fc45	x86_64	Theora Video Compression Codec
+libtiff	4.7.2-3.fc45	x86_64	Library of functions for manipulating TIFF format image files
+libtinysparql	3.12.0-2.fc45	x86_64	Libtinysparql library
+libtirpc	1.3.8-0.rc1.fc45	x86_64	Transport Independent RPC Library
+libtommath	1.3.1~rc1-8.fc45	x86_64	A portable number theoretic multiple-precision integer library
+libtool-ltdl	2.5.4-11.fc45	x86_64	Runtime libraries for GNU Libtool Dynamic Module Loader
+libtsm	4.8.1-1.fc45	x86_64	DEC-VT terminal emulator state machine
+libudfread	1.2.0-4.fc45	x86_64	UDF reader library
+libudisks2	2.12.0-1.fc45	x86_64	Dynamic library to access the udisksd daemon
+libultrahdr	1.4.0^20251202git8cbc983-2.fc45	x86_64	Reference codec for the Ultra HDR format
+libunibreak	6.1-5.fc45	x86_64	A Unicode line-breaking library
+libunistring	1.1-12.fc45	x86_64	GNU Unicode string library
+libunwind	1.8.3-4.fc45	x86_64	An unwinding library
+liburing	2.15-1.fc45	x86_64	Linux-native io_uring I/O access library
+libusb1	1.0.30-2.fc45	x86_64	Library for accessing USB devices
+libusbmuxd	2.1.1-2.fc45	x86_64	Client library USB multiplex daemon for Apple's iOS devices
+libuser	0.64-21.fc45	x86_64	A user and group account administration library
+libutempter	1.2.1-21.fc45	x86_64	A privileged helper for utmp/wtmp updates
+libuuid	2.42.4-1.fc45	x86_64	Universally unique ID library
+libuv	1.52.1-2.fc45	x86_64	Platform layer for node.js
+libv4l	1.32.0-4.fc45	x86_64	Collection of video4linux support libraries
+libva	2.24.1-2.fc45	x86_64	Video Acceleration (VA) API for Linux
+libva-intel-media-driver	26.3.5-1.fc45	x86_64	The Intel Media Driver for VAAPI.
+libva-utils	2.24.0-2.fc45	x86_64	Tools for VAAPI (including vainfo)
+libvdpau	1.5-12.fc45	x86_64	Wrapper library for the Video Decode and Presentation API
+libverto	0.3.2-13.fc45	x86_64	Main loop abstraction library
+libverto-libev	0.3.2-13.fc45	x86_64	libev module for libverto
+libvisual	0.4.2-4.fc44	x86_64	Abstraction library for audio visualisation plugins
+libvmaf	3.2.1-1.fc45	x86_64	Library for vmaf
+libvorbis	1.3.7-21.fc45	x86_64	The Vorbis General Audio Compression Codec
+libvpl	2.17.0-2.fc45	x86_64	Intel Video Processing Library
+libvpx	1.17.0-1.fc45	x86_64	VP8/VP9 Video Codec SDK
+libwacom	2.20.1-1.fc45	x86_64	Tablet Information Client Library
+libwacom-data	2.20.1-1.fc45	noarch	Tablet Information Client Library Data Files
+libwayland-client	1.26.0-3.fc45	x86_64	Wayland client library
+libwayland-cursor	1.26.0-3.fc45	x86_64	Wayland cursor library
+libwayland-egl	1.26.0-3.fc45	x86_64	Wayland egl library
+libwayland-server	1.26.0-3.fc45	x86_64	Wayland server library
+libwbclient	4.25.3-1.fc45	x86_64	The winbind client library
+libwebp	1.6.0-4.fc45	x86_64	Library and tools for the WebP graphics format
+libwmf-lite	0.2.17-1.fc45	x86_64	Windows Metafile parser library
+libwnck3	43.3-8.fc45	x86_64	Window Navigator Construction Kit
+libX11	1.8.13-3.fc45	x86_64	Core X11 protocol client library
+libX11-common	1.8.13-3.fc45	noarch	Common data for libX11
+libX11-xcb	1.8.13-3.fc45	x86_64	XCB interop for libX11
+libXau	1.0.12-5.fc45	x86_64	Sample Authorization Protocol for X
+libXaw	1.0.16-6.fc45	x86_64	X Athena Widget Set
+libxcb	1.17.0-8.fc45	x86_64	A C binding to the X11 protocol
+libXcomposite	0.4.6-8.fc45	x86_64	X Composite Extension library
+libxcrypt	4.5.2-4.fc45	x86_64	Extended crypt library for descrypt, md5crypt, bcrypt, and others
+libXcursor	1.2.3-5.fc45	x86_64	Cursor management library
+libxcvt	0.1.2-12.fc45	x86_64	VESA CVT standard timing modelines generator
+libXdamage	1.1.6-8.fc45	x86_64	X Damage extension library
+libXdmcp	1.1.5-6.fc45	x86_64	X Display Manager Control Protocol library
+libXext	1.3.6-6.fc45	x86_64	X.Org X11 libXext runtime library
+libxfce4ui	4.20.2-4.fc45	x86_64	Commonly used Xfce widgets
+libxfce4util	4.20.1-4.fc45	x86_64	Utility library for the Xfce4 desktop environment
+libxfce4windowing	4.20.7-1.fc45	x86_64	Windowing concept abstraction library for X11 and Wayland
+libXfixes	6.0.1-8.fc45	x86_64	X Fixes library
+libXfont2	2.0.10-1.fc45	x86_64	X.Org X11 libXfont2 runtime library
+libXft	2.3.8-11.fc45	x86_64	X.Org X11 libXft runtime library
+libXi	1.8.4-1.fc45	x86_64	X.Org X11 libXi runtime library
+libXinerama	1.1.5-11.fc45	x86_64	X.Org X11 libXinerama runtime library
+libxkbcommon	1.13.1-4.fc45	x86_64	X.Org X11 XKB parsing library
+libxkbcommon-x11	1.13.1-4.fc45	x86_64	X.Org X11 XKB keymap creation library
+libxkbfile	1.1.3-6.fc45	x86_64	X.Org X11 libxkbfile runtime library
+libxklavier	5.4-32.fc45	x86_64	High-level API for X Keyboard Extension
+libxml2	2.15.4-1.fc45	x86_64	Library providing XML and HTML support
+libxml2_2.13	2.13.9-4.fc45	x86_64	Library providing XML and HTML support
+libxmlb	0.3.30-1.fc45	x86_64	Library for querying compressed XML metadata
+libXmu	1.2.1-6.fc45	x86_64	X.Org X11 libXmu/libXmuu runtime libraries
+libXpm	3.5.19-4.fc45	x86_64	X.Org X11 libXpm runtime library
+libXpresent	1.0.0-29.fc45	x86_64	A Xlib-compatible API for the Present extension
+libXrandr	1.5.4-8.fc45	x86_64	X.Org X11 libXrandr runtime library
+libXrender	0.9.12-5.fc45	x86_64	X.Org X11 libXrender runtime library
+libXres	1.2.2-8.fc45	x86_64	X-Resource extension client library
+libXScrnSaver	1.2.5-2.fc45	x86_64	X.Org X11 libXss runtime library
+libxshmfence	1.3.2-9.fc45	x86_64	X11 shared memory fences
+libxslt	1.1.43-10.fc45	x86_64	Library providing the Gnome XSLT engine
+libXt	1.3.1-5.fc45	x86_64	X.Org X11 libXt runtime library
+libXtst	1.2.5-5.fc45	x86_64	X.Org X11 libXtst runtime library
+libXv	1.0.13-5.fc45	x86_64	X.Org X11 libXv runtime library
+libXvMC	1.0.13-10.fc45	x86_64	X.Org X11 libXvMC runtime library
+libXxf86vm	1.1.6-5.fc45	x86_64	X.Org X11 libXxf86vm runtime library
+libyaml	0.2.5-19.fc45	x86_64	YAML 1.1 parser and emitter written in C
+libytnef	2.1.2-8.fc45	x86_64	TNEF Stream Reader Library
+libyuv	0-0.63.20260213git6067afd.fc45	x86_64	YUV conversion and scaling functionality library
+libzen	0.4.41-11.fc45	x86_64	Shared library for libmediainfo and medianfo*
+libzip	1.12.1-1.fc45	x86_64	C library for reading, creating, and modifying zip archives
+libzstd	1.6.0-1.fc45	x86_64	Zstd shared library
+light-locker	1.9.0-18.fc45	x86_64	Simple session-locker for lightdm
+lightdm	1.33.1-7.fc45	x86_64	A cross-desktop Display Manager
+lightdm-gobject	1.33.1-7.fc45	x86_64	LightDM GObject client library
+lightdm-gtk	2.0.8-17.fc45	x86_64	LightDM GTK Greeter
+lilv-libs	0.28.0-3.fc45	x86_64	Libraries for lilv
+linux-firmware	20261124-1.fc45	noarch	Firmware files used by the Linux kernel
+linux-firmware-whence	20261124-1.fc45	noarch	WHENCE License file
+livesys-scripts	0.9.7-2.fc45	noarch	Scripts for auto-configuring live media during boot
+llhttp	9.4.4-1.fc45	x86_64	Port of http_parser to llparse
+llvm-filesystem	23.1.6-1.fc45	x86_64	Filesystem package that owns the versioned llvm prefix
+llvm-libs	23.1.6-1.fc45	x86_64	LLVM shared libraries
+llvm22-filesystem	22.1.8-2.fc45	x86_64	Filesystem package that owns the versioned llvm prefix
+llvm22-libs	22.1.8-2.fc45	x86_64	LLVM shared libraries
+lmdb-libs	0.9.34-3.fc45	x86_64	Shared libraries for lmdb
+lm_sensors	3.6.0-25.fc45	x86_64	Hardware monitoring tools
+lm_sensors-libs	3.6.0-25.fc45	x86_64	Lm_sensors core libraries
+localsearch	3.12.0-2.fc45	x86_64	Localsearch and metadata extractors
+lockdev	1.0.4-0.55.20111007git.fc45	x86_64	A library for locking devices
+logrotate	3.22.0-6.fc45	x86_64	Rotates, compresses, removes and mails system log files
+lpcnetfreedv	0.5-11.fc45	x86_64	LPCNet for FreeDV
+lrzsz	0.12.20-77.fc45	x86_64	The lrz and lsz modem communications programs
+lsof	4.99.6-2.fc45	x86_64	A utility which lists open files on a Linux/UNIX system
+lttng-ust	2.15.1-4.fc45	x86_64	LTTng Userspace Tracer library
+lua-libs	5.5.1-2.fc45	x86_64	Libraries for lua
+lz4-libs	1.10.0-5.fc45	x86_64	Libaries for lz4
+lzo	2.10-17.fc45	x86_64	Data compression library with very fast (de)compression
+m17n-db	1.8.20-1.fc45	noarch	Multilingualization datafiles for m17n-lib
+m17n-lib	1.8.7-1.fc45	x86_64	Multilingual text library
+madan-fonts	2.000-44.fc45	noarch	Font for Nepali language
+mailcap	2.1.54-11.fc45	noarch	Helper application and MIME type associations for file types
+man-db	2.13.1-4.fc45	x86_64	Tools for searching and reading man pages
+man-pages	6.13-6.fc45	noarch	Linux kernel and C library user-space interface documentation
+mate-desktop-libs	1.28.2-9.fc45	x86_64	Shared libraries for libmate-desktop
+mathjax	2.7.4-25.fc45	noarch	JavaScript library to render math in the browser
+mathjax-ams-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-caligraphic-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-fraktur-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-main-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-math-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-sansserif-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-script-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-size1-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-size2-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-size3-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-size4-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-stixweb-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-typewriter-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-vector-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-winchrome-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mathjax-winie6-fonts	2.7.4-25.fc45	noarch	Fonts used by MathJax to display math in the browser
+mcelog	214-1.fc45	x86_64	Tool to translate x86-64 CPU Machine Check Exception data
+mdadm	4.6-3.fc45	x86_64	The mdadm program controls Linux md devices (software RAID arrays)
+meanwhile	1.1.1-12.fc45	x86_64	Lotus Sametime Community Client library
+memstrack	0.2.5-9.fc45	x86_64	A memory allocation tracer, like a hot spot analyzer for memory allocation
+mesa-compat-libxatracker	25.0.7-9.fc45	x86_64	Mesa XA state tracker
+mesa-dri-drivers	26.3.2-2.fc45	x86_64	Mesa-based DRI drivers
+mesa-filesystem	26.3.2-2.fc45	x86_64	Mesa driver filesystem
+mesa-libEGL	26.3.2-2.fc45	x86_64	Mesa libEGL runtime libraries
+mesa-libgbm	26.3.2-2.fc45	x86_64	Mesa gbm runtime library
+mesa-libGL	26.3.2-2.fc45	x86_64	Mesa libGL runtime libraries
+mesa-libGLU	9.0.3-9.fc45	x86_64	Mesa libGLU library
+mesa-vulkan-drivers	26.3.2-2.fc45	x86_64	Mesa Vulkan drivers
+microcode_ctl	2.1-76.fc45	x86_64	Tool to transform and deploy CPU microcode update for x86
+minicom	2.11.1-2.fc45	x86_64	A text-based modem control and terminal emulation program
+miniupnpc	2.3.3-8.fc45	x86_64	Library and tool to control NAT in UPnP-enabled routers
+mint-y-icons	1.9.8-1.fc45	noarch	The Mint-Y icon theme
+mint-y-theme	2.4.6-1.fc45	noarch	The Mint-Y theme
+mkfontscale	1.2.4-5.fc45	x86_64	Tool to generate legacy X11 font system index files
+mkpasswd	5.6.6-2.fc45	x86_64	Encrypt a password with crypt(3) function using a salt
+mobile-broadband-provider-info	20240407-7.fc45	noarch	Mobile broadband provider database
+ModemManager	1.24.2-5.fc45	x86_64	Mobile broadband modem management service
+ModemManager-glib	1.24.2-5.fc45	x86_64	Libraries for adding ModemManager support to applications that use glib.
+mokutil	0.7.2-7.fc45	x86_64	Tool to manage UEFI Secure Boot MoK Keys
+mousepad	0.7.0-5.fc45	x86_64	Simple text editor for Xfce desktop environment
+mozilla-filesystem	1.9-39.fc45	x86_64	Mozilla filesytem layout
+mpage	2.5.7-25.fc45	x86_64	A tool for printing multiple pages of text on each printed page
+mpdecimal	4.0.1-4.fc45	x86_64	Library for general decimal arithmetic
+mpfr	4.2.2-4.fc45	x86_64	C library for multiple-precision floating-point computations
+mpg123-libs	1.33.6-3.fc45	x86_64	Real time MPEG 1.0/2.0/2.5 audio player/decoder for layers 1, 2 and 3
+msgraph	0.3.5-1.fc45	x86_64	Library to access MS Graph API for Microsoft 365
+mt7xxx-firmware	20261124-1.fc45	noarch	Firmware for Mediatek 7600/7900 series WiFi/Bluetooth adapters
+mtdev	1.1.6-13.fc45	x86_64	Multitouch Protocol Translation Library
+mtools	4.0.50-1.fc45	x86_64	Programs for accessing MS-DOS disks without mounting the disks
+mtr	0.96-2.fc45	x86_64	Network diagnostic tool combining 'traceroute' and 'ping'
+nano	9.2-1.fc45	x86_64	A small text editor
+nano-default-editor	9.2-1.fc45	noarch	Sets GNU nano as the default editor
+ncurses	6.6-3.fc45	x86_64	Ncurses support utilities
+ncurses-base	6.6-3.fc45	noarch	Descriptions of common terminals
+ncurses-libs	6.6-3.fc45	x86_64	Ncurses libraries
+nemo	6.8.5-1.fc45	x86_64	File manager for Cinnamon
+nemo-extensions	6.8.5-1.fc45	x86_64	Nemo extensions library
+nemo-fileroller	6.8.0-3.fc45	x86_64	File Roller extension for Nemo
+nemo-python	6.8.0-3.fc45	x86_64	Python scripting extension for Nemo
+nemo-search-helpers	6.8.5-1.fc45	x86_64	Nemo search helpers
+net-snmp-libs	5.9.5.2-12.fc45	x86_64	The NET-SNMP runtime client libraries
+net-tools	2.0-0.79.20160912git.fc45	x86_64	Basic networking tools
+nettle	4.0-5.fc45	x86_64	A low-level cryptographic library
+nettle3.10	3.10.1-7.fc45	x86_64	Compatibility version of the Nettle library
+network-manager-applet	1.36.0-8.fc45	x86_64	A network control and status applet for NetworkManager
+NetworkManager	1.58.1-4.fc45	x86_64	Network connection manager and user applications
+NetworkManager-adsl	1.58.1-4.fc45	x86_64	ADSL device plugin for NetworkManager
+NetworkManager-bluetooth	1.58.1-4.fc45	x86_64	Bluetooth device plugin for NetworkManager
+NetworkManager-iodine	1.2.0-29.fc45	x86_64	NetworkManager VPN plugin for iodine
+NetworkManager-iodine-gnome	1.2.0-29.fc45	x86_64	NetworkManager VPN plugin for iodine - GNOME files
+NetworkManager-l2tp	1.52.6-1.fc45	x86_64	NetworkManager VPN plugin for L2TP and L2TP/IPsec
+NetworkManager-l2tp-gnome	1.52.6-1.fc45	x86_64	NetworkManager VPN plugin for L2TP and L2TP/IPsec - GNOME files
+NetworkManager-libnm	1.58.1-4.fc45	x86_64	Libraries for adding NetworkManager support to applications.
+NetworkManager-libreswan	1.2.30-4.fc45	x86_64	NetworkManager VPN plug-in for IPsec VPN
+NetworkManager-libreswan-gnome	1.2.30-4.fc45	x86_64	NetworkManager VPN plugin for libreswan - GNOME files
+NetworkManager-openconnect	1.2.10-14.fc45	x86_64	NetworkManager VPN plugin for openconnect
+NetworkManager-openconnect-gnome	1.2.10-14.fc45	x86_64	NetworkManager VPN plugin for OpenConnect - GNOME files
+NetworkManager-openvpn	1.12.5-5.fc45	x86_64	NetworkManager VPN plugin for OpenVPN
+NetworkManager-openvpn-gnome	1.12.5-5.fc45	x86_64	NetworkManager VPN plugin for OpenVPN - GNOME files
+NetworkManager-ppp	1.58.1-4.fc45	x86_64	PPP plugin for NetworkManager
+NetworkManager-ssh	1.4.6-1.fc45	x86_64	NetworkManager VPN plugin for SSH
+NetworkManager-ssh-gnome	1.4.6-1.fc45	x86_64	NetworkManager VPN plugin for SSH - GNOME files
+NetworkManager-ssh-selinux	1.4.6-1.fc45	x86_64	NetworkManager-ssh selinux policy module
+NetworkManager-strongswan	1.6.0-13.fc45	x86_64	NetworkManager strongSwan IPSec VPN plug-in
+NetworkManager-strongswan-gnome	1.6.0-13.fc45	x86_64	NetworkManager VPN plugin for strongswan - GNOME files
+NetworkManager-wifi	1.58.1-4.fc45	x86_64	Wifi plugin for NetworkManager
+NetworkManager-wwan	1.58.1-4.fc45	x86_64	Mobile broadband device plugin for NetworkManager
+nfs-client-utils	2.9.2-1.rc1.fc45.1	x86_64	NFS client utilities
+nfs-common-utils	2.9.2-1.rc1.fc45.1	x86_64	Common NFS utilities
+nfs-utils	2.9.2-1.rc1.fc45.1	x86_64	NFS utilities and supporting clients and daemons for the kernel NFS server
+nfsv3-client-utils	2.9.2-1.rc1.fc45.1	x86_64	NFSv3 client utilities
+nfsv4-client-utils	2.9.2-1.rc1.fc45.1	x86_64	NFSv4 client utilities
+nftables	1.1.6-4.fc45	x86_64	Netfilter Tables userspace utilities
+nftables-services	1.1.6-4.fc45	noarch	Systemd service for nftables
+ngtcp2	1.22.1-3.fc45	x86_64	Implementation of RFC 9000 QUIC protocol
+ngtcp2-crypto-gnutls	1.22.1-3.fc45	x86_64	The ngtcp2 GnuTLS crypto provider
+ngtcp2-crypto-ossl	1.22.1-3.fc45	x86_64	The ngtcp2 dependency for OpenSSL
+nilfs-utils	2.2.11-9.fc45	x86_64	Utilities for managing NILFS v2 filesystems
+nm-connection-editor	1.36.0-8.fc45	x86_64	A network connection configuration editor for NetworkManager
+nm-connection-editor-desktop	1.36.0-8.fc45	x86_64	The desktop file for nm-connection-editor
+nmap-ncat	7.92-12.fc45	x86_64	Nmap's Netcat replacement
+noopenh264	2.6.0-5.fc45	x86_64	Fake implementation of the OpenH264 library
+npth	1.8-5.fc45	x86_64	The New GNU Portable Threads library
+nspr	4.41.0-2.fc45	x86_64	Netscape Portable Runtime
+nss	3.135.0-1.fc45	x86_64	Network Security Services
+nss-mdns	0.15.1-29.fc45	x86_64	glibc plugin for .local name resolution
+nss-softokn	3.135.0-1.fc45	x86_64	Network Security Services Softoken Module
+nss-softokn-freebl	3.135.0-1.fc45	x86_64	Freebl library for the Network Security Services
+nss-sysinit	3.135.0-1.fc45	x86_64	System NSS Initialization
+nss-tools	3.135.0-1.fc45	x86_64	Tools for the Network Security Services
+nss-util	3.135.0-1.fc45	x86_64	Network Security Services Utilities Library
+ntfs-3g	2026.2.25-3.fc45	x86_64	Linux NTFS userspace driver
+ntfs-3g-libs	2026.2.25-3.fc45	x86_64	Runtime libraries for ntfs-3g
+ntfs-3g-system-compression	1.1-3.fc45	x86_64	NTFS-3G plugin for reading "system compressed" files
+ntfsprogs	2026.2.25-3.fc45	x86_64	NTFS filesystem libraries and utilities
+numactl-libs	2.0.19-5.fc45	x86_64	libnuma libraries
+nvidia-gpu-firmware	20261124-1.fc45	noarch	Firmware for NVIDIA GPUs
+nxpwireless-firmware	20261124-1.fc45	noarch	Firmware for NXP WiFi/Bluetooth/UWB adapters
+ocfs2-tools	1.8.9-3.fc45	x86_64	Tools for managing the Oracle Cluster Filesystem 2
+oniguruma	6.9.10-5.fc45	x86_64	Regular expressions library
+oo7-daemon	0.7.3-4.fc45	x86_64	oo7 daemon
+oo7-portal	0.7.3-4.fc45	x86_64	oo7 Portal
+open-sans-fonts	1.10-26.fc45	noarch	Open Sans is a humanist sans-serif typeface designed by Steve Matteson
+open-vm-tools	13.1.10-2.fc45	x86_64	Open Virtual Machine Tools for virtual machines hosted on VMware
+open-vm-tools-desktop	13.1.10-2.fc45	x86_64	User experience components for Open Virtual Machine Tools
+openal-soft	1.24.2-10.fc45	x86_64	Software implementation of the OpenAL 3D audio API
+openapv-libs	1.1.3.0-1.fc45	x86_64	Shared libraries for openapv
+openconnect	9.21-3.fc45	x86_64	Open multi-protocol SSL VPN client
+opencore-amr	0.1.6-11.fc45	x86_64	OpenCORE Adaptive Multi Rate Narrowband and Wideband speech lib
+openexr-libs	3.4.13-2.fc45	x86_64	OpenEXR Libraries
+openjpeg	2.5.4-5.fc45	x86_64	C-Library for JPEG 2000
+openldap	2.6.16-1.fc45	x86_64	LDAP support libraries
+openpace	1.1.4-4.fc45	x86_64	Cryptographic library for EAC version 2
+openpgm	5.3.128-7.fc45	x86_64	An implementation of the PGM reliable multicast protocol
+opensc	0.27.1-12.fc45	x86_64	Smart card library and applications
+opensc-libs	0.27.1-12.fc45	x86_64	OpenSC libraries
+openssh	10.6p1-1.fc45	x86_64	An open source implementation of SSH protocol version 2
+openssh-askpass	10.6p1-1.fc45	x86_64	A passphrase dialog for OpenSSH and X
+openssh-clients	10.6p1-1.fc45	x86_64	An open source SSH client applications
+openssh-server	10.6p1-1.fc45	x86_64	An open source SSH server daemon
+openssl-libs	4.0.4-1.fc45	x86_64	A general purpose cryptography library with TLS implementation
+openvpn	2.7.10-1.fc45	x86_64	A full-featured TLS VPN solution
+opus	1.6-3.fc45	x86_64	An audio codec for use in low-delay speech and audio communication
+opus-tools	0.2-21.fc45	x86_64	A set of tools for the opus audio codec
+opusfile	0.12-20.fc45	x86_64	A high-level API for decoding and seeking within .opus files
+orc	0.4.41-4.fc45	x86_64	The Oil Run-time Compiler
+orca	51.2-1.fc45	noarch	Assistive technology for people with visual impairments
+os-prober	1.81-13.fc45	x86_64	Probes disks on the system for installed operating systems
+osinfo-db	20251212-2.fc45	noarch	osinfo database files
+osinfo-db-tools	1.12.0-10.fc45	x86_64	Tools for managing the osinfo database
+p11-kit	0.26.6-1.fc45	x86_64	Library for loading and sharing PKCS#11 modules
+p11-kit-trust	0.26.6-1.fc45	x86_64	System trust module from p11-kit
+PackageKit	1.4.1-2.fc45	x86_64	Package management service
+PackageKit-glib	1.4.1-2.fc45	x86_64	GLib libraries for accessing PackageKit
+PackageKit-gstreamer-plugin	1.4.1-2.fc45	x86_64	Install GStreamer codecs using PackageKit
+paktype-naskh-basic-fonts	7.0-5.20231228.fc45	noarch	Fonts for Arabic, Farsi, Urdu and Sindhi from PakType
+pam	1.7.2-4.fc45	x86_64	An extensible library which provides authentication for applications
+pam-libs	1.7.2-4.fc45	x86_64	Shared libraries of the PAM package
+pam_oo7	0.7.3-4.fc45	x86_64	oo7 PAM module
+pam_passwdqc	2.0.3-10.fc45	x86_64	Pluggable passphrase quality checker
+pango	1.58.3-1.fc45	x86_64	System for layout and rendering of internationalized text
+pangomm	2.46.5-1.fc45	x86_64	C++ interface for Pango
+pangomm2.48	2.56.2-3.fc45	x86_64	C++ interface for Pango
+paps	0.8.0-20.fc45	x86_64	Plain Text to PostScript converter
+parole	4.18.2-6.fc45	x86_64	Media player for the Xfce desktop
+parted	3.7.13-1.fc45	x86_64	The GNU disk partition manipulation program
+passim	0.1.13-1.fc45	x86_64	Local caching server
+passim-libs	0.1.13-1.fc45	x86_64	Local caching server library
+passwdqc	2.0.3-10.fc45	x86_64	A password/passphrase strength checking and policy enforcement toolset
+passwdqc-utils	2.0.3-10.fc45	x86_64	Password quality checker utilities
+pavucontrol	6.2-2.fc45	x86_64	Volume control for PulseAudio
+pcaudiolib	1.1-20.fc45	x86_64	Portable C Audio Library
+pciutils	3.15.0-2.fc45	x86_64	PCI bus related utilities
+pciutils-libs	3.15.0-2.fc45	x86_64	Linux PCI library
+pcre2	10.49-1.fc45	x86_64	Perl-compatible regular expression library
+pcre2-syntax	10.49-1.fc45	noarch	Documentation for PCRE2 regular expressions
+pcre2-utf16	10.49-1.fc45	x86_64	UTF-16 variant of PCRE2
+pcre2-utf32	10.49-1.fc45	x86_64	UTF-32 variant of PCRE2
+pcsc-lite	2.5.5-1.fc45	x86_64	PC/SC Lite smart card framework and applications
+pcsc-lite-ccid	1.8.4-1.fc45	x86_64	Generic USB CCID smart card reader driver
+pcsc-lite-libs	2.5.5-1.fc45	x86_64	PC/SC Lite libraries
+pdfio	1.6.5-1.fc45	x86_64	C library for PDF I/O
+perl-AutoLoader	5.74-527.fc45	noarch	Load subroutines only on demand
+perl-B	1.92-527.fc45	x86_64	Perl compiler backend
+perl-base	2.27-527.fc45	noarch	Establish an ISA relationship with base classes at compile time
+perl-Carp	1.54-527.fc45	noarch	Alternative warn and die for modules
+perl-Class-Struct	0.68-527.fc45	noarch	Declare struct-like data types as Perl classes
+perl-constant	1.33-528.fc45	noarch	Perl pragma to declare constants
+perl-Data-Dumper	2.192-528.fc45	x86_64	Stringify perl data structures, suitable for printing and eval
+perl-Digest	1.20-527.fc45	noarch	Modules that calculate message digests
+perl-Digest-MD5	2.59-527.fc45	x86_64	Perl interface to the MD5 algorithm
+perl-DynaLoader	1.57-527.fc45	x86_64	Dynamically load C libraries into Perl code
+perl-Encode	3.24-527.fc45	x86_64	Character encodings in Perl
+perl-Errno	1.39-527.fc45	x86_64	System errno constants
+perl-Exporter	5.79-527.fc45	noarch	Implements default import method for modules
+perl-Fcntl	1.20-527.fc45	x86_64	File operation options
+perl-File-Basename	2.86-527.fc45	noarch	Parse file paths into directory, file name, and suffix
+perl-File-Path	2.23-1.fc45	noarch	Create or remove directory trees
+perl-File-stat	1.15-527.fc45	noarch	By-name interface to Perl built-in stat functions
+perl-File-Temp	0.231.200-527.fc45	noarch	Return name and handle of a temporary file safely
+perl-FileHandle	2.05-527.fc45	noarch	Object methods for file handles
+perl-Getopt-Long	2.58-527.fc45	noarch	Extended processing of command line options
+perl-Getopt-Std	1.15-527.fc45	noarch	Process single-character switches with switch clustering
+perl-HTTP-Tiny	0.096-528.fc45	noarch	Small, simple, correct HTTP/1.1 client
+perl-if	0.61.000-527.fc45	noarch	Use a Perl module if a condition holds
+perl-interpreter	5.44.0-527.fc45	x86_64	Standalone executable Perl interpreter
+perl-IO	1.56-527.fc45	x86_64	Perl input/output modules
+perl-IO-Socket-IP	0.44-527.fc45	noarch	Drop-in replacement for IO::Socket::INET supporting both IPv4 and IPv6
+perl-IO-Socket-SSL	2.099-2.fc45	noarch	Perl library for transparent SSL
+perl-IPC-Open3	1.24-527.fc45	noarch	Open a process for reading, writing, and error handling
+perl-libnet	3.18-1.fc45	noarch	Perl clients for various network protocols
+perl-libs	5.44.0-527.fc45	x86_64	The libraries for the perl run-time
+perl-locale	1.13-527.fc45	noarch	Pragma to use or avoid POSIX locales for built-in operations
+perl-MIME-Base32	1.303-26.fc45	noarch	Base32 encoder / decoder
+perl-MIME-Base64	3.16-527.fc45	x86_64	Encoding and decoding of Base64 and quoted-printable strings
+perl-mro	1.30-527.fc45	x86_64	Method resolution order
+perl-NDBM_File	1.18-527.fc45	x86_64	Tied access to ndbm files
+perl-Net-SSLeay	1.96-5.fc45	x86_64	Perl extension for using OpenSSL
+perl-overload	1.40-527.fc45	noarch	Overloading Perl operations
+perl-overloading	0.03-527.fc45	noarch	Perl pragma to lexically control overloading
+perl-parent	0.244-527.fc45	noarch	Establish an ISA relationship with base classes at compile time
+perl-PathTools	3.95-527.fc45	x86_64	PathTools Perl module (Cwd, File::Spec)
+perl-Pod-Escapes	1.07-527.fc45	noarch	Resolve POD escape sequences
+perl-Pod-Perldoc	3.28.01-527.fc45	noarch	Look up Perl documentation in Pod format
+perl-Pod-Simple	3.48-527.fc45	noarch	Framework for parsing POD documentation
+perl-Pod-Usage	2.05-527.fc45	noarch	Print a usage message from embedded POD documentation
+perl-podlators	6.1.1-1.fc45	noarch	Format POD source into various output formats
+perl-POSIX	2.26-527.fc45	x86_64	Perl interface to IEEE Std 1003.1
+perl-Scalar-List-Utils	1.70-527.fc45	x86_64	A selection of general-utility scalar and list subroutines
+perl-SelectSaver	1.03-527.fc45	noarch	Save and restore selected file handle
+perl-Socket	2.043-1.fc45	x86_64	Networking constants and support functions
+perl-Storable	3.41-527.fc45	x86_64	Persistence for Perl data structures
+perl-Symbol	1.09-527.fc45	noarch	Manipulate Perl symbols and their names
+perl-Term-ANSIColor	5.01-527.fc45	noarch	Color screen output using ANSI escape sequences
+perl-Term-Cap	1.18-527.fc45	noarch	Perl termcap interface
+perl-Text-ParseWords	3.31-527.fc45	noarch	Parse text into an array of tokens or array of arrays
+perl-Text-Tabs+Wrap	2024.001-527.fc45	noarch	Expand tabs and do simple line wrapping
+perl-Time-HiRes	1.9780-527.fc45	x86_64	High resolution alarm, sleep, gettimeofday, interval timers
+perl-Time-Local	1.350-527.fc45	noarch	Efficiently compute time from local and GMT time
+perl-Unicode-Normalize	1.32-527.fc45	x86_64	Unicode Normalization Forms
+perl-URI	5.40-1.fc45	noarch	A Perl module implementing URI parsing and manipulation
+perl-vars	1.05-527.fc45	noarch	Perl pragma to predeclare global variable names
+picom	13-2.fc45	x86_64	Lightweight compositor for X11
+pidgin	2.14.14-6.fc45	x86_64	A Gtk+ based multiprotocol instant messaging client
+pilot-link-libs	0.12.5-69.fc45	x86_64	PalmPilot libraries
+pinentry	1.3.3-2.fc45	x86_64	Collection of simple PIN or passphrase entry dialogs
+pinentry-gnome3	1.3.3-2.fc45	x86_64	Passphrase/PIN entry dialog for GNOME 3
+pinfo	0.6.13-11.fc45	x86_64	An info file viewer
+pipewire	1.6.12-1.fc45	x86_64	Media Sharing Server
+pipewire-alsa	1.6.12-1.fc45	x86_64	PipeWire media server ALSA support
+pipewire-config-raop	1.6.12-1.fc45	x86_64	PipeWire configuration enabling the raop module
+pipewire-gstreamer	1.6.12-1.fc45	x86_64	GStreamer elements for PipeWire
+pipewire-jack-audio-connection-kit	1.6.12-1.fc45	x86_64	PipeWire JACK implementation
+pipewire-jack-audio-connection-kit-libs	1.6.12-1.fc45	x86_64	PipeWire JACK implementation libraries
+pipewire-libs	1.6.12-1.fc45	x86_64	Libraries for PipeWire clients
+pipewire-plugin-libcamera	1.6.12-1.fc45	x86_64	PipeWire media server libcamera support
+pipewire-pulseaudio	1.6.12-1.fc45	x86_64	PipeWire PulseAudio implementation
+pipewire-utils	1.6.12-1.fc45	x86_64	PipeWire media server utilities
+pixman	0.46.2-4.fc45	x86_64	Pixel manipulation library
+pkcs11-helper	1.30.0-8.fc45	x86_64	A library for using PKCS#11 providers
+pkcs11-provider	1.3.0-1.fc45	x86_64	A PKCS#11 provider for OpenSSL 3.0+
+pkgconf	2.5.1-2.fc45	x86_64	Package compiler and linker metadata toolkit
+pkgconf-m4	2.5.1-2.fc45	noarch	m4 macros for pkgconf
+pkgconf-pkg-config	2.5.1-2.fc45	x86_64	pkgconf shim to provide /usr/bin/pkg-config
+plocate	1.1.25-4.fc45	x86_64	Much faster locate
+plymouth	26.134.222-6.fc45	x86_64	Graphical Boot Animation and Logger
+plymouth-core-libs	26.134.222-6.fc45	x86_64	Plymouth core libraries
+plymouth-graphics-libs	26.134.222-6.fc45	x86_64	Plymouth graphics libraries
+plymouth-plugin-label	26.134.222-6.fc45	x86_64	Plymouth label plugin
+plymouth-plugin-script	26.134.222-6.fc45	x86_64	Plymouth "script" plugin
+plymouth-plugin-two-step	26.134.222-6.fc45	x86_64	Plymouth "two-step" plugin
+plymouth-scripts	26.134.222-6.fc45	x86_64	Plymouth related scripts
+plymouth-system-theme	26.134.222-6.fc45	x86_64	Plymouth default theme
+plymouth-theme-spinner	26.134.222-6.fc45	x86_64	Plymouth "Spinner" theme
+policycoreutils	3.11-2.fc45	x86_64	SELinux policy core utilities
+policycoreutils-python-utils	3.11-2.fc45	noarch	SELinux policy core python utilities
+polkit	127-5.fc45	x86_64	An authorization framework
+polkit-libs	127-5.fc45	x86_64	Libraries for polkit
+polkit-pkla-compat	0.1-33.fc45	x86_64	Rules for polkit to add compatibility with pklocalauthority
+polkit-qt6-1	0.201.1-2.fc45	x86_64	PolicyKit Qt6 bindings
+poppler	26.08.0-2.fc45	x86_64	PDF rendering library
+poppler-data	0.4.11-12.fc45	noarch	Encoding files for use with poppler
+poppler-glib	26.08.0-2.fc45	x86_64	Glib wrapper for poppler
+poppler-utils	26.08.0-2.fc45	x86_64	Command line utilities for converting PDF files
+popt	1.19-11.fc45	x86_64	C library for parsing command line parameters
+portaudio	19.7.0-4.fc45	x86_64	Free, cross platform, open-source, audio I/O library
+power-profiles-daemon	0.30-4.fc45	x86_64	Makes power profiles handling available over D-Bus
+ppp	2.5.3-4.fc45	x86_64	The Point-to-Point Protocol daemon
+prefixdevname	0.2.0-9.fc45	x86_64	Udev helper utility that provides network interface naming using user defined prefix
+procps-ng	4.0.6-2.fc45	x86_64	System and process monitoring utilities
+protobuf	33.5-7.fc45	x86_64	Protocol Buffers - Google's data interchange format
+protobuf-cpp	6.33.5-7.fc45	x86_64	Protocol Buffers C++ libraries
+protobuf3-c	1.5.2-52.fc45	x86_64	C bindings for Google's Protocol Buffers
+psacct	6.6.4-27.fc45	x86_64	Utilities for monitoring process activities
+psmisc	23.7-9.fc45	x86_64	Utilities for managing processes on your system
+publicsuffix-list-dafsa	20261213-1.fc45	noarch	Cross-vendor public domain suffix database in DAFSA form
+pulseaudio-libs	17.0-11.fc45	x86_64	Libraries for PulseAudio clients
+pulseaudio-libs-glib2	17.0-11.fc45	x86_64	GLIB 2.x bindings for PulseAudio clients
+pulseaudio-utils	17.0-11.fc45	x86_64	PulseAudio sound server utilities
+python-pip-wheel	26.1.2-5.fc45	noarch	The pip wheel
+python-unversioned-command	3.15.3-1.fc45	noarch	The "python" command that runs Python 3
+python3	3.15.3-1.fc45	x86_64	Python 3.15 interpreter
+python3-abrt	2.17.10-1.fc45	x86_64	ABRT Python 3 API
+python3-abrt-addon	2.17.10-1.fc45	noarch	abrt's addon for catching and analyzing Python 3 exceptions
+python3-anyio	4.16.0-1.fc45	noarch	Compatibility layer for multiple asynchronous event loop implementations
+python3-audit	4.2.2-2.fc45	x86_64	Python3 bindings for libaudit
+python3-augeas	1.2.0-10.fc45	x86_64	Python 3 bindings to augeas
+python3-beautifulsoup4	4.15.0-2.fc45	noarch	HTML/XML parser for quick-turnaround applications like screen-scraping
+python3-brlapi	0.8.8-9.fc45	x86_64	Python 3 binding for BrlAPI
+python3-cairo	1.28.0-8.fc45	x86_64	Python 3 bindings for the cairo library
+python3-certifi	2026.01.04-3.fc45	noarch	Python package for providing Mozilla's CA Bundle
+python3-cffi	2.1.1-1.fc45	x86_64	Foreign Function Interface for Python to call C code
+python3-charset-normalizer	3.4.9-2.fc45	noarch	The Real First Universal Charset Detector
+python3-cups	2.0.4-12.fc45	x86_64	Python3 bindings for CUPS API, known as pycups.
+python3-dasbus	1.7-16.fc45	noarch	DBus library in Python 3
+python3-dbus	1.5.1-1.fc45	x86_64	D-Bus bindings for python3
+python3-distro	1.9.0-13.fc45	noarch	Linux Distribution - a Linux OS platform information API
+python3-dnf	4.25.0-1.fc45	noarch	Python 3 interface to DNF
+python3-enchant	3.3.0-4.fc45	noarch	Python 3 bindings for Enchant spellchecking library
+python3-file-magic	5.48-3.fc45	noarch	Python 3 bindings for the libmagic API
+python3-firewall	2.5.2-1.fc45	noarch	Python3 bindings for firewalld
+python3-gobject	3.58.1-6.fc45	x86_64	Python 3 bindings for GObject Introspection
+python3-gobject-base	3.58.1-6.fc45	x86_64	Python 3 bindings for GObject Introspection base package
+python3-h11	0.16.0-8.fc45	noarch	A pure-Python, bring-your-own-I/O implementation of HTTP/1.1
+python3-hawkey	0.77.0-1.fc45	x86_64	Python 3 bindings for the hawkey library
+python3-html2text	2025.4.15-8.fc45	noarch	Convert HTML to Markdown-formatted text
+python3-html5lib	1.1-39.fc45	noarch	A python based HTML parser/tokenizer
+python3-httpcore	1.0.9-9.fc45	noarch	Minimal low-level HTTP client
+python3-httpx	0.28.1-14.fc45	noarch	Next-generation HTTP client for Python
+python3-humanize	4.16.0-2.fc45	noarch	Turns dates in to human readable format, e.g '3 minutes ago'
+python3-ibus	1.5.35-2.fc45	x86_64	Python 3 GObject Introspection overrides for IBus
+python3-idna	3.18-2.fc45	noarch	Internationalized Domain Names in Applications (IDNA)
+python3-langtable	0.0.72-1.fc45	noarch	Python module to query the langtable-data
+python3-libcomps	0.1.25-1.fc45	x86_64	Python 3 bindings for libcomps library
+python3-libdnf	0.77.0-1.fc45	x86_64	Python 3 bindings for the libdnf library
+python3-libreport	2.17.15-14.fc45	x86_64	Python 3 bindings for report-libs
+python3-libs	3.15.3-1.fc45	x86_64	Python runtime libraries
+python3-libselinux	3.11-5.fc45	x86_64	SELinux python 3 bindings for libselinux
+python3-libsemanage	3.11-4.fc45	x86_64	semanage python 3 bindings for libsemanage
+python3-louis	3.33.0-9.fc45	noarch	Python 3 language bindings for liblouis
+python3-lxml	6.1.1-7.fc45	x86_64	XML processing library combining libxml2/libxslt with the ElementTree API
+python3-nftables	1.1.6-4.fc45	noarch	Python module providing an interface to libnftables
+python3-olefile	0.47-15.fc45	noarch	Python package to parse, read and write Microsoft OLE2 files
+python3-packaging	26.2-4.fc45	noarch	Core utilities for Python packages
+python3-pexpect	4.9.0-19.fc45	noarch	Unicode-aware Pure Python Expect-like module
+python3-pillow	12.3.0-8.fc45	x86_64	Python 3 image processing library
+python3-policycoreutils	3.11-2.fc45	noarch	SELinux policy core python3 interfaces
+python3-psutil	7.2.2-10.fc45	x86_64	A process and system utilities module for Python
+python3-ptyprocess	0.7.0-17.fc45	noarch	Run a subprocess in a pseudo terminal
+python3-pyatspi	2.58.2-6.fc45	noarch	Python3 bindings for at-spi
+python3-pyaudio	0.2.13-14.fc45	x86_64	Python bindings for PortAudio
+python3-pycparser	3.00-4.fc45	noarch	C parser and AST generator written in Python
+python3-pysocks	1.7.1-35.fc45	noarch	A Python SOCKS client module
+python3-pyxdg	0.28-4.fc45	noarch	Python3 library to access freedesktop.org standards
+python3-pyyaml	6.0.3-6.fc45	x86_64	YAML parser and emitter for Python
+python3-rapidfuzz	3.14.5-4.fc45	x86_64	Rapid fuzzy string matching in Python and C++ using the Levenshtein Distance
+python3-regex	2026.9.10-1.fc45	x86_64	Alternative regular expression module, to replace re
+python3-requests	2.34.2-2.fc45	noarch	HTTP library, written in Python, for human beings
+python3-rpm	6.1.0-1.fc45	x86_64	Python 3 bindings for apps which will manipulate RPM packages
+python3-satyr	0.43-13.fc45	x86_64	Python 3 bindings for satyr
+python3-setools	4.7.1-1.fc45	x86_64	Policy analysis tools for SELinux
+python3-six	1.17.0-10.fc45	noarch	Python 2 and 3 compatibility utilities
+python3-soupsieve	4.1.5-1.fc45	noarch	CSS selector library
+python3-speechd	0.12.1-9.fc45	x86_64	Python 3 Client API for speech-dispatcher
+python3-systemd	236-5.fc45	x86_64	Python module wrapping libsystemd functionality
+python3-typing-extensions	4.16.0-4.fc45	noarch	Backported and Experimental Type Hints for Python
+python3-unbound	1.26.3-1.fc45	x86_64	Python 3 modules and extensions for unbound
+python3-urllib3	2.8.1-1.fc45	noarch	HTTP library with thread-safe connection pooling, file post, and more
+python3-urllib3+socks	2.8.1-1.fc45	noarch	Metapackage for python3-urllib3: socks extras
+python3-webencodings	0.5.1-35.fc45	noarch	Documentation for python-webencodings
+python3-xapps-overrides	3.4.3-1.fc45	x86_64	Python3.15 files for xapps
+python3-xlrd	2.0.1-29.fc45	noarch	Library to extract data from Microsoft Excel (TM) spreadsheet files
+qcom-wwan-firmware	20261124-1.fc45	noarch	Firmware for Qualcomm Wireless WAN modems
+qemu-guest-agent	11.1.3-1.fc45	x86_64	QEMU guest agent
+qrencode-libs	4.1.1-13.fc45	x86_64	QR Code encoding library - Shared libraries
+qt6-filesystem	6.12.1-1.fc45	x86_64	Filesystem for Qt6 packages
+qt6-qtbase	6.12.1-1.fc45	x86_64	Qt6 - QtBase components
+qt6-qtbase-common	6.12.1-1.fc45	noarch	Common files for Qt6
+qt6-qtbase-gui	6.12.1-1.fc45	x86_64	Qt6 GUI-related libraries
+qt6-qtdeclarative	6.12.1-1.fc45	x86_64	Qt6 - QtDeclarative component
+qt6-qtsvg	6.12.1-1.fc45	x86_64	Qt6 - Support for rendering and displaying SVG
+qt6-qttranslations	6.12.1-1.fc45	noarch	Qt6 - QtTranslations module
+quota	4.11-4.fc45	x86_64	System administration tools for monitoring users' disk usage
+quota-nls	4.11-4.fc45	noarch	Gettext catalogs for disk quota tools
+rav1e-libs	0.8.1-4.fc45	x86_64	Library files for rav1e
+rdma-core-common	64.0-3.fc45	noarch	Common files for all subpackages of rdma-core
+readline	8.3-6.fc45	x86_64	A library for editing typed command lines
+realmd	0.17.1-21.fc45	x86_64	Kerberos realm enrollment service
+realtek-firmware	20261124-1.fc45	noarch	Firmware for Realtek WiFi/Bluetooth adapters
+redhat-menus	12.0.2-42.fc45	noarch	Configuration and data files for the desktop menus
+redhat-systemd-presets	102-4.fc45	noarch	Red Hat family systemd presets
+redhat-systemd-presets-common	102-4.fc45	noarch	Common systemd presets for the Red Hat family
+rest	0.10.2-13.fc45	x86_64	A library for access to RESTful web services
+ristretto	0.14.0-5.fc45	x86_64	Image-viewer for the Xfce desktop environment
+rit-meera-new-fonts	1.6.2-6.fc45	noarch	OpenType sans-serif font for Malayalam traditional script
+rit-rachana-fonts	1.5.2-6.fc45	noarch	OpenType font for Malayalam traditional script
+rootfiles	9.0-8.fc45	noarch	Basic required files for the root user's directory
+rpcbind	1.3.1-0.fc45	x86_64	Universal Addresses to RPC Program Number Mapper
+rpm	6.1.0-1.fc45	x86_64	The RPM package management system
+rpm-build-libs	6.1.0-1.fc45	x86_64	Libraries for building RPM packages
+rpm-libs	6.1.0-1.fc45	x86_64	Libraries for manipulating RPM packages
+rpm-plugin-audit	6.1.0-1.fc45	x86_64	Rpm plugin for logging audit events on package operations
+rpm-plugin-selinux	6.1.0-1.fc45	x86_64	Rpm plugin for SELinux functionality
+rpm-plugin-systemd-inhibit	6.1.0-1.fc45	x86_64	Rpm plugin for systemd inhibit functionality
+rpm-sequoia	1.10.3-2.fc45	x86_64	Implementation of the RPM PGP interface using Sequoia
+rpm-sign-libs	6.1.0-1.fc45	x86_64	Libraries for signing RPM packages
+rsync	3.5.2-2.fc45	x86_64	A program for synchronizing files over a network
+rsyslog	8.2604.0-4.fc45	x86_64	Enhanced system logging and kernel message trapping daemon
+rtkit	0.14-2.fc45	x86_64	Realtime Policy and Watchdog Daemon
+rubberband-libs	4.0.0-6.fc45	x86_64	Audio time-stretching and pitch-shifting library
+samba-client	4.25.3-1.fc45	x86_64	Samba client programs
+samba-client-libs	4.25.3-1.fc45	x86_64	Samba client libraries
+samba-common	4.25.3-1.fc45	noarch	Files used by both Samba servers and clients
+samba-core-libs	4.25.3-1.fc45	x86_64	Samba core libraries
+samba-ndr-libs	4.25.3-1.fc45	x86_64	Samba NDR libraries
+sane-airscan	0.99.38-1.fc45	x86_64	SANE backend for AirScan (eSCL) and WSD document scanners
+sane-backends	1.4.0-9.fc45	x86_64	Scanner access software
+sane-backends-drivers-cameras	1.4.0-9.fc45	x86_64	Scanner backend drivers for digital cameras
+sane-backends-drivers-scanners	1.4.0-9.fc45	x86_64	SANE backend drivers for scanners
+sane-backends-libs	1.4.0-9.fc45	x86_64	SANE libraries
+satyr	0.43-13.fc45	x86_64	Tools to create anonymous, machine-friendly problem reports
+scx-scheds	1.1.5-1.fc45	x86_64	Sched_ext Schedulers and Tools
+scx-tools-git	1.2.0.20261126.1.git.ab63397-1.fc45	x86_64	Sched_ext Tools
+sdbus-cpp	2.3.1-3.fc45	x86_64	High-level C++ D-Bus library
+sdl2-compat	2.32.76-1.fc45	x86_64	SDL 2.0 runtime compatibility library using SDL 3.0
+SDL3	3.4.22-1.fc45	x86_64	Cross-platform multimedia library
+seahorse	47.0.1-12.fc45	x86_64	A GNOME application for managing encryption keys
+sed	4.10-2.fc45	x86_64	A GNU stream text editor
+selinux-policy	45.33-1.fc45	noarch	SELinux policy configuration
+selinux-policy-targeted	45.33-1.fc45	noarch	SELinux targeted policy
+serd	0.32.10-2.fc45	x86_64	A lightweight C library for RDF syntax
+setup	2.15.1-2.fc45	noarch	A set of system configuration and setup files
+setxkbmap	1.3.5-7.fc45	x86_64	X11 keymap client
+shadow-utils	4.20.5-1.fc45	x86_64	Utilities for managing accounts and shadow password files
+shared-mime-info	2.5.1-3.fc45	x86_64	Shared MIME information database
+shim-x64	16.1-7	x86_64	First-stage UEFI bootloader
+sil-padauk-fonts	3.003-22.fc45	noarch	A font for Burmese and the Myanmar script
+simdutf	7.2.1-3.fc44	x86_64	Unicode validation and transcoding at billions of characters per second
+slang	2.3.3-10.fc45	x86_64	Shared library for the S-Lang extension language
+smartmontools	7.5-11.fc45	x86_64	Tools for monitoring SMART capable hard disks
+smartmontools-selinux	7.5-11.fc45	noarch	SELinux policies for smartmontools
+snappy	1.2.2-6.fc45	x86_64	Fast compression and decompression library
+sord	0.16.22-2.fc45	x86_64	A lightweight Resource Description Framework (RDF) C library
+sos	4.12.1-1.fc45	noarch	A set of tools to gather troubleshooting information from a system
+sound-theme-freedesktop	0.8-34.fc45	noarch	freedesktop.org sound theme
+soundtouch	2.4.0-4.fc45	x86_64	Audio Processing library for changing Tempo, Pitch and Playback Rates
+source-highlight	3.1.9-28.fc45	x86_64	Produces a document with syntax highlighting
+soxr	0.1.3-22.fc45	x86_64	The SoX Resampler library
+spandsp	0.0.6-23.fc45	x86_64	A DSP library for telephony
+spdlog	1.17.0-3.fc45	x86_64	Super fast C++ logging library
+speech-dispatcher	0.12.1-9.fc45	x86_64	To provide a high-level device independent layer for speech synthesis
+speech-dispatcher-espeak-ng	0.12.1-9.fc45	x86_64	Speech Dispatcher espeak-ng module
+speech-dispatcher-libs	0.12.1-9.fc45	x86_64	Development files for speech-dispatcher
+speech-dispatcher-utils	0.12.1-9.fc45	x86_64	Various utilities for speech-dispatcher
+speex	1.2.0-22.fc45	x86_64	A voice compression format (codec)
+spice-vdagent	0.23.0-3.fc45	x86_64	Agent for Spice guests
+spice-webdavd	3.0-15.fc45	x86_64	Spice daemon for the DAV channel
+spirv-tools-libs	2026.4-1.fc45	x86_64	Library files for spirv-tools
+sqlite-libs	3.54.1-2.fc45	x86_64	Shared library for the sqlite3 embeddable SQL database engine.
+squashfs-tools	4.7.4-2.fc45	x86_64	Utility for the creation of squashfs filesystems
+sratom	0.6.22-2.fc45	x86_64	A C library for serializing LV2 plugins
+srt-libs	1.5.7-1.fc45	x86_64	Secure Reliable Transport protocol libraries
+sshpass	1.09-13.fc45	x86_64	Non-interactive SSH authentication utility
+sssd-client	2.13.2-2.fc45	x86_64	SSSD Client libraries for NSS and PAM
+sssd-common	2.13.2-2.fc45	x86_64	Common files for the SSSD
+sssd-kcm	2.13.2-2.fc45	x86_64	An implementation of a Kerberos KCM server
+sssd-krb5-common	2.13.2-2.fc45	x86_64	SSSD helpers needed for Kerberos and GSSAPI authentication
+sssd-nfs-idmap	2.13.2-2.fc45	x86_64	SSSD plug-in for NFSv4 rpc.idmapd
+sssd-proxy	2.13.2-2.fc45	x86_64	The proxy back end of the SSSD
+startup-notification	0.12-45.fc45	x86_64	Library for tracking application startup
+stix-fonts	2.13b171-11.fc45	noarch	STIX, a scientific and engineering font family
+stoken-libs	0.93-3.fc45	x86_64	Libraries for stoken
+strongswan	6.1.0-2.fc45	x86_64	An OpenSource IPsec-based VPN and TNC solution
+strongswan-charon-nm	6.1.0-2.fc45	x86_64	NetworkManager plugin for Strongswan
+sudo	1.9.17-19.p2.fc45	x86_64	Allows restricted root access for specified users
+svt-av1-libs	3.1.2-3.fc45	x86_64	SVT-AV1
+symlinks	1.7-15.fc45	x86_64	A utility which maintains a system's symbolic links
+system-config-printer-libs	1.5.18-21.fc45	noarch	Libraries and shared code for printer administration tool
+system-config-printer-udev	1.5.18-21.fc45	x86_64	Rules for udev for automatic configuration of USB printers
+systemd	262.2-1.fc45	x86_64	System and Service Manager
+systemd-libs	262.2-1.fc45	x86_64	systemd libraries
+systemd-networkd	262.2-1.fc45	x86_64	System daemon that manages network configurations
+systemd-pam	262.2-1.fc45	x86_64	systemd PAM module
+systemd-resolved	262.2-1.fc45	x86_64	Network Name Resolution manager
+systemd-shared	262.2-1.fc45	x86_64	Internal systemd shared library
+systemd-sysusers	262.2-1.fc45	x86_64	systemd-sysusers program
+systemd-udev	262.2-1.fc45	x86_64	Rule-based device node and kernel event manager
+taglib	2.3.2-3.fc45	x86_64	Audio Meta-Data Library
+tar	1.35-10.fc45	x86_64	GNU file archiving program
+tcl	9.0.4-1.fc45	x86_64	Tool Command Language, pronounced tickle
+tcpdump	4.99.7-1.fc45	x86_64	A network traffic monitoring tool
+tesseract-common	5.5.5-1.fc45	noarch	Configuration files for ${name}
+tesseract-langpack-eng	4.1.0-13.fc45	noarch	English language data for tesseract-tessdata
+tesseract-libs	5.5.5-1.fc45	x86_64	Shared libraries for tesseract
+tesseract-tessdata-doc	4.1.0-13.fc45	noarch	Documentation for tesseract-tessdata
+texlive-lib	20260301-114.fc45	x86_64	Shared libraries for TeX-related files
+thermald	2.5.13-3.fc45	x86_64	Thermal Management daemon
+Thunar	4.20.10-2.fc45	x86_64	Thunar File Manager
+time	1.9-29.fc45	x86_64	A GNU utility for monitoring a program's use of system resources
+tinysparql	3.12.0-2.fc45	x86_64	Desktop-neutral metadata database and search tool
+tinyxml2	11.0.0-6.fc45	x86_64	Simple, small and efficient C++ XML parser
+tiwilink-firmware	20261124-1.fc45	noarch	Firmware for Texas Instruments WiFi/Bluetooth adapters
+totem-pl-parser	3.26.7-4.fc45	x86_64	Totem Playlist Parser library
+tpm2-tools	5.8-1.fc45	x86_64	A bunch of TPM testing toolS build upon tpm2-tss
+tpm2-tss	4.2.3-1.fc45	x86_64	TPM2.0 Software Stack
+tpm2-tss-fapi	4.2.3-1.fc45	x86_64	High-level TPM2.0 Software Stack
+traceroute	2.1.6-5.fc45	x86_64	Traces the route taken by packets over an IPv4/IPv6 network
+transmission	4.1.5-1.fc45	x86_64	A lightweight GTK+ BitTorrent client
+transmission-common	4.1.5-1.fc45	x86_64	Transmission common files
+transmission-gtk	4.1.5-1.fc45	x86_64	Transmission GTK interface
+tree	2.3.1-2.fc45	x86_64	File system tree viewer
+tslib	1.24-3.fc45	x86_64	Touchscreen Access Library
+tumbler	4.20.2-4.fc45	x86_64	D-Bus service for applications to request thumbnails
+twolame-libs	0.4.0-10.fc45	x86_64	TwoLAME is an optimized MPEG Audio Layer 2 encoding library based on tooLAME
+tzdata	2026f-1.fc45	noarch	Timezone data
+uchardet	0.0.8-11.fc45	x86_64	An encoding detector library ported from Mozilla
+udftools	2.3-14.fc45	x86_64	Linux UDF Filesystem userspace utilities
+udisks2	2.12.0-1.fc45	x86_64	Disk Manager
+unbound-anchor	1.26.3-1.fc45	x86_64	DNSSEC trust anchor maintaining tool
+unbound-libs	1.26.3-1.fc45	x86_64	Libraries used by the unbound server and client applications
+unicode-ucd	18.0.0-2.fc45	noarch	Unicode Character Database
+unzip	6.0-71.fc45	x86_64	A utility for unpacking zip files
+upower	1.91.6-1.fc45	x86_64	Power Management Service
+upower-libs	1.91.6-1.fc45	x86_64	Client libraries for UPower
+urw-base35-bookman-fonts	20200910-29.fc45	noarch	URW Bookman font family [part of Level 2 Core Font Set]
+urw-base35-c059-fonts	20200910-29.fc45	noarch	C059 font family [part of Level 2 Core Font Set]
+urw-base35-d050000l-fonts	20200910-29.fc45	noarch	D050000L font family [part of Level 2 Core Font Set]
+urw-base35-fonts	20200910-29.fc45	noarch	Core Font Set containing 35 freely distributable fonts from (URW)++
+urw-base35-fonts-common	20200910-29.fc45	noarch	Common files of the (URW)++ Level 2 Core Font Set
+urw-base35-gothic-fonts	20200910-29.fc45	noarch	URW Gothic font family [part of Level 2 Core Font Set]
+urw-base35-nimbus-mono-ps-fonts	20200910-29.fc45	noarch	Nimbus Mono PS font family [part of Level 2 Core Font Set]
+urw-base35-nimbus-roman-fonts	20200910-29.fc45	noarch	Nimbus Roman font family [part of Level 2 Core Font Set]
+urw-base35-nimbus-sans-fonts	20200910-29.fc45	noarch	Nimbus Sans font family [part of Level 2 Core Font Set]
+urw-base35-p052-fonts	20200910-29.fc45	noarch	P052 font family [part of Level 2 Core Font Set]
+urw-base35-standard-symbols-ps-fonts	20200910-29.fc45	noarch	Standard Symbols PS font family [part of Level 2 Core Font Set]
+urw-base35-z003-fonts	20200910-29.fc45	noarch	Z003 font family [part of Level 2 Core Font Set]
+usbmuxd	1.1.1^20251205git3ded00c-2.fc45	x86_64	Daemon for communicating with Apple's iOS devices
+usbutils	019-3.fc45	x86_64	Linux USB utilities
+usb_modeswitch	2.6.2-6.fc45	x86_64	USB Modeswitch gets mobile broadband cards in operational mode
+usb_modeswitch-data	20191128-16.fc45	noarch	USB Modeswitch gets mobile broadband cards in operational mode
+usermode	1.114-17.fc45	x86_64	Tools for certain user account management tasks
+userspace-rcu	0.15.6-2.fc45	x86_64	RCU (read-copy-update) implementation in user-space
+util-linux	2.42.4-1.fc45	x86_64	Collection of basic system utilities
+util-linux-core	2.42.4-1.fc45	x86_64	The most essential utilities from the util-linux suite
+vazirmatn-vf-fonts	33.003-17.fc45	noarch	A simple and legible Persian/Arabic typeface (variable version)
+vid.stab	1.1.1-9.fc45	x86_64	Video stabilize library for fmpeg, mlt or transcode
+vim-common	9.2.1514-1.fc45	noarch	The common files needed by any version of the VIM editor
+vim-data	9.2.1514-1.fc45	noarch	Shared data for Vi and Vim
+vim-enhanced	9.2.1514-1.fc45	x86_64	A version of the VIM editor which includes recent enhancements
+vim-filesystem	9.2.1514-1.fc45	noarch	VIM filesystem layout
+vim-minimal	9.2.1514-1.fc45	x86_64	A minimal version of the VIM editor
+virtualbox-guest-additions	7.2.22-1.fc45	x86_64	VirtualBox Guest Additions
+vo-amrwbenc	0.1.3-25.fc45	x86_64	VisualOn AMR-WB encoder library
+volume_key-libs	0.3.12-33.fc45	x86_64	A library for manipulating storage encryption keys and passphrases
+vorbis-tools	1.4.3-7.fc45	x86_64	The Vorbis General Audio Compression Codec tools
+vpnc-script	20230907-8.git5b9e7e4c.fc45	noarch	Routing setup script for vpnc and openconnect
+vte-profile	0.84.3-1.fc45	x86_64	Profile script for VTE terminal emulator library
+vte291	0.84.3-1.fc45	x86_64	GTK terminal emulator library
+vulkan-loader	1.4.363.0-1.fc45	x86_64	Vulkan ICD desktop loader
+vulkan-tools	1.4.363.0-1.fc45	x86_64	Vulkan tools
+wavpack	5.9.0-3.fc45	x86_64	A completely open audiocodec
+wcurl	2026.01.05-3.fc45	noarch	A simple wrapper around curl to easily download files
+web-assets-filesystem	5-26.fc45	noarch	The basic directory layout for Web Assets
+webkit2gtk4.1	2.54.5-1.fc45	x86_64	WebKitGTK for GTK 3 and libsoup 3
+webrtc-audio-processing	2.1-11.fc45	x86_64	Library for echo cancellation
+wget2	2.3.0-3.fc45	x86_64	An advanced file and recursive website downloader
+wget2-libs	2.3.0-3.fc45	x86_64	Runtime libraries for GNU Wget2
+wget2-wget	2.3.0-3.fc45	x86_64	wget2 shim to provide wget
+which	2.26-1.fc45	x86_64	Displays where a particular program in your path is located
+whois	5.6.6-2.fc45	x86_64	Improved WHOIS client
+whois-nls	5.6.6-2.fc45	noarch	Gettext catalogs for whois tools
+wireless-regdb	2026.09.03-1.fc45	noarch	Regulatory database for 802.11 wireless networking
+wireplumber	0.5.19-1.fc45	x86_64	A modular session/policy manager for PipeWire
+wireplumber-libs	0.5.19-1.fc45	x86_64	Libraries for WirePlumber clients
+wl-clipboard	2.3.0-2.fc45	x86_64	Command-line copy/paste utilities for Wayland
+words	3.0-64.fc45	noarch	Dictionary of English words for the /usr/share/dict directory
+wpa_supplicant	2.12.1-1.fc45	x86_64	WPA/WPA2/IEEE 802.1X Supplicant
+wsdd	0.8-7.fc45	noarch	Web Services Dynamic Discovery host daemon
+xapp-symbolic-icons	1.1.2-1.fc45	noarch	A set of symbolic icons which replaces the GNOME-specific Adwaita set
+xapps	3.4.3-1.fc45	x86_64	Common files for XApp desktop apps
+xarchiver	0.5.4.27-2.fc45	x86_64	Archive manager for Xfce
+xcb-util	0.4.1-10.fc45	x86_64	Convenience libraries sitting on top of libxcb
+xcb-util-cursor	0.1.6-3.fc45	x86_64	Cursor library on top of libxcb
+xcb-util-image	0.4.1-10.fc45	x86_64	Port of Xlib's XImage and XShmImage functions on top of libxcb
+xcb-util-keysyms	0.4.1-10.fc45	x86_64	Standard X key constants and keycodes conversion on top of libxcb
+xcb-util-renderutil	0.3.10-10.fc45	x86_64	Convenience functions for the Render extension
+xcb-util-wm	0.4.2-10.fc45	x86_64	Client and window-manager helper library on top of libxcb
+xdg-dbus-proxy	0.1.9-1.fc45	x86_64	Filtering proxy for D-Bus connections
+xdg-desktop-portal	1.22.2-1.fc45	x86_64	Portal frontend service to flatpak
+xdg-desktop-portal-gtk	1.15.3-6.fc45	x86_64	Backend implementation for xdg-desktop-portal using GTK+
+xdg-user-dirs	0.20-2.fc45	x86_64	Handles user special directories
+xdg-user-dirs-gtk	0.16-6.fc45	x86_64	Gnome integration of special directories
+xdg-utils	1.2.1-6.fc45	noarch	Basic desktop integration functions
+xdriinfo	1.0.8-1.fc45	x86_64	X application to query configuration information of DRI drivers
+xevd-libs	0.7.0-2.fc45	x86_64	Library files for xevd
+xeve-libs	0.7.0-2.fc45	x86_64	Library files for xeve
+xfburn	0.8.0-6.fc45	x86_64	Simple CD burning tool for Xfce
+xfce-polkit	0.3-18.fc45	x86_64	Simple PolicyKit authentication agent for Xfce
+xfce4-about	4.20.2-4.fc45	x86_64	Xfce 4 'About' dialog
+xfce4-appfinder	4.20.0-5.fc45	x86_64	Appfinder for the Xfce4 Desktop Environment
+xfce4-battery-plugin	1.2.0-4.fc45	x86_64	Battery monitor for the Xfce panel
+xfce4-clipman-plugin	1.7.0-4.fc45	x86_64	Clipboard manager plugin for the Xfce panel
+xfce4-cpugraph-plugin	1.3.0-4.fc45	x86_64	CPU monitor for the Xfce panel
+xfce4-datetime-plugin	0.8.2-11.fc45	x86_64	Date/time plugin for the Xfce panel
+xfce4-dict	0.8.10-3.fc45	x86_64	A Dictionary Client for the Xfce desktop environment
+xfce4-dict-plugin	0.8.10-3.fc45	x86_64	Xfce panel plugin to query a Dict server
+xfce4-diskperf-plugin	2.8.0-4.fc45	x86_64	Disk performance plugin for the Xfce panel
+xfce4-eyes-plugin	4.7.0-4.fc45	x86_64	Eyes for the Xfce panel
+xfce4-fsguard-plugin	1.2.0-4.fc45	x86_64	Filesystem-Guard plugin for the Xfce panel
+xfce4-genmon-plugin	4.3.0-4.fc45	x86_64	Generic monitor plugin for the Xfce panel
+xfce4-mailwatch-plugin	1.4.0-4.fc45	x86_64	Mail Watcher plugin for the Xfce panel
+xfce4-mount-plugin	1.2.0-4.fc45	x86_64	Mount/unmount utility for the Xfce panel
+xfce4-netload-plugin	1.5.0-4.fc45	x86_64	Network-load monitor for the Xfce panel
+xfce4-panel	4.20.8-4.fc45	x86_64	Next generation panel for Xfce
+xfce4-panel-profiles	1.1.1-1.fc45	noarch	A simple application to manage Xfce panel layouts
+xfce4-places-plugin	1.9.0-4.fc45	x86_64	Places menu for the Xfce panel
+xfce4-power-manager	4.20.1-2.fc45	x86_64	Power management for the Xfce desktop environment
+xfce4-pulseaudio-plugin	0.5.1-5.fc45	x86_64	Pulseaudio plugin for Xfce4
+xfce4-screenshooter	1.11.4-1.fc45	x86_64	Screenshot utility for the Xfce desktop
+xfce4-screenshooter-plugin	1.11.4-1.fc45	x86_64	Screenshot utility for the Xfce panel
+xfce4-sensors-plugin	1.5.0-2.fc45	x86_64	Sensors plugin for the Xfce panel
+xfce4-session	4.20.4-2.fc45	x86_64	Xfce session manager
+xfce4-settings	4.20.5-2.fc45	x86_64	Settings Manager for Xfce
+xfce4-systemload-plugin	1.4.0-1.fc45	x86_64	Systemload monitor for the Xfce panel
+xfce4-taskmanager	1.6.0-4.fc45	x86_64	Taskmanager for the Xfce desktop environment
+xfce4-terminal	1.2.0-2.fc45	x86_64	Terminal Emulator for the Xfce Desktop environment
+xfce4-time-out-plugin	1.2.0-2.fc45	x86_64	Xfce panel plugin for taking breaks from the computer
+xfce4-verve-plugin	2.1.0-1.fc45	x86_64	Comfortable command line plugin for the Xfce panel
+xfce4-weather-plugin	0.12.0-2.fc45	x86_64	Weather plugin for the Xfce panel
+xfce4-whiskermenu-plugin	2.10.1-9.fc45	x86_64	An alternate application launcher for Xfce
+xfce4-xkb-plugin	0.9.0-1.fc45	x86_64	XKB layout switcher for the Xfce panel
+xfconf	4.20.0-5.fc45	x86_64	Hierarchical configuration system for Xfce
+xfdashboard	1.1.0-2.fc45	x86_64	GNOME shell like dashboard for Xfce
+xfdashboard-themes	1.1.0-2.fc45	noarch	Themes for xfdashboard
+xfdesktop	4.20.2-2.fc45	x86_64	Desktop manager for the Xfce Desktop Environment
+xfsprogs	7.1.1-1.fc45.1	x86_64	Utilities for managing the XFS filesystem
+xfwm4	4.20.0-5.fc45	x86_64	Next generation window manager for Xfce
+xfwm4-themes	4.10.0-28.fc45	noarch	Additional themes for xfwm4
+xhost	1.0.10-3.fc45	x86_64	Manage hosts or users allowed to connect to the X server
+xkbcomp	1.5.0-3.fc45	x86_64	XKB keymap compiler
+xkeyboard-config	2.48-4.fc45	noarch	X Keyboard Extension configuration data
+xml-common	0.6.3-70.fc45	noarch	Common XML catalog and DTD files
+xmlrpc-c	1.60.04-7.fc45	x86_64	Lightweight RPC library based on XML and HTTP
+xmlrpc-c-client	1.60.04-7.fc45	x86_64	C client libraries for xmlrpc-c
+xmlsec1	1.3.11-7.fc45	x86_64	Library providing support for "XML Signature" and "XML Encryption" standards
+xmlsec1-openssl	1.3.11-7.fc45	x86_64	OpenSSL crypto plugin for XML Security Library
+xmodmap	1.0.12-4.fc45	x86_64	Edit and display the X11 core keyboard map
+xorg-x11-drv-amdgpu	25.0.0-3.fc45	x86_64	AMD GPU video driver
+xorg-x11-drv-ati	22.0.0-7.fc45	x86_64	Xorg X11 ati video driver
+xorg-x11-drv-evdev	2.11.0-5.fc45	x86_64	Xorg X11 evdev input driver
+xorg-x11-drv-intel	2.99.917^20240506gitce811e7-66.fc45	x86_64	Xorg X11 Intel video driver
+xorg-x11-drv-libinput	1.5.0-5.fc45	x86_64	Xorg X11 libinput input driver
+xorg-x11-drv-nouveau	1.0.17-15.fc45	x86_64	Xorg X11 nouveau video driver for NVIDIA graphics chipsets
+xorg-x11-drv-openchrome	0.6.604^20230328git857d892-5.fc45	x86_64	Xorg X11 openchrome video driver
+xorg-x11-drv-qxl	0.1.6-10.fc45	x86_64	Xorg X11 qxl video driver
+xorg-x11-drv-vmware	13.4.0-13.fc45	x86_64	Xorg X11 vmware video driver
+xorg-x11-drv-wacom	1.2.4-3.fc45	x86_64	Xorg X11 wacom input driver
+xorg-x11-drv-wacom-serial-support	1.2.4-3.fc45	x86_64	Files for enabling the wacom_w8001 kernel driver
+xorg-x11-fonts-misc	7.5-43.fc45	noarch	misc bitmap fonts for the X Window System
+xorg-x11-server-common	21.1.26-1.fc45	x86_64	Xorg server common files
+xorg-x11-server-Xorg	21.1.26-1.fc45	x86_64	Xorg X server
+xorg-x11-xauth	1.1.5-6.fc45	x86_64	X.Org X11 X authority utilities
+xorg-x11-xinit	1.4.3-6.fc45	x86_64	X.Org X11 X Window System xinit startup scripts
+xprop	1.2.8-6.fc45	x86_64	X property display utility
+xrdb	1.2.3-3.fc45	x86_64	X server resource database utility
+xset	1.2.6-2.fc45	x86_64	User preference utility for X
+xterm	411-1.fc45	x86_64	Terminal emulator for the X Window System
+xvidcore	1.3.7-20.fc45	x86_64	MPEG-4 Simple and Advanced Simple Profile codec
+xxd	9.2.1514-1.fc45	x86_64	A hex dump utility
+xxhash-libs	0.8.4-2.fc45	x86_64	Extremely fast hash algorithm - library
+xz	5.8.3-2.fc45	x86_64	LZMA compression utilities
+xz-libs	5.8.3-2.fc45	x86_64	Libraries for decoding LZMA compression
+yama-ptrace-enable	0.197-1.fc45	noarch	Sysctl setting to enable full ptrace functionality
+yaml-cpp	0.8.0-6.fc45	x86_64	A YAML parser and emitter for C++
+zchunk-libs	1.5.5-1.fc45	x86_64	Zchunk library
+zeromq	4.3.5-24.fc45	x86_64	Software library for fast, message-based applications
+zimg	3.0.6-3.fc44	x86_64	Scaling, color space conversion, and dithering library
+zip	3.0-46.fc45	x86_64	A file compression and packaging utility compatible with PKZIP
+zix	0.8.0-3.fc45	x86_64	A lightweight C library of portability wrappers and data structures
+zlib-ng-compat	2.3.3-6.fc45	x86_64	Zlib implementation provided by zlib-ng
+zram-generator	1.2.1-6.fc45	x86_64	Systemd unit generator for zram devices
+zram-generator-defaults	1.2.1-6.fc45	noarch	Default configuration for zram-generator
+zstd	1.6.0-1.fc45	x86_64	Zstd compression library
+zvbi	0.2.46-1.fc45	x86_64	Raw VBI, Teletext and Closed Caption decoding library

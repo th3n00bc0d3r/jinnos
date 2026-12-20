@@ -21,18 +21,29 @@ COPR = "https://copr.fedorainfracloud.org/coprs/th3n00bc0d3r/jinnos/"
 KEY_FPR = "A2D3 A18E 67D0 17DD E1B8  86D7 6070 0360 111E 330C"
 
 RELEASES = [
-    # version, codename, base, released, supported-until text, status
+    # version, codename, base, released, supported-until text, status (newest first)
+    dict(version="45.1", codename="Ifrit", base="Fedora Linux 45", released="2026-12-19",
+         support="About four weeks after Fedora 47 is released (expected late 2027)",
+         status="Current", iso_mb="1.98 GiB",
+         kernel="7.3.9", xfce="4.20.4", firefox="162.0", systemd="262.2", mesa="26.3.2",
+         pipewire="1.6.12", glibc="2.44", python="3.15.3", calamares="3.3.14", scx="1.1.5",
+         news="jinnos-45-1-released"),
     dict(version="45", codename="Ifrit", base="Fedora Linux 45", released="2026-12-12",
          support="About four weeks after Fedora 47 is released (expected late 2027)",
-         status="Current", iso_mb="1.92 GiB",
+         status="Replaced by 45.1", iso_mb="1.92 GiB", news="jinnos-45-released",
          kernel="7.2.11", xfce="4.20.4", firefox="158.0.1", systemd="262", mesa="26.2.3",
          pipewire="1.6.9", glibc="2.44", python="3.15.0", calamares="3.3.14", scx="1.1.5"),
 ]
 CUR = RELEASES[0]
+R45 = next(r for r in RELEASES if r["version"] == "45")
 ISO = f"JinnOS-{CUR['version']}-x86_64.iso"
 DL = f"{GH}/releases/download/v{CUR['version']}/"
 
 NEWS = [
+    dict(slug="jinnos-45-1-released", date="2026-12-19",
+         title='JinnOS 45.1 released',
+         summary="The first update to JinnOS 45: new notifications, drag windows to another workspace, Nemo as the "
+                 "file manager, a darker theme, open graphics drivers for AMD, NVIDIA and Intel, and many fixes."),
     dict(slug="jinnos-45-released", date="2026-12-12",
          title='JinnOS 45 "Ifrit" released',
          summary="The first stable release of JinnOS: a fast, good-looking Xfce desktop built on Fedora Linux 45, "
@@ -176,7 +187,7 @@ def build_download():
       <li><a class="{LINK}" href="{DL}{ISO}.sha256">SHA-256 checksum</a></li>
       <li><a class="{LINK}" href="{DL}{ISO}.asc">GPG signature</a></li>
       <li><a class="{LINK}" href="/jinnos-release-key.asc">Release signing key</a></li>
-      <li><a class="{LINK}" href="/news/jinnos-45-released/">Release announcement</a></li>
+      <li><a class="{LINK}" href="/news/{r["news"]}/">Release announcement</a></li>
       <li><a class="{LINK}" href="/packages/{r["version"]}/">Full package list</a></li>
       <li><a class="{LINK}" href="{GH}/releases">All releases on GitHub</a></li>
     </ul>
@@ -243,6 +254,7 @@ def build_releases():
   <section class="prose-jinn mt-12 max-w-3xl">
     <h2>How releases work</h2>
     <p>JinnOS follows Fedora Linux. A new JinnOS version comes out after each Fedora release, about every six months, and carries the same number: JinnOS 45 is built on Fedora Linux 45.</p>
+    <p>Between those, point releases such as JinnOS 45.1 bring a fresh ISO with the latest fixes and features. If JinnOS is already installed, you don't need it: the same changes arrive with the normal software updates.</p>
     <p>Each version gets updates for as long as Fedora supports its base, about 13 months. That gives you a few months to move to the next version.</p>
     <h2>Updates between versions</h2>
     <p>You don't need to reinstall to stay current. Security fixes and new package versions arrive every week from Fedora, and JinnOS's own packages come from the <a href="{COPR}">JinnOS COPR repository</a>, which is turned on out of the box. Update in a terminal:</p>
@@ -414,28 +426,53 @@ def build_about():
 # ---------------------------------------------------------------- news + feed
 def build_news():
     post_body = {
+        "jinnos-45-1-released": f'''
+    <p>JinnOS 45.1, the first update to JinnOS 45 “Ifrit”, is available to <a href="/download/">download</a>. If JinnOS 45 is already installed, the same changes arrive with the normal software updates.</p>
+    <h2>What's new</h2>
+    <ul>
+      <li><strong>New notifications</strong>: gold-on-black cards in the bottom-right corner with a close button, the app's icon, action buttons and a progress bar for volume and brightness. They slide in, stack upwards and wait while the mouse is over them.</li>
+      <li><strong>Drag windows to another workspace</strong>: drop a window on a workspace box in the top bar. The boxes are now outlined in gold and the current one is filled.</li>
+      <li><strong>Nemo</strong> is the file manager, with a gold-on-black skin, and folders open in it from the dock, the desktop, Super+E and browsers.</li>
+      <li><strong>A darker look</strong>: a dark JinnOS theme for all apps, gold-on-black window frames in three sizes and gold folder icons.</li>
+      <li><strong>Graphics drivers</strong>: the open drivers for AMD and Radeon (amdgpu, radeon, Mesa {CUR["mesa"]}, Vulkan, video acceleration), NVIDIA (nouveau) and Intel are now part of the image.</li>
+      <li><strong>Minimize</strong> fades the window into its top-bar button, and the <strong>app drawer</strong> opens in about 80 ms instead of a second.</li>
+    </ul>
+    <h2>Fixes</h2>
+    <ul>
+      <li>The ISO includes every Fedora update up to 19 December. The 45 ISO had Fedora 45's release-day packages, although installed systems updated as usual.</li>
+      <li>Pressing the power button to wake a laptop no longer sends it straight back to sleep at the lock screen.</li>
+      <li>Apps start faster: the scx_lavd scheduler no longer parks CPU cores in Performance mode.</li>
+      <li>Apps follow the dark theme, folders no longer open in the file search tool, and the battery widget uses far less CPU.</li>
+    </ul>
+    <h2>Removed</h2>
+    <ul>
+      <li>Thunar's add-ons and Xfce's notification daemon, replaced by Nemo and the new notifications (which don't keep a history yet).</li>
+    </ul>
+    <h2>Download or update</h2>
+    <p>The live ISO is {CUR["iso_mb"]} for 64-bit PCs with UEFI, with Linux {CUR["kernel"]}, Xfce {CUR["xfce"]} and Firefox {CUR["firefox"]}; see the <a href="/packages/45.1/">full package list</a>. On an installed system, run <code>sudo dnf upgrade --refresh</code> and log out and back in. New default settings (theme, top bar, Nemo) only apply to new user accounts.</p>
+    <p>Proprietary NVIDIA drivers and extra codecs still need RPM Fusion; a driver installer is planned. Questions and feedback are welcome in the <a href="{DISCUSS}">community forum</a>, and bugs in the <a href="{ISSUES}">issue tracker</a>.</p>''',
         "jinnos-45-released": f'''
     <p>JinnOS 45 “Ifrit”, the first stable release of JinnOS, is available to <a href="/download/">download</a>.</p>
     <p>JinnOS is a desktop Linux distribution built on Fedora Linux 45 with the Xfce desktop. It aims to be fast on any PC, good-looking from the first boot and easy to install.</p>
     <figure><img src="/assets/shots/desktop.webp" width="1920" height="1080" alt="The JinnOS 45 desktop: top bar, gold wordmark and dock."></figure>
     <h2>What's in JinnOS 45</h2>
     <ul>
-      <li><strong>Fedora Linux 45</strong> with Fedora's Secure Boot-signed kernel {CUR["kernel"]}, so Secure Boot can stay on.</li>
-      <li><strong>Xfce {CUR["xfce"]}</strong> with a gold-on-black theme across the boot splash, login, lock screen, top bar and dock.</li>
+      <li><strong>Fedora Linux 45</strong> with Fedora's Secure Boot-signed kernel {R45["kernel"]}, so Secure Boot can stay on.</li>
+      <li><strong>Xfce {R45["xfce"]}</strong> with a gold-on-black theme across the boot splash, login, lock screen, top bar and dock.</li>
       <li><strong>Window animations</strong> with picom: windows zoom open and shrink into their button in the top bar.</li>
       <li><strong>App drawer</strong>: every app over a blurred desktop, with instant search.</li>
-      <li><strong>Performance</strong>: the scx_lavd scheduler ({CUR["scx"]}), ananicy-cpp, zram swap and tuned memory, writeback and NVMe settings.</li>
+      <li><strong>Performance</strong>: the scx_lavd scheduler ({R45["scx"]}), ananicy-cpp, zram swap and tuned memory, writeback and NVMe settings.</li>
       <li><strong>Jinn apps</strong>: Keep Awake (one click keeps the computer from sleeping, dimming or locking), Jinn Blackboard, Jinn System Monitor in the top bar, Jinn Flame, Burn &amp; Shut Down and About JinnOS.</li>
       <li><strong>Installer</strong>: Calamares with JinnOS branding. Erase the disk, install alongside Windows or partition by hand, with optional disk encryption. It takes about five minutes.</li>
       <li><strong>Updates</strong> from Fedora plus the JinnOS COPR, turned on out of the box.</li>
-      <li>Firefox {CUR["firefox"]}, PipeWire {CUR["pipewire"]}, Mesa {CUR["mesa"]} and systemd {CUR["systemd"]}. See the <a href="/packages/45/">full package list</a>.</li>
+      <li>Firefox {R45["firefox"]}, PipeWire {R45["pipewire"]}, Mesa {R45["mesa"]} and systemd {R45["systemd"]}. See the <a href="/packages/45/">full package list</a>.</li>
     </ul>
     <h2>Download</h2>
-    <p>The live ISO is {CUR["iso_mb"]} for 64-bit PCs with UEFI. Write it to a USB stick, start from it to try JinnOS, and install from the desktop. The <a href="/download/">download page</a> has the checksum, the GPG signature and the system requirements, and the <a href="/guide/">guide</a> walks through every step with screenshots.</p>
+    <p>The live ISO is {R45["iso_mb"]} for 64-bit PCs with UEFI. Write it to a USB stick, start from it to try JinnOS, and install from the desktop. The <a href="/download/">download page</a> has the checksum, the GPG signature and the system requirements, and the <a href="/guide/">guide</a> walks through every step with screenshots.</p>
     <h2>Known issues</h2>
     <ul>
       <li>Legacy BIOS boot isn't tested yet; use UEFI.</li>
-      <li>Notifications still use Xfce's light default style; a themed version is planned.</li>
+      <li>Notifications still use Xfce's light default style; a themed version is planned (done in <a href="/news/jinnos-45-1-released/">45.1</a>).</li>
       <li>RPM Fusion isn't included. See the guide for extra codecs and NVIDIA drivers.</li>
     </ul>
     <p>Questions and feedback are welcome in the <a href="{DISCUSS}">community forum</a>, and bugs in the <a href="{ISSUES}">issue tracker</a>.</p>''',

@@ -6,7 +6,14 @@
     <atom:link href="https://jinnos.wiki/news/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Release announcements and news from the JinnOS project.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>JinnOS 45.1 released</title>
+      <link>https://jinnos.wiki/news/jinnos-45-1-released/</link>
+      <guid isPermaLink="true">https://jinnos.wiki/news/jinnos-45-1-released/</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate>
+      <description>The first update to JinnOS 45: new notifications, drag windows to another workspace, Nemo as the file manager, a darker theme, open graphics drivers for AMD, NVIDIA and Intel, and many fixes.</description>
+    </item>
     <item>
       <title>JinnOS 45 &quot;Ifrit&quot; released</title>
       <link>https://jinnos.wiki/news/jinnos-45-released/</link>

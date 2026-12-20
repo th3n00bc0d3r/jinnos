@@ -18,7 +18,8 @@ shutdown
 # Mirrors from a few well-connected countries: a failed download moves on to the next
 # mirror (the unrestricted list could hand out mirrors that stall)
 url --mirrorlist=https://mirrors.fedoraproject.org/mirrorlist?repo=fedora-45&arch=x86_64&country=DE,US,NL,GB,AU
-repo --name=updates --mirrorlist=https://mirrors.fedoraproject.org/mirrorlist?repo=updates-released-f45&arch=x86_64&country=DE,US,NL,GB,AU
+# not named "updates": Anaconda silently skips a repo with that name, which left Fedora updates out of the 45 ISO
+repo --name=fedora-updates-released --mirrorlist=https://mirrors.fedoraproject.org/mirrorlist?repo=updates-released-f45&arch=x86_64&country=DE,US,NL,GB,AU
 repo --name=cachyos-addons --baseurl=https://download.copr.fedorainfracloud.org/results/bieszczaders/kernel-cachyos-addons/fedora-45-x86_64/
 repo --name=jinn-blackboard --baseurl=https://download.copr.fedorainfracloud.org/results/th3n00bc0d3r/jinn-blackboard/fedora-45-x86_64/
 repo --name=jinn-system-monitor --baseurl=https://download.copr.fedorainfracloud.org/results/th3n00bc0d3r/jinn-system-monitor/fedora-45-x86_64/
