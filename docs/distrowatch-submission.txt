@@ -5,41 +5,29 @@ Hello,
 
 I would like to submit a new distribution for the DistroWatch waiting list.
 
-Name:         JinnOS
-Website:      https://jinnos.wiki
-Download:     https://github.com/th3n00bc0d3r/jinnos/releases/download/v45/JinnOS-45-x86_64.iso
-              (SHA-256 checksum and GPG signature: https://jinnos.wiki/download/)
-Release:      JinnOS 45 "Ifrit" (first stable release, 12 December 2026)
+1. Name: JinnOS
 
-Description:
-JinnOS is a desktop Linux distribution based on Fedora Linux 45 (a Fedora Remix)
-with the Xfce desktop. Its goal is a fast, good-looking and easy desktop: it uses
-Fedora's Secure Boot-signed kernel with the scx_lavd sched-ext scheduler,
-ananicy-cpp and tuned memory and I/O settings for responsiveness under load;
-picom window animations; an app drawer with instant search; and one consistent
-gold-on-black theme from the boot splash and installer to the login screen.
-It ships small JinnOS applications (Keep Awake, Jinn Blackboard, a top-bar
-system monitor) and a branded Calamares installer. The live ISO (x86_64,
-UEFI with Secure Boot) can be tried before installing.
+2. Website: https://jinnos.wiki
 
-Base:          Fedora Linux 45
-Architecture:  x86_64
-Desktop:       Xfce 4.20
-Init:          systemd
-Package mgmt:  RPM / DNF (Fedora repositories plus the JinnOS COPR)
-Origin:        United Arab Emirates
-Category:      Desktop, Live Medium
-Status:        Active
+3. Description: JinnOS is a desktop distribution based on Fedora Linux 45 (a Fedora Remix) with the Xfce desktop. Its goal is a fast, good-looking and easy desktop: Fedora's Secure Boot-signed kernel with the scx_lavd scheduler and tuned memory and I/O settings, window animations, an app drawer with search, and one consistent theme from boot splash to login screen. It includes small JinnOS applications (Keep Awake, an infinite blackboard, a system monitor) and a Calamares installer.
 
-Documentation: https://jinnos.wiki/guide/
-Announcement:  https://jinnos.wiki/news/jinnos-45-released/ (RSS: https://jinnos.wiki/news/feed.xml)
-Package list:  https://jinnos.wiki/packages/45/
-Releases:      https://jinnos.wiki/releases/
-Support:       https://jinnos.wiki/community/ (forum: https://github.com/th3n00bc0d3r/jinnos/discussions)
-Bug tracker:   https://github.com/th3n00bc0d3r/jinnos/issues
-Source:        https://github.com/th3n00bc0d3r/jinnos
+4. ISO (x86_64, live with installer, 1.92 GiB): https://github.com/th3n00bc0d3r/jinnos/releases/download/v45/JinnOS-45-x86_64.iso
 
-JinnOS is a Fedora Remix and is not produced or endorsed by the Fedora Project.
+More information:
+- Release: JinnOS 45 "Ifrit", first stable release, 12 December 2026
+- Announcement: https://jinnos.wiki/news/jinnos-45-released/
+- Checksum and signing key: https://jinnos.wiki/download/
+- Documentation: https://jinnos.wiki/guide/
+- Package list: https://jinnos.wiki/packages/45/
+- News feed (RSS): https://jinnos.wiki/news/feed.xml
+- Forum: https://github.com/th3n00bc0d3r/jinnos/discussions
+- Bug tracker: https://github.com/th3n00bc0d3r/jinnos/issues
+- Source: https://github.com/th3n00bc0d3r/jinnos
+- Origin: United Arab Emirates
+
+The ISO needs a PC with UEFI; legacy BIOS boot has not been tested.
+
+JinnOS is not produced or endorsed by the Fedora Project.
 
 Thank you for your time and for DistroWatch.
 
