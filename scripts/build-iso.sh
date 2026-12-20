@@ -14,6 +14,12 @@ mkdir -p "$OUT"
 sudo rm -rf "$OUT/result" "$OUT/$ISO"
 
 PODMAN="sudo podman --cgroup-manager=cgroupfs"
+# livemedia-creator --no-virt needs SELinux permissive: package scriptlets (e.g. *-selinux %post)
+# load policy into the shared host kernel, and in enforcing mode the install transaction then dies.
+if [ "$(getenforce 2>/dev/null)" = Enforcing ]; then
+    sudo setenforce 0
+    trap 'sudo setenforce 1' EXIT
+fi
 # builder image: Fedora 45 + livemedia-creator (made once, then reused)
 if ! $PODMAN image exists localhost/jinnos-builder:$RELEASEVER; then
     $PODMAN rm -f jinnos-builder-prep >/dev/null 2>&1 || :
