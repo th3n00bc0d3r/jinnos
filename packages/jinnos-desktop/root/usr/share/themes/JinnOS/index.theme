@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=JinnOS
+Comment=Gold on black
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=JinnOS
+IconTheme=JinnOS

@@ -27,7 +27,9 @@ esac
 col=""; [ "$state" = discharging ] && { [ "$pct" -le 10 ] && col="#ff5555" || { [ "$pct" -le 20 ] && col="#ffb86c"; }; }
 [ -n "$col" ] && label="<span foreground='$col'>$label</span>"
 
-prof=$(powerprofilesctl get 2>/dev/null)
+# busctl reads the profile over D-Bus in ~20ms; powerprofilesctl (Python) took ~700ms every refresh
+prof=$(busctl get-property org.freedesktop.UPower.PowerProfiles /org/freedesktop/UPower/PowerProfiles \
+       org.freedesktop.UPower.PowerProfiles ActiveProfile 2>/dev/null | cut -d'"' -f2)
 POP=/usr/libexec/jinnos/jinnos-battery-popup
 
 echo "<icon>${icon:-battery-missing-symbolic}</icon>"

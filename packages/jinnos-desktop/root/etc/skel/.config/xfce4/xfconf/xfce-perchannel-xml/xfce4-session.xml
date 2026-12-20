@@ -7,4 +7,18 @@
   <property name="compat" type="empty">
     <property name="LaunchGNOME" type="bool" value="true"/>
   </property>
+  <property name="sessions" type="empty">
+    <property name="Failsafe" type="empty">
+      <property name="Count" type="int" value="4"/>
+      <property name="Client3_Command" type="array">
+        <value type="string" value="xfdesktop"/>
+      </property>
+    </property>
+    <property name="FailsafeWayland" type="empty">
+      <property name="Count" type="int" value="3"/>
+      <property name="Client2_Command" type="array">
+        <value type="string" value="xfdesktop"/>
+      </property>
+    </property>
+  </property>
 </channel>

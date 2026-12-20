@@ -2,6 +2,8 @@
 # for remixes that replace the trademarked fedora-release.
 %global release_name Ifrit
 %global dist_version %{?fedora}%{!?fedora:45}
+# JinnOS point release shown to people (os-release VERSION, PRETTY_NAME); VERSION_ID stays the Fedora base
+%global point_version %{dist_version}.1
 %global home_url https://jinn.systems/jinnos/
 %global repo_url https://github.com/th3n00bc0d3r/jinnos
 
@@ -9,7 +11,7 @@ Summary:        JinnOS release files
 Name:           jinnos-release
 # Must equal the Fedora base version: dnf derives $releasever from it.
 Version:        %{dist_version}
-Release:        1
+Release:        2
 License:        MIT
 URL:            %{repo_url}
 Source0:        LICENSE
@@ -50,7 +52,7 @@ Release files common to all JinnOS variants.
 
 %install
 install -d %{buildroot}%{_prefix}/lib %{buildroot}%{_sysconfdir}
-echo "JinnOS release %{version} (%{release_name})" > %{buildroot}%{_prefix}/lib/fedora-release
+echo "JinnOS release %{point_version} (%{release_name})" > %{buildroot}%{_prefix}/lib/fedora-release
 echo "cpe:/o:jinnsystems:jinnos:%{version}" > %{buildroot}%{_prefix}/lib/system-release-cpe
 ln -s ../usr/lib/fedora-release %{buildroot}%{_sysconfdir}/fedora-release
 ln -s ../usr/lib/system-release-cpe %{buildroot}%{_sysconfdir}/system-release-cpe
@@ -59,13 +61,14 @@ ln -s fedora-release %{buildroot}%{_sysconfdir}/system-release
 
 cat > %{buildroot}%{_prefix}/lib/os-release << EOF
 NAME="JinnOS"
-VERSION="%{dist_version} (%{release_name})"
+VERSION="%{point_version} (%{release_name})"
 RELEASE_TYPE=stable
 ID=jinnos
 ID_LIKE=fedora
 VERSION_ID=%{dist_version}
 VERSION_CODENAME=ifrit
-PRETTY_NAME="JinnOS %{dist_version} (%{release_name})"
+PRETTY_NAME="JinnOS %{point_version} (%{release_name})"
+IMAGE_VERSION=%{point_version}
 ANSI_COLOR="0;38;2;220;172;82"
 LOGO=jinnos-logo-icon
 CPE_NAME="cpe:/o:jinnsystems:jinnos:%{dist_version}"
@@ -153,5 +156,8 @@ install -d licenses && install -pm 0644 %{SOURCE0} licenses/LICENSE
 %{_prefix}/lib/os-release
 
 %changelog
+* Sat Dec 19 2026 Muhammad Bilal <th3n00bc0d3r@users.noreply.github.com> - 45-2
+- JinnOS 45.1: os-release and /etc/fedora-release show 45.1; VERSION_ID stays 45
+
 * Sat Dec 12 2026 Muhammad Bilal <th3n00bc0d3r@users.noreply.github.com> - 45-1
 - JinnOS 45 (Ifrit), based on Fedora's generic-release 45-0.4

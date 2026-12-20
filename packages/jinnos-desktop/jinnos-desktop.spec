@@ -1,8 +1,9 @@
 Name:           jinnos-desktop
 Version:        1.0.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        JinnOS desktop defaults, theme and performance settings
-License:        MIT
+# folder icons are recoloured from adwaita-icon-theme, the GTK theme from GTK 3
+License:        MIT AND LGPL-2.1-or-later AND (LGPL-3.0-only OR CC-BY-SA-3.0)
 URL:            https://github.com/th3n00bc0d3r/jinnos
 Source0:        %{name}-%{version}.tar.gz
 BuildArch:      noarch
@@ -23,6 +24,9 @@ Requires:       xfce4-genmon-plugin
 Requires:       xfce4-pulseaudio-plugin
 Requires:       plymouth-plugin-script
 Requires:       dconf
+Requires:       nemo
+Requires:       nemo-fileroller
+Requires:       adwaita-icon-theme
 # performance
 Requires:       scx-scheds
 Requires:       scx-tools
@@ -84,6 +88,8 @@ dconf update >/dev/null 2>&1 || :
 %files
 %license LICENSE
 %{_sysconfdir}/skel/.config/
+%{_sysconfdir}/skel/.local/
+%{_datadir}/xfce4/helpers/nemo.desktop
 %{_libexecdir}/jinnos/jinnos-picom
 %config(noreplace) %{_sysconfdir}/xdg/picom.conf
 %config(noreplace) %{_sysconfdir}/scx_loader/config.toml
@@ -96,6 +102,10 @@ dconf update >/dev/null 2>&1 || :
 %{_presetdir}/80-jinnos.preset
 %{_datadir}/lightdm/lightdm-gtk-greeter.conf.d/90-jinnos.conf
 %{_datadir}/themes/JinnOS-Greeter/
+%{_datadir}/themes/JinnOS/
+%{_datadir}/themes/JinnOS-hdpi/
+%{_datadir}/themes/JinnOS-xhdpi/
+%{_datadir}/icons/JinnOS/
 %{_datadir}/plymouth/themes/jinnos/
 
 %files -n jinnos-backgrounds
@@ -107,6 +117,20 @@ dconf update >/dev/null 2>&1 || :
 %{_datadir}/backgrounds/images/
 
 %changelog
+* Thu Dec 17 2026 Muhammad Bilal <th3n00bc0d3r@users.noreply.github.com> - 1.0.0-4
+- Nemo is the default file manager, with a gold-on-black skin (Thunar is hidden; Xfce needs its library)
+- Don't start Nemo with the session: xfce4-session 4.20 crashes when it registers, ending the login
+- Folders open in the file manager instead of Catfish
+- Minimize fades into the top bar and keeps the window's shape
+- Gold-on-black window frames (JinnOS, -hdpi, -xhdpi) and gold folder icons (recoloured Adwaita)
+- Dark gold-on-black GTK theme; the old default named Adwaita-dark, which is not installed
+- scx_lavd follows the power profile (--autopower) instead of --autopilot, which parked
+  CPU cores even in Performance mode and slowed app launches
+- logind ignores the power key, so pressing it to wake the laptop no longer
+  suspends it again at the lock screen (BUG-001)
+- Workspace switcher: each workspace box outlined in gold, the current one filled
+- Thunar's settings and bulk-rename menu entries are hidden too
+
 * Sat Dec 12 2026 Muhammad Bilal <th3n00bc0d3r@users.noreply.github.com> - 1.0.0-3
 - Dock: Keep Awake toggle next to Jinn Blackboard
 

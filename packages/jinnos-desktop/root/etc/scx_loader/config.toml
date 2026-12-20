@@ -1,3 +1,11 @@
 # JinnOS: low-latency interactive scheduler (sched-ext)
 default_sched = "scx_lavd"
 default_mode = "Auto"
+
+# --autopower: LAVD follows the active power profile (power-profiles-daemon).
+# performance = all cores active, no core compaction (snappiest launches);
+# balanced / power-saver = core compaction to save battery.
+# (--autopilot guessed from load and stayed in powersave ~55% of the time,
+#  parking cores, so app launches hit sleeping cores.)
+[scheds.scx_lavd]
+auto_mode = ["--autopower"]

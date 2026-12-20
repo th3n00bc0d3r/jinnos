@@ -1,3 +1,15 @@
 [org/gnome/desktop/interface]
 color-scheme='prefer-dark'
-gtk-theme='Adwaita-dark'
+gtk-theme='JinnOS'
+icon-theme='JinnOS'
+
+# Nemo file manager
+[org/nemo/window-state]
+sidebar-width=230
+
+[org/nemo/desktop]
+show-desktop-icons=false
+
+[org/cinnamon/desktop/default-applications/terminal]
+exec='xfce4-terminal'
+exec-arg='-x'

@@ -45,7 +45,7 @@
       <property name="&lt;Super&gt;r" type="string" value="xfce4-appfinder -c">
         <property name="XF86AudioPlay" type="string" value="pragha --pause"/>
         <property name="XF86AudioMedia" type="string" value="pragha"/>
-        <property name="XF86Explorer" type="string" value="Thunar"/>
+        <property name="XF86Explorer" type="string" value="nemo"/>
         <property name="XF86AudioNext" type="string" value="pragha --next"/>
         <property name="XF86Terminal" type="string" value="xfce4-terminal"/>
         <property name="XF86AudioPrev" type="string" value="pragha --prev"/>
@@ -69,7 +69,7 @@
       <property name="&lt;Primary&gt;&lt;Shift&gt;Escape" type="string" value="xfce4-taskmanager"/>
       <property name="XF86LogOff" type="string" value="xfce4-session-logout"/>
       <property name="&lt;Alt&gt;&lt;Super&gt;s" type="string" value="orca"/>
-      <property name="&lt;Primary&gt;&lt;Alt&gt;f" type="string" value="thunar"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;f" type="string" value="nemo"/>
       <property name="HomePage" type="string" value="exo-open --launch WebBrowser"/>
       <property name="&lt;Alt&gt;Print" type="string" value="xfce4-screenshooter -w"/>
       <property name="&lt;Primary&gt;&lt;Alt&gt;l" type="string" value="xflock4"/>
@@ -77,7 +77,7 @@
       <property name="XF86Mail" type="string" value="exo-open --launch MailReader"/>
       <property name="&lt;Shift&gt;Print" type="string" value="xfce4-screenshooter -r"/>
       <property name="&lt;Super&gt;p" type="string" value="xfce4-display-settings --minimal"/>
-      <property name="&lt;Super&gt;e" type="string" value="thunar"/>
+      <property name="&lt;Super&gt;e" type="string" value="nemo"/>
       <property name="XF86WWW" type="string" value="exo-open --launch WebBrowser"/>
       <property name="override" type="bool" value="true"/>
       <property name="XF86AudioRaiseVolume" type="string" value="wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"/>

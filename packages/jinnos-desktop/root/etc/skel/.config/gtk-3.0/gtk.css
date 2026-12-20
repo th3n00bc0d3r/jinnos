@@ -55,9 +55,25 @@
   border-radius: 4px 4px 0 0;
   box-shadow: inset 0 -2px 0 @jinn_gold;
 }
-/* Workspace switcher */
+/* Workspace switcher. Miniature view (WnckPager): each box is a workspace, drawn with gtk_render_background,
+   so background + inset box-shadow give it a fill and an outline. :selected = current workspace,
+   :hover = a window is being dragged over it. Button view rules kept for when miniature view is off. */
 #pager-4 button { border: 1px solid alpha(@jinn_gold, 0.25); border-radius: 4px; }
 #pager-4 button:checked { background: alpha(@jinn_gold, 0.35); border-color: @jinn_gold_bright; }
+#pager-4 wnck-pager {
+  background-color: #1c150b;
+  box-shadow: inset 0 0 0 1px alpha(@jinn_gold, 0.45);
+  color: alpha(@jinn_gold, 0.70);
+}
+#pager-4 wnck-pager:selected {
+  background-color: alpha(@jinn_gold, 0.38);
+  box-shadow: inset 0 0 0 2px @jinn_gold_bright;
+  color: @jinn_gold_bright;
+}
+#pager-4 wnck-pager:hover {
+  background-color: alpha(@jinn_gold, 0.22);
+  box-shadow: inset 0 0 0 2px @jinn_text;
+}
 /* Clock */
 #clock-8 label { color: @jinn_gold_bright; font-weight: bold; }
 
@@ -80,3 +96,92 @@
   border-color: alpha(@jinn_gold, 0.45);
   box-shadow: 0 0 10px alpha(@jinn_gold, 0.35);
 }
+
+/* ================= Nemo file manager — gold on black (only Nemo windows; other apps keep their look) ================= */
+.nemo-window, .nemo-window.background { background-color: #0c0804; color: @jinn_text; }
+.nemo-window menubar, .nemo-window .menubar,
+.nemo-window toolbar, .nemo-window .primary-toolbar, .nemo-window .toolbar,
+.nemo-window .nemo-pathbar, .nemo-window statusbar, .nemo-window #statusbar, .nemo-window frame {
+  background-color: #120c06;
+  background-image: none;
+  border-color: alpha(@jinn_gold, 0.22);
+  color: @jinn_text;
+  box-shadow: none;
+}
+.nemo-window menubar > menuitem { color: @jinn_text; }
+.nemo-window menubar > menuitem:hover { color: @jinn_gold_bright; background-color: alpha(@jinn_gold, 0.14); box-shadow: inset 0 -2px @jinn_gold; }
+.nemo-window label { color: inherit; text-shadow: none; }
+
+/* buttons: flat, gold symbols */
+.nemo-window button, .nemo-window toolbar button {
+  background-color: transparent; background-image: none;
+  border-color: transparent; box-shadow: none; text-shadow: none;
+  color: @jinn_gold; -gtk-icon-shadow: none;
+}
+.nemo-window button:hover { background-color: alpha(@jinn_gold, 0.14); border-color: alpha(@jinn_gold, 0.40); color: @jinn_gold_bright; }
+.nemo-window button:active, .nemo-window button:checked { background-color: alpha(@jinn_gold, 0.22); border-color: alpha(@jinn_gold, 0.50); color: @jinn_gold_bright; }
+.nemo-window button:disabled { color: alpha(@jinn_text, 0.30); }
+
+/* file area */
+.nemo-window .view, .nemo-window iconview, .nemo-window treeview.view, .nemo-window .nemo-canvas-item,
+.nemo-window scrolledwindow, .nemo-window viewport, .nemo-window notebook > stack {
+  background-color: #0c0804; color: @jinn_text;
+}
+.nemo-window .view:selected, .nemo-window iconview:selected, .nemo-window treeview.view:selected,
+.nemo-window .nemo-canvas-item:selected {
+  background-color: alpha(@jinn_gold, 0.30); color: #fff3d6;
+}
+.nemo-window .view:selected:backdrop, .nemo-window treeview.view:selected:backdrop { background-color: alpha(@jinn_gold, 0.20); color: @jinn_text; }
+.nemo-window rubberband, .nemo-window .rubberband { background-color: alpha(@jinn_gold, 0.18); border: 1px solid alpha(@jinn_gold, 0.7); }
+.nemo-window treeview.view header button {
+  background-color: #120c06; color: @jinn_gold;
+  border-color: alpha(@jinn_gold, 0.22); border-radius: 0; font-weight: bold;
+}
+
+/* sidebar */
+.nemo-window .sidebar, .nemo-window .sidebar .view, .nemo-window .sidebar treeview.view, .nemo-window .places-treeview {
+  background-color: #120c06; color: @jinn_text;
+}
+.nemo-window .sidebar .view:hover { background-color: alpha(@jinn_gold, 0.10); }
+.nemo-window .sidebar .view:selected, .nemo-window .sidebar treeview.view:selected {
+  background-color: alpha(@jinn_gold, 0.24); color: @jinn_gold_bright;
+}
+.nemo-window .places-treeview {
+  -NemoPlacesTreeView-disk-full-bg-color: alpha(@jinn_gold, 0.20);
+  -NemoPlacesTreeView-disk-full-fg-color: @jinn_gold;
+  -NemoPlacesTreeView-disk-full-max-width: 80px;
+}
+.nemo-window paned > separator { background-color: alpha(@jinn_gold, 0.28); background-image: none; }
+
+.nemo-window .sidebar, .nemo-window scrolledwindow, .nemo-window scrolledwindow.frame, .nemo-window frame > border { border-color: alpha(@jinn_gold, 0.22); }
+
+/* path and search entries */
+.nemo-window entry {
+  background-color: #060402; background-image: none; color: @jinn_text; caret-color: @jinn_gold_bright;
+  border: 1px solid alpha(@jinn_gold, 0.40); box-shadow: none;
+}
+.nemo-window entry:focus { border-color: @jinn_gold; box-shadow: 0 0 0 1px alpha(@jinn_gold, 0.45); }
+.nemo-window entry image { color: @jinn_gold; }
+.nemo-window entry selection { background-color: @jinn_gold; color: #120b02; }
+
+/* tabs, scrollbars, floating status, zoom slider */
+.nemo-window notebook, .nemo-window notebook > header { background-color: #120c06; background-image: none; border-color: alpha(@jinn_gold, 0.22); }
+.nemo-window notebook > header tab { color: alpha(@jinn_text, 0.7); background-image: none; }
+.nemo-window notebook > header tab:checked { color: @jinn_gold_bright; background-color: #0c0804; box-shadow: inset 0 -2px @jinn_gold; }
+.nemo-window scrollbar, .nemo-window scrollbar trough { background-color: transparent; background-image: none; border-color: transparent; }
+.nemo-window scrollbar slider { background-color: alpha(@jinn_gold, 0.45); }
+.nemo-window scrollbar slider:hover { background-color: @jinn_gold; }
+.nemo-window .floating-bar { background-color: #1a1108; color: @jinn_text; border: 1px solid alpha(@jinn_gold, 0.40); }
+.nemo-window scale trough { background-color: alpha(@jinn_gold, 0.18); background-image: none; border-color: transparent; }
+.nemo-window scale highlight { background-color: @jinn_gold; background-image: none; border-color: transparent; }
+.nemo-window scale slider { background-color: @jinn_gold_bright; background-image: none; border-color: @jinn_bronze; box-shadow: none; }
+.nemo-window infobar, .nemo-window infobar > revealer > box { background-color: #1a1108; background-image: none; color: @jinn_text; border-color: alpha(@jinn_gold, 0.30); }
+
+/* Nemo's own menus */
+.nemo-window menu, .nemo-window .context-menu {
+  background-color: #120c06; color: @jinn_text; border: 1px solid alpha(@jinn_gold, 0.40);
+}
+.nemo-window menu menuitem { color: @jinn_text; }
+.nemo-window menu menuitem:hover { background-color: alpha(@jinn_gold, 0.24); color: @jinn_gold_bright; }
+.nemo-window menu menuitem:disabled { color: alpha(@jinn_text, 0.40); }
+.nemo-window menu separator { background-color: alpha(@jinn_gold, 0.25); }

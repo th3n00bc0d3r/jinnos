@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=JinnOS Workspace Drag
+Comment=Drop a window on a workspace box in the top bar to move it there
+Exec=/usr/bin/jinn-workspace-drag
+Icon=preferences-desktop-workspaces
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

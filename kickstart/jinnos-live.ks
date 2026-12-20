@@ -1,4 +1,4 @@
-# JinnOS 45 (Ifrit) live image: Xfce, x86_64
+# JinnOS 45.1 (Ifrit) live image: Xfce, x86_64
 # Built by scripts/build-iso.sh (livemedia-creator --no-virt --make-iso --squashfs-only)
 
 lang en_US.UTF-8
@@ -57,6 +57,22 @@ efibootmgr
 plymouth-plugin-script
 zram-generator-defaults
 
+# graphics: open drivers for AMD/Radeon, NVIDIA (nouveau) and Intel, listed so they never drop out
+amd-gpu-firmware
+nvidia-gpu-firmware
+intel-gpu-firmware
+xorg-x11-drv-amdgpu
+xorg-x11-drv-ati
+xorg-x11-drv-nouveau
+xorg-x11-drv-intel
+mesa-dri-drivers
+# (VA-API and VDPAU video drivers are inside mesa-dri-drivers on Fedora 45)
+mesa-vulkan-drivers
+vulkan-loader
+libva-utils
+vulkan-tools
+glx-utils
+
 # live image + installer
 dracut-live
 # media check ("Test this media" boot entry) runs checkisomd5 from the initramfs
@@ -74,8 +90,21 @@ glibc-all-langpacks
 -anaconda*
 -initial-setup*
 -xfce4-screensaver
+# jinn-notifyd (jinnos-apps) shows notifications instead
+-xfce4-notifyd
+-greybird-xfce4-notifyd-theme
+# Nemo is the file manager; Thunar stays only for xfdesktop's library (CHANGE-001)
+-thunar-archive-plugin
+-thunar-media-tags-plugin
+-thunar-volman
 -dnfdragora*
 -xscreensaver*
+# optional extras pulled in by Nemo that JinnOS doesn't use
+-inxi
+-switcheroo-control
+-folder-color-switcher*
+-f45-backgrounds-gnome-time-of-day
+-catdoc*
 # stable sched-ext schedulers, not the nightly build (it is replaced on the server several times a day)
 -scx-scheds-git
 # cloud libraries pulled in as weak dependencies (keeps the ISO under 2 GiB)

@@ -1,0 +1,331 @@
+#!/usr/bin/python3
+"""jinn-workspace-drag: drop a window on a workspace box in the top bar to send it there.
+
+xfwm4 moves windows with a pointer grab, so the panel's workspace switcher never sees a
+drag-and-drop. This helper watches instead: when a window moves while mouse button 1 is
+held, it follows the pointer; if the button is let go over one of the switcher's boxes,
+the window goes back to where the drag started and moves to that workspace.
+
+Where the boxes are: the switcher's on-screen rectangle comes from the accessibility tree
+(AT-SPI) of xfce4-panel. Its plugins appear there in panel order, so the pager is the
+child at the pager plugin's index in /panels/panel-N/plugin-ids.
+
+Part of JinnOS. MIT licence.
+"""
+import math
+import os
+import subprocess
+import sys
+import time
+
+os.environ.pop("GDK_SCALE", None)          # work in device pixels, like Wnck and AT-SPI
+
+import gi
+gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
+gi.require_version("Wnck", "3.0")
+gi.require_version("Atspi", "2.0")
+from gi.repository import Atspi, Gdk, GLib, Gtk, Wnck  # noqa: E402
+
+POLL_MS = 30
+DEBUG = "--debug" in sys.argv
+
+
+def log(*a):
+    if DEBUG:
+        print("[jinn-workspace-drag]", *a, flush=True)
+
+
+# ---------------------------------------------------------------- pager location
+def xfconf_array(prop, channel="xfce4-panel"):
+    """Integer items of an xfconf array (xfconf-query prints a header line first)."""
+    out = xfconf(prop, channel)
+    if "\n\n" in out:
+        out = out.split("\n\n", 1)[1]
+    return [int(x) for x in out.split() if x.strip().isdigit()]
+
+
+def xfconf(prop, channel="xfce4-panel"):
+    try:
+        return subprocess.run(["xfconf-query", "-c", channel, "-p", prop],
+                              capture_output=True, text=True, timeout=2).stdout.strip()
+    except Exception:
+        return ""
+
+
+def find_pager_plugin():
+    """Return (panel_number, index_in_panel, plugin_id) of the first pager plugin."""
+    try:
+        out = subprocess.run(["xfconf-query", "-c", "xfce4-panel", "-lv"],
+                             capture_output=True, text=True, timeout=2).stdout
+    except Exception:
+        return None
+    pagers, panels = set(), {}
+    for line in out.splitlines():
+        parts = line.split(None, 1)
+        if len(parts) != 2:
+            continue
+        key, val = parts
+        if key.startswith("/plugins/plugin-") and key.count("/") == 2 and val.strip() == "pager":
+            pagers.add(int(key.rsplit("-", 1)[1]))
+    for line in out.splitlines():
+        key = line.split(None, 1)[0] if line.strip() else ""
+        if key.startswith("/panels/panel-") and key.endswith("/plugin-ids"):
+            n = int(key.split("/")[2].split("-")[1])
+            panels[n] = xfconf_array(key)
+    for n in sorted(panels):
+        for i, pid in enumerate(panels[n]):
+            if pid in pagers:
+                return n, i, pid
+    return None
+
+
+class PagerLocator:
+    def __init__(self):
+        self.plugin = None
+        self.plugin_time = 0
+        self.rect = None
+        self.rows = 1
+
+    def refresh(self):
+        now = time.monotonic()
+        if self.plugin is None or now - self.plugin_time > 60:
+            self.plugin = find_pager_plugin()
+            self.plugin_time = now
+            if self.plugin:
+                r = xfconf(f"/plugins/plugin-{self.plugin[2]}/rows")
+                self.rows = int(r) if r.isdigit() and int(r) > 0 else 1
+        self.rect = self._atspi_rect() if self.plugin else None
+        log("pager", self.plugin, self.rect, "rows", self.rows)
+        return self.rect
+
+    def _atspi_rect(self):
+        _, index, _ = self.plugin
+        try:
+            desktop = Atspi.get_desktop(0)
+            for a in range(desktop.get_child_count()):
+                app = desktop.get_child_at_index(a)
+                if not app or app.get_name() != "xfce4-panel":
+                    continue
+                # each panel = frame > panel(container) > one child per plugin
+                for f in range(app.get_child_count()):
+                    frame = app.get_child_at_index(f)
+                    if not frame or frame.get_child_count() < 1:
+                        continue
+                    box = frame.get_child_at_index(0)
+                    if box is None or box.get_child_count() <= index:
+                        continue
+                    # match the panel by its plugin count
+                    if box.get_child_count() != self._plugin_count():
+                        continue
+                    e = box.get_child_at_index(index).get_extents(Atspi.CoordType.SCREEN)
+                    if e.width > 0 and e.height > 0:
+                        return (e.x, e.y, e.width, e.height)
+        except Exception as exc:
+            log("atspi error", exc)
+        return None
+
+    def _plugin_count(self):
+        n = self.plugin[0]
+        return len(xfconf_array(f"/panels/panel-{n}/plugin-ids"))
+
+    def workspace_at(self, x, y, count):
+        """Index of the workspace box under (x, y), or None."""
+        if not self.rect or count < 1:
+            return None
+        rx, ry, rw, rh = self.rect
+        if not (rx <= x < rx + rw and ry <= y < ry + rh):
+            return None
+        rows = max(1, min(self.rows, count))
+        cols = math.ceil(count / rows)
+        col = min(cols - 1, int((x - rx) * cols / rw))
+        row = min(rows - 1, int((y - ry) * rows / rh))
+        idx = row * cols + col
+        return idx if idx < count else None
+
+    def box_rect(self, idx, count):
+        rx, ry, rw, rh = self.rect
+        rows = max(1, min(self.rows, count))
+        cols = math.ceil(count / rows)
+        row, col = divmod(idx, cols)
+        x0 = rx + round(col * rw / cols)
+        x1 = rx + round((col + 1) * rw / cols)
+        y0 = ry + round(row * rh / rows)
+        y1 = ry + round((row + 1) * rh / rows)
+        return x0, y0, x1 - x0, y1 - y0
+
+
+# ---------------------------------------------------------------- drop highlight
+class Highlight(Gtk.Window):
+    """Click-through gold frame drawn over the workspace box the window will land in."""
+
+    def __init__(self):
+        super().__init__(type=Gtk.WindowType.POPUP)
+        self.set_app_paintable(True)
+        visual = self.get_screen().get_rgba_visual()
+        if visual:
+            self.set_visual(visual)
+        self.connect("draw", self._draw)
+        self.connect("realize", lambda w: w.get_window().input_shape_combine_region(
+            __import__("cairo").Region(), 0, 0))
+        self.shown_for = None
+
+    def _draw(self, _w, cr):
+        w, h = self.get_allocated_width(), self.get_allocated_height()
+        cr.set_operator(1)  # SOURCE
+        cr.set_source_rgba(0.95, 0.79, 0.43, 0.30)
+        cr.rectangle(0, 0, w, h)
+        cr.fill()
+        cr.set_source_rgba(0.95, 0.79, 0.43, 1.0)
+        cr.set_line_width(3)
+        cr.rectangle(1.5, 1.5, w - 3, h - 3)
+        cr.stroke()
+        return True
+
+    def show_at(self, rect):
+        if self.shown_for == rect:
+            return
+        self.shown_for = rect
+        x, y, w, h = rect
+        self.move(x, y)
+        self.resize(max(w, 1), max(h, 1))
+        self.show_all()
+        self.get_window().raise_()
+
+    def hide_it(self):
+        if self.shown_for is not None:
+            self.shown_for = None
+            self.hide()
+
+
+# ---------------------------------------------------------------- drag tracking
+class DragWatcher:
+    def __init__(self):
+        Wnck.set_client_type(Wnck.ClientType.PAGER)   # our moves count as user actions
+        self.screen = Wnck.Screen.get_default()
+        self.screen.force_update()
+        self.pager = PagerLocator()
+        self.highlight = Highlight()
+        self.geom = {}           # xid -> last frame geometry seen while no button was held
+        self.handlers = {}
+        self.drag = None         # dict(win, start, size) while a move is in progress
+        display = Gdk.Display.get_default()
+        self.root = Gdk.get_default_root_window()
+        self.pointer = display.get_default_seat().get_pointer()
+        for w in self.screen.get_windows():
+            self._track(w)
+        self.screen.connect("window-opened", lambda s, w: self._track(w))
+        self.screen.connect("window-closed", self._untrack)
+
+    def _track(self, w):
+        if w.get_window_type() not in (Wnck.WindowType.NORMAL, Wnck.WindowType.DIALOG,
+                                       Wnck.WindowType.UTILITY):
+            return
+        xid = w.get_xid()
+        self.geom[xid] = tuple(w.get_geometry())
+        self.handlers[xid] = w.connect("geometry-changed", self._on_geometry)
+
+    def _untrack(self, _s, w):
+        xid = w.get_xid()
+        self.geom.pop(xid, None)
+        self.handlers.pop(xid, None)
+        if self.drag and self.drag["win"] is w:
+            self._end(drop=False)
+
+    def _buttons(self):
+        _, x, y, mask = self.root.get_device_position(self.pointer)
+        return x, y, bool(mask & Gdk.ModifierType.BUTTON1_MASK)
+
+    def _on_geometry(self, w):
+        xid = w.get_xid()
+        g = tuple(w.get_geometry())
+        if self.drag:
+            if self.drag["win"] is w and g[2:] != self.drag["size"]:
+                log("size changed: resize, not a move")
+                self._end(drop=False)
+            return
+        x, y, held = self._buttons()
+        if held:
+            start = self.geom.get(xid, g)
+            if g[2:] != start[2:] and not w.is_maximized():
+                self.geom[xid] = g          # a resize: not ours
+                return
+            self.drag = {"win": w, "start": start, "size": g[2:], "was_max": w.is_maximized()}
+            log("drag start", w.get_name(), start)
+            self.pager.refresh()
+            GLib.timeout_add(POLL_MS, self._poll)
+        else:
+            self.geom[xid] = g
+
+    def _poll(self):
+        if not self.drag:
+            return False
+        x, y, held = self._buttons()
+        count = self.screen.get_workspace_count()
+        idx = self.pager.workspace_at(x, y, count)
+        if held:
+            if idx is None:
+                self.highlight.hide_it()
+            else:
+                self.highlight.show_at(self.pager.box_rect(idx, count))
+            return True
+        self.drag["target"] = idx
+        self._end(drop=True)
+        return False
+
+    def _end(self, drop):
+        d, self.drag = self.drag, None
+        self.highlight.hide_it()
+        if not d:
+            return
+        w = d["win"]
+        idx = d.get("target")
+        if drop and idx is not None:
+            ws = self.screen.get_workspace(idx)
+            if ws is not None:
+                log("drop", w.get_name(), "-> workspace", idx + 1)
+                if not d["was_max"]:
+                    # put it back where the drag started (it is now half under the top bar)
+                    self._place(w, d["start"], tries=3)
+                if w.is_pinned():
+                    w.unpin()
+                w.move_to_workspace(ws)
+                return
+        self.geom[w.get_xid()] = tuple(w.get_geometry())
+
+    def _place(self, w, frame, tries, sent=None):
+        """Move w's frame to frame[:2]. xfwm4 offsets _NET_MOVERESIZE_WINDOW requests by the
+        frame decorations in some cases, so check where it landed and correct once or twice."""
+        x, y = frame[:2]
+        if sent is None:
+            sent = (x, y)
+        mask = Wnck.WindowMoveResizeMask.X | Wnck.WindowMoveResizeMask.Y
+        w.set_geometry(Wnck.WindowGravity.NORTHWEST, mask, sent[0], sent[1], 0, 0)
+
+        def check():
+            try:
+                gx, gy = w.get_geometry()[:2]
+            except Exception:
+                return False
+            dx, dy = gx - x, gy - y
+            if (dx or dy) and tries > 1:
+                log("landed off by", dx, dy, "- correcting")
+                self._place(w, frame, tries - 1, (sent[0] - dx, sent[1] - dy))
+            else:
+                self.geom[w.get_xid()] = tuple(w.get_geometry())
+            return False
+        GLib.timeout_add(120, check)
+
+
+def main():
+    if "--help" in sys.argv:
+        print(__doc__)
+        return
+    if not os.environ.get("DISPLAY"):
+        sys.exit("jinn-workspace-drag: needs an X11 session")
+    DragWatcher()
+    Gtk.main()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=JinnOS App Drawer (background)
+Comment=Keeps the app drawer resident with icons pre-rendered so it opens instantly
+Exec=/usr/bin/jinn-drawer --background
+Icon=jinn-drawer
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
